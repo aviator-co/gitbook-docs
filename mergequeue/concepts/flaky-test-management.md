@@ -5,13 +5,15 @@ description: >-
   depth, using deterministic evidence first and an LLM only as the last step.
 ---
 
-# Flaky test management \[Beta]
+# Retrying flaky failures in the queue \[Beta]
 
-When a CI check fails on a draft PR, Aviator can investigate the failure before deciding what to do about it. If the failure looks like it would pass on a retry, Aviator reruns the check and keeps the pull request in the queue instead of dequeuing it and resetting everything behind it.
+When a CI check fails on a draft PR, Aviator can investigate the failure before deciding what to do about it. It detects flakiness with AI on the first failure, with no flaky history needed: if the failure looks like it would pass on a retry, Aviator reruns the check and keeps the pull request in the queue instead of dequeuing it and resetting everything behind it.
 
 This page covers how Aviator identifies a flaky failure and the two things it does about it — rerunning the check and extending the queue's look-ahead depth. To set it up, see [How to configure flaky test management](../how-to-guides/configure-flaky-test-management.md).
 
 For optimistic validation on its own, which waits on later batches without reading the failure, see [Optimistic validation](managing-flaky-tests-in-mergequeue.md).
+
+This page is about the queue's checks. To track individual tests and quarantine flaky ones on every build, see [Flaky Tests](../../flaky-tests/README.md).
 
 {% hint style="info" %}
 Flaky test management is in beta. It is off by default, must be enabled per repository, and during beta also has to be enabled on your account by Aviator. Start in [shadow mode](#shadow-mode), where Aviator records its verdicts without acting on them. See [How to configure flaky test management](../how-to-guides/configure-flaky-test-management.md).
@@ -27,24 +29,14 @@ That is the gap this feature fills. A test that fails because a container image 
 
 Every failure runs through the same ladder. Each step can answer on its own, and Aviator stops at the first one that does, so the expensive steps only run when the cheap ones are inconclusive.
 
-```mermaid
-flowchart TD
-    A[Check fails on a draft PR] --> B{Is the check<br/>opted in?}
-    B -- no --> Z[Dequeue as usual]
-    B -- yes --> C{Can the failure<br/>output be read?}
-    C -- no --> Z
-    C -- yes --> D{Does the failure name<br/>a file this batch changes?}
-    D -- yes --> Z
-    D -- no --> E{Is this failure already<br/>known from a past build?}
-    E -- yes --> F[Reuse the earlier verdict]
-    E -- no --> G{Is the same failure hitting<br/>unrelated batches too?}
-    G -- yes --> H[Treat as a repository-wide<br/>incident, not this PR's fault]
-    G -- no --> I{Would a rerun of this<br/>same code pass?}
-    I -- "no, or unclear" --> Z
-    I -- yes --> J[Keep the PR queued<br/>and rerun the check]
-    F --> J
-    H --> J
-```
+1. **Is the check opted in?** If not, it's dequeued as usual.
+2. **Can the failure be read?** No log, no verdict.
+3. **Does the failure name a file this batch changes?** Then it's related, and dequeued.
+4. **Has Aviator seen this failure before?** Then it reuses that verdict.
+5. **Is the same failure hitting unrelated batches?** Then it's a repository-wide incident, not this PR's fault.
+6. **Would a rerun of the same code pass?** AI reads the failure and answers, even on the first failure. Only a clear yes keeps the PR queued and reruns the check.
+
+The steps below explain each one.
 
 ### 1. Only checks you opt in
 
@@ -64,7 +56,7 @@ Aviator computes a stable identity for each failure from its structure — which
 
 That identity does two things. A failure Aviator has already classified reuses that verdict instead of being investigated again. And when the same identity appears across batches that share no pull requests, the failure cannot be any one PR's fault — that is a repository-wide incident, and Aviator says so rather than blaming whichever PR happened to be at the front.
 
-### 5. The model, last
+### 5. Detect flakiness with AI, last
 
 Only when the deterministic steps are inconclusive does Aviator ask a model, and it asks exactly one question:
 
@@ -124,11 +116,9 @@ The safety properties matter more than the feature itself, so they are worth sta
 
 ## Tracking flakiness over time
 
-Whenever a check fails and then passes on the same commit, Aviator records that as an observed flake. The commit did not change, so the code cannot explain the disagreement.
+Whenever a check fails and then passes on the same commit, Aviator records an observed flake, grouped by the failure's identity rather than by check: one bad fixture that trips four checks is one entry. The **Flaky patterns** tab at `https://app.aviator.co/repos/<org>/<repo>/flakiness` lists them, and every [comment Aviator posts](../how-to-guides/configure-flaky-test-management.md#what-aviator-posts-on-the-pull-request) links to the entry it decided about.
 
-These observations are grouped by the failure's identity rather than by check, so the unit you are shown is a distinct *failure*: one bad fixture that trips four checks is one entry, not four. That grouping is also what lets a failure Aviator has already classified reuse its earlier verdict instead of being investigated again, and what lets the same failure across unrelated batches be recognised as a repository-wide incident.
-
-The flakiness dashboard at `https://app.aviator.co/repos/<org>/<repo>/flakiness` lists them with how often each has recurred and which commits it appeared on, and every [comment Aviator posts](../how-to-guides/configure-flaky-test-management.md#what-aviator-posts-on-the-pull-request) links to the entry for the failure it decided about. This is how you find your worst offenders and fix them, which remains the real solution.
+For a history of every individual test, flaky and broken status, and quarantine, see [Flaky Tests](../../flaky-tests/README.md). The AI verdict here marks the failed test flaky there right away, and a rerun that passes makes it eligible for quarantine.
 
 ## Supported CI providers
 
@@ -136,10 +126,11 @@ The flakiness dashboard at `https://app.aviator.co/repos/<org>/<repo>/flakiness`
 | -------- | ---------------- | -------- |
 | GitHub Actions | Supported | Reruns the failed job and its dependent jobs |
 | Buildkite | Supported | Retries the failed step |
+| Other CI, such as Jenkins | With [`aviator-ci`](../../flaky-tests/non-actions-ci.md#uploading-reports-and-logs) | Through a [rerun webhook](../../flaky-tests/non-actions-ci.md#rerunning-checks-through-a-webhook) |
 
 For GitHub Actions, Aviator reruns the individual failing job rather than the workflow run, so matrix legs that already passed are not repeated. Jobs that declare a `needs:` dependency on the failed job are rerun with it.
 
-Checks that report as commit statuses rather than check runs, such as most Jenkins setups, have no per-job handle Aviator can retry. For those, host a [rerun webhook](../how-to-guides/configure-flaky-test-management.md#rerunning-checks-through-a-webhook) that starts the check again, and Aviator calls it. Without one, Aviator can still extend the queue's patience.
+Checks that report as commit statuses rather than check runs, such as most Jenkins setups, have no per-job handle Aviator can retry. For those, host a [rerun webhook](../../flaky-tests/non-actions-ci.md#rerunning-checks-through-a-webhook) that starts the check again, and Aviator calls it. Without one, Aviator can still extend the queue's patience.
 
 ## Configuring it
 
@@ -150,7 +141,7 @@ Checks that report as commit statuses rather than check runs, such as most Jenki
 | Decide which checks may be retried | [Choosing which checks](../how-to-guides/configure-flaky-test-management.md#choosing-which-checks) |
 | Tell Aviator how a check tends to fail | [Giving Aviator context](../how-to-guides/configure-flaky-test-management.md#giving-aviator-context) |
 | Keep that description in your repository | [Keeping context in a file](../how-to-guides/configure-flaky-test-management.md#keeping-context-in-a-file) |
-| Rerun checks Aviator can't retry itself, such as Jenkins | [Rerunning checks through a webhook](../how-to-guides/configure-flaky-test-management.md#rerunning-checks-through-a-webhook) |
+| Rerun checks Aviator can't retry itself, such as Jenkins | [Rerunning checks through a webhook](../../flaky-tests/non-actions-ci.md#rerunning-checks-through-a-webhook) |
 | Adjust how long the queue waits | [Tuning alongside optimistic validation](../how-to-guides/configure-flaky-test-management.md#tuning-alongside-optimistic-validation) |
 
 ## Limitations
