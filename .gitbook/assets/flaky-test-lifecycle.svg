@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 380" role="img" aria-labelledby="title desc">
   <title id="title">How a test becomes flaky and gets quarantined</title>
-  <desc id="desc">A healthy test becomes flaky on its first failure when AI judges it unrelated to the change, or when a monitor finds other evidence, such as a pass on retry of the same commit. A flaky test is quarantined automatically once a retry of it has passed, unless its collection or owner turned that off. In a later build, a failure of a quarantined test that matches its earlier flaky failures lets CI pass the build. A test that keeps failing becomes broken and is never quarantined automatically. Monitors resolve after a quiet period and the test returns to healthy.</desc>
+  <desc id="desc">A healthy test becomes flaky on its first failure when AI judges it unrelated to the change, or when a monitor finds other evidence, such as a pass on retry of the same commit. A flaky test is quarantined automatically once retries of it have passed on two merge queue commits or the default branch shows it is flaky, unless its collection or owner turned that off. In a later build, a failure of a quarantined test that matches its earlier flaky failures lets CI pass the build. A test that keeps failing becomes broken and is never quarantined automatically. Monitors resolve after a quiet period and the test returns to healthy.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#a3a3a3"/>
@@ -29,7 +29,7 @@
 
   <rect class="accent" x="652" y="60" width="196" height="84" rx="10"/>
   <text class="ttl" x="672" y="96">Quarantined</text>
-  <text class="sub" x="672" y="120">auto, or an owner chose it</text>
+  <text class="sub" x="672" y="120">auto, or set to Always</text>
 
   <rect class="card" x="976" y="60" width="132" height="84" rx="10"/>
   <text class="ttl" x="992" y="96">Build passes</text>
@@ -46,8 +46,9 @@
   <text class="edge" x="222" y="110">or failure rate</text>
   <!-- flaky -> quarantined -->
   <path class="rail" d="M 520 102 L 648 102" marker-end="url(#arrow)"/>
-  <text class="edge" x="530" y="76">auto-quarantine,</text>
-  <text class="edge" x="530" y="90">once a retry passes</text>
+  <text class="edge" x="530" y="62">auto, once retries</text>
+  <text class="edge" x="530" y="76">pass on 2 queue</text>
+  <text class="edge" x="530" y="90">commits or main</text>
   <!-- quarantined -> pass -->
   <path class="rail" d="M 848 102 L 972 102" marker-end="url(#arrow)"/>
   <text class="edge" x="860" y="76">same failure,</text>

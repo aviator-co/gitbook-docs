@@ -23,7 +23,7 @@ flaky_tests:
       match:
         classnames: ['e2e.*']
       quarantine:
-        auto: false          # owners decide, test by test
+        auto: false          # only tests a maintainer sets to Always
 ```
 
 Everything else, including the monitors that decide when a test is flaky, starts from Aviator's defaults. See the [configuration reference](reference/configuration.md) for every field.
@@ -34,7 +34,7 @@ Shadow mode is the default. Aviator decides what it would quarantine and shows i
 
 ## Give every test an owner
 
-Split tests into [collections](collections.md) by suite or by the team that owns them, and set `owners`. Owners can then decide, test by test, whether a test quarantines automatically or never, without asking an admin. For suites where a missed failure is expensive, set `quarantine.auto: false` on the collection, so nothing is quarantined unless an owner chooses it.
+Split tests into [collections](collections.md) by suite or by the team that owns them, and set `owners`. Owners can then decide, test by test, whether a test quarantines automatically or never, without asking an admin. For suites where a missed failure is expensive, set `quarantine.auto: false` on the collection, so nothing is quarantined unless a maintainer sets a test to **Always**.
 
 ## Keep test names stable
 
@@ -58,11 +58,11 @@ If the same tests run in several environments, such as a matrix over Python vers
 
 ## Turn on flaky retry in the queue
 
-AI detects flakiness through the merge queue's [flaky retry](../mergequeue/concepts/flaky-test-management.md): it reads a failed check on a draft and marks the test flaky on the first failure, with no history needed, then reruns the check. List your test checks under `merge_rules.flaky_retry.retriable_checks`. Without it, Flaky Tests only learns from history, so a test has to flake more than once before anything notices.
+AI detects flakiness through the merge queue's [flaky retry](../mergequeue/concepts/flaky-test-management.md): it reads a failed check on a draft and, when one test failed, marks that test flaky on the first failure, with no history needed, then reruns the check. The draft's build has to upload JUnit under the same `--check` name. List your test checks under `merge_rules.flaky_retry.retriable_checks`. Without it, Flaky Tests only learns from history, so a test has to flake more than once before anything notices.
 
 ## Run it everywhere
 
-Upload from every build. The merge queue's drafts and the default branch are where most evidence comes from: a pass on retry on two different queue commits, or on the default branch, is what makes a test eligible for quarantine. Pull request builds are tracked but never count as evidence, since a failure there may be the pull request's own change.
+Upload from every build. The merge queue's drafts and the default branch are where most evidence comes from: a pass on retry on two different queue commits, or on the default branch, or a failure-rate monitor on the default branch, is what makes a test eligible for quarantine. Pull request builds are tracked but never count as evidence, since a failure there may be the pull request's own change.
 
 ## Fix what's quarantined
 

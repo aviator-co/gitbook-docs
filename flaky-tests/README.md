@@ -8,7 +8,7 @@ description: >-
 
 Flaky Tests keeps a history of every test from the JUnit reports your CI uploads, and marks a test **flaky** or **broken**.
 
-**Detect flakiness with AI.** You don't have to wait for a test to flake again and again. When a check fails in the merge queue, AI reads the failure and judges, on the first attempt and with no flaky history, whether it would pass on a rerun. If so, the test is marked flaky right away and the check is rerun. A pass on that rerun confirms it.
+**Detect flakiness with AI.** You don't have to wait for a test to flake again and again. When a check fails in the merge queue, AI reads the failure and judges, on the first attempt and with no flaky history, whether it would pass on a rerun. If so, the check is rerun and, when a single test failed in it, that test is marked flaky right away. A pass on the rerun confirms it.
 
 History-based detection covers the rest: a test that fails and then passes on the same code, fails more often than it should, or fails every time. A flaky test can be **quarantined**: when it fails again the same way, CI passes the build instead of failing it.
 
@@ -31,7 +31,7 @@ Aviator handles flakiness at two levels:
 | What it does | Quarantines a flaky test, so CI passes the build | Detects flakiness with AI on the first failure, reruns the check and keeps the pull request queued |
 | Needs | [`aviator-ci`](reference/aviator-ci-cli.md) with `--junit` | GitHub Actions or Buildkite, or `aviator-ci` and a [rerun webhook](non-actions-ci.md) |
 
-They work best together. Flaky retry is where AI detects flakiness: its verdict marks the test flaky on the first failure, and the rerun it starts, when it passes, is the observed retry that makes the test eligible for quarantine.
+They work best together. Flaky retry is where AI detects flakiness: its verdict marks the failed test flaky on the first failure, and each rerun that passes is an observed retry. Once retries have passed on two queue commits, or the default branch shows the test is flaky, it can be quarantined.
 
 ## In this section
 

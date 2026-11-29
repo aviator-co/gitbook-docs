@@ -24,11 +24,13 @@ Create an API token under **Settings > API tokens** and store it as a secret nam
 Install [`aviator-ci`](reference/aviator-ci-cli.md#install), pinned to a release, and wrap your test command with it. Point `--junit` at the report the command writes:
 
 ```bash
-aviator-ci run --check ci/tests --junit reports/unit.xml -- \
+aviator-ci run --check ci/tests --junit reports/unit.xml --quarantine -- \
   pytest --junitxml=reports/unit.xml
 ```
 
-`--check` is the name your CI reports to GitHub for this check. `aviator-ci` uploads the report on every build, passing or failing, and always exits with the test command's exit code.
+`--check` is the name your CI reports to GitHub for this check. `aviator-ci` uploads the report on every build, passing or failing. It reads the repository and commit from Jenkins, GitHub Actions or Buildkite; elsewhere, pass `--repo` and `--commit`.
+
+`--quarantine` is safe to add now: while shadow mode is on, it never changes the exit code, and prints which failures would have been quarantined.
 
 Run it on every build: pull requests, the merge queue's drafts and the default branch. The default branch and the queue are where most of the [evidence](how-tests-are-marked-flaky.md) comes from.
 
@@ -42,10 +44,7 @@ The list shows tests that need attention by default. Pick **All** to search ever
 
 ## 4. Turn quarantine on
 
-Once you've seen what shadow mode would have quarantined, let CI act on it:
-
-1. Add `--quarantine` to the `aviator-ci run` command.
-2. Set `shadow_mode: false`:
+Once you've seen what shadow mode would have quarantined, let CI act on it by setting `shadow_mode: false`:
 
 ```yaml
 flaky_tests:

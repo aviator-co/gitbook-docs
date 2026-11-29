@@ -21,7 +21,7 @@ When Aviator can't be reached, or anything is in doubt, the build keeps its real
 All of these must hold:
 
 * **The test may be quarantined.** Its setting is **Always**, or it's **Auto**, the test is [flaky](how-tests-are-marked-flaky.md), and its collection quarantines automatically. Broken tests are never quarantined automatically.
-* **The flakiness was observed where it counts.** A pass on retry on the default branch, or on at least two different merge queue commits. Pull request branches and agent verdicts don't count.
+* **The flakiness was observed where it counts.** A pass on retry on the default branch, passes on retry on at least two different merge queue commits, or an active `failure_rate` or `failure_count` monitor on the default branch. Pull request branches and AI verdicts don't count.
 * **It failed the same way.** Each failure matches an earlier flaky failure of that test, by its error and stack. A new way of failing still fails the build.
 * **The run is trustworthy.** Every report uploaded and parsed, and was written after the command started. Fewer tests failed than `mass_failure.min_failures`. And the run didn't report fewer tests than the check's recent runs, when those all reported about the same number.
 * **The build acted on it.** The exit code is one of `--quarantine-exit-codes` (by default `1`).
@@ -30,7 +30,7 @@ All of these must hold:
 
 ## Shadow mode
 
-`shadow_mode` is on by default. Aviator decides what it would quarantine and records it on each test, but CI keeps every build's result, and `aviator-ci` prints what would have passed. Turn it off once you trust the answers:
+`shadow_mode` is on by default. Aviator decides what it would quarantine and records it on each test, but CI keeps every build's result, and `aviator-ci --quarantine` prints what would have passed. Turn it off once you trust the answers:
 
 ```yaml
 flaky_tests:

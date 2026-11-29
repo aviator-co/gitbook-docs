@@ -10,7 +10,7 @@ Every test has a status: **Healthy**, **Flaky** or **Broken**. Monitors decide i
 
 ## The evidence
 
-1. **AI, on the first failure.** When a check fails on a merge queue draft, [flaky retry](../mergequeue/concepts/flaky-test-management.md) has AI read the failure and judge whether a rerun of the same code would pass. It needs no history, so a test is marked flaky the first time it flakes. Since the verdict is a judgment rather than an observation, on its own it doesn't make the test eligible for quarantine: the rerun it triggers does, when it passes.
+1. **AI, on the first failure.** When a check fails on a merge queue draft, [flaky retry](../mergequeue/concepts/flaky-test-management.md) has AI read the failure and judge whether a rerun of the same code would pass. It needs no history, so a test is marked flaky the first time it flakes. The verdict covers the whole check, so it marks a test only when that test was the one that failed, and the draft's build must upload JUnit under the same `--check` name. Since the verdict is a judgment rather than an observation, it never makes a test eligible for quarantine on its own; the reruns it triggers count toward that when they pass.
 2. **Pass on retry.** The test failed and then passed on the same commit, with the same code. Nothing changed between the two runs, so this is the evidence quarantine relies on. It counts when the test reruns within one report, or when another run of the same check started after the failure finished.
 3. **Failure rate.** On the default branch, the test fails more often than a threshold over the last few days.
 4. **Consecutive failures.** The test failed in every recent default-branch run of a check. That marks it **broken**, not flaky.

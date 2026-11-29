@@ -56,14 +56,14 @@ The `|| rc=$?` keeps a shell running with `-e`, as Jenkins and GitHub Actions do
 | --- | --- |
 | `--check` | The check's name, as reported to GitHub. Required. |
 | `--junit` | JUnit reports to upload, as a glob such as `'reports/**/*.xml'`. Uploaded on passing builds too. Repeatable. |
-| `--quarantine` | Exit 0 when every failed test is quarantined. Needs `--junit`. |
+| `--quarantine` | Exit 0 when every failed test is quarantined. Needs `--junit`: without it, or with a bad `--quarantine-exit-codes`, `run` exits 2 without running the command. |
 | `--quarantine-exit-codes` | Exit codes that mean "tests failed", which `--quarantine` may turn into 0. Default `1`. |
 | `--variant` | Keeps a separate history per environment, such as `linux` or `py3.12`. At most 128 characters, no `\|`. |
 | `--branch` | The branch under test. Default: from the CI environment, then git. |
 | `--pull-request` | The pull request number in a PR build. Default: from the CI environment. |
-| `--commit` | The full SHA under test. Default: the PR head in a Jenkins PR build, else `GIT_COMMIT`, then `git rev-parse HEAD`. Pass it when your CI builds a merge of the PR with its target. |
-| `--repo` | `owner/name`. Default: from `GIT_URL`. |
-| `--build-url` | This build's URL. Default: `BUILD_URL`. |
+| `--commit` | The full SHA under test. Default: the PR head in a Jenkins or GitHub Actions `pull_request` build, else `GIT_COMMIT`, then `git rev-parse HEAD`. Pass it when your CI builds a merge of the PR with its target. |
+| `--repo` | `owner/name`. Default: from `GIT_URL`, `BUILDKITE_REPO` or `GITHUB_REPOSITORY`. |
+| `--build-url` | This build's URL. Default: `BUILD_URL`, `BUILDKITE_BUILD_URL` or the GitHub Actions run. |
 | `--exit-code` | `upload` only: the test command's exit code. Required. With `0`, only reports are uploaded. |
 | `--log` | `upload` only: the test command's output. |
 | `--started-at` | `upload` only: when the test command started, as Unix seconds or RFC 3339. Required with `--junit`, so reports left by an earlier build aren't counted. |
