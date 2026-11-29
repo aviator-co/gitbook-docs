@@ -118,7 +118,7 @@ The safety properties matter more than the feature itself, so they are worth sta
 
 Whenever a check fails and then passes on the same commit, Aviator records an observed flake, grouped by the failure's identity rather than by check: one bad fixture that trips four checks is one entry. The **Flaky patterns** tab at `https://app.aviator.co/repos/<org>/<repo>/flakiness` lists them, and every [comment Aviator posts](../how-to-guides/configure-flaky-test-management.md#what-aviator-posts-on-the-pull-request) links to the entry it decided about.
 
-For a history of every individual test, flaky and broken status, and quarantine, see [Flaky Tests](../../flaky-tests/README.md). The AI verdict here marks the failed test flaky there right away, and a rerun that passes makes it eligible for quarantine.
+For a history of every individual test, flaky and broken status, and quarantine, see [Flaky Tests](../../flaky-tests/README.md). When one test failed, the AI verdict here marks it flaky there right away, and each rerun that passes counts toward quarantine.
 
 ## Supported CI providers
 
