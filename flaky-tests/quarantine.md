@@ -23,7 +23,7 @@ All of these must hold:
 * **The test may be quarantined.** Its setting is **Always**, or it's **Auto**, the test is [flaky](how-tests-are-marked-flaky.md), and its collection quarantines automatically. Broken tests are never quarantined automatically.
 * **The flakiness was observed where it counts.** A pass on retry on the default branch, passes on retry on at least two different merge queue commits, or an active `failure_rate` or `failure_count` monitor on the default branch. Pull request branches and AI verdicts don't count.
 * **It failed the same way.** Each failure matches an earlier flaky failure of that test, by its error and stack. A new way of failing still fails the build.
-* **The run is trustworthy.** Every report uploaded and parsed, and was written after the command started. Fewer tests failed than `mass_failure.min_failures`. And the run didn't report fewer tests than the check's recent runs, when those all reported about the same number.
+* **The run is trustworthy.** Every report uploaded and parsed, and was written after the command started. Fewer tests failed than `mass_failure.min_failures`. And the run didn't report fewer tests than the check's last 10 runs on the default branch or in the queue, when those all reported about the same number. Until a check has those 10 runs, none of its failures are quarantined.
 * **The build acted on it.** The exit code is one of `--quarantine-exit-codes` (by default `1`).
 
 **Always** skips the evidence and matching checks, but not the run checks. Only maintainers can set it.

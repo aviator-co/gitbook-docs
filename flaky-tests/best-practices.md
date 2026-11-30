@@ -54,7 +54,7 @@ Make the test reporter report a file that fails to load as a failure. jest-junit
 
 Point `--junit` at the reports this command writes, not a broad glob such as `'**/*.xml'`. A broad glob can pick up another step's reports from the same workspace.
 
-If the same tests run in several environments, such as a matrix over Python versions or operating systems, pass `--variant` on each leg so each keeps its own history. Two legs with the same `--check` and no variant look like retries of each other.
+If the same tests run in several environments, such as a matrix over Python versions or operating systems, pass `--variant` on each leg so each keeps its own history. Two legs with the same `--check` and no variant look like retries of each other, and their test counts mix, so a short run goes unnoticed. On Jenkins, `--variant` defaults to the stage's name.
 
 ## Turn on flaky retry in the queue
 

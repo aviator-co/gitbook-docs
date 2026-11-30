@@ -58,7 +58,7 @@ The `|| rc=$?` keeps a shell running with `-e`, as Jenkins and GitHub Actions do
 | `--junit` | JUnit reports to upload, as a glob such as `'reports/**/*.xml'`. Uploaded on passing builds too. Repeatable. |
 | `--quarantine` | Exit 0 when every failed test is quarantined. Needs `--junit`: without it, or with a bad `--quarantine-exit-codes`, `run` exits 2 without running the command. |
 | `--quarantine-exit-codes` | Exit codes that mean "tests failed", which `--quarantine` may turn into 0. Default `1`. |
-| `--variant` | Keeps a separate history per environment, such as `linux` or `py3.12`. At most 128 characters, no `\|`. |
+| `--variant` | Keeps a separate history per environment, such as `linux` or `py3.12`. At most 128 characters, no `\|`. Default: on Jenkins, the stage's name. |
 | `--branch` | The branch under test. Default: from the CI environment, then git. |
 | `--pull-request` | The pull request number in a PR build. Default: from the CI environment. |
 | `--commit` | The full SHA under test. Default: the PR head in a Jenkins or GitHub Actions `pull_request` build, else `GIT_COMMIT`, then `git rev-parse HEAD`. Pass it when your CI builds a merge of the PR with its target. |
