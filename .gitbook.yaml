@@ -1,2 +1,9 @@
 redirects:
   verify/concepts/why-intent-driven-verification: verify/concepts/review-model.md
+  testdeck-beta: flaky-tests/README.md
+  testdeck-beta/getting-started: flaky-tests/getting-started.md
+  testdeck-beta/testdeck-dashboard: flaky-tests/README.md
+  testdeck-beta/api-and-webhooks: flaky-tests/reference/aviator-ci-cli.md
+  testdeck-beta/slack-notifications: flaky-tests/README.md
+  testdeck-beta/nightly-jobs: flaky-tests/how-tests-are-marked-flaky.md
+  testdeck-beta/auto-rerun-tests: flaky-tests/non-actions-ci.md

@@ -22,7 +22,7 @@ When a CI run fails in one of those parallel build draft PRs, that failing a PR 
 If your test is flaky, this queue reset happens frequently. This slows down the entire queue and affects the efficacy of the team.
 
 {% hint style="info" %}
-This page covers optimistic validation, which waits on later batches without reading the failure. [Flaky test management](flaky-test-management.md) (beta) goes further: it reads the failure, reruns the ones that would pass on a retry, and stops those failures counting against the depth configured here.
+This page covers optimistic validation, which waits on later batches without reading the failure. [Retrying flaky failures in the queue](flaky-test-management.md) (beta) goes further: it reads the failure, reruns the ones that would pass on a retry, and stops those failures counting against the depth configured here.
 {% endhint %}
 
 ## Optimistic validation
