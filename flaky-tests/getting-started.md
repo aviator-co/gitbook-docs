@@ -34,7 +34,7 @@ aviator-ci run --check ci/tests --junit reports/unit.xml --quarantine -- \
 
 Run it on every build: pull requests, the merge queue's drafts and the default branch. The default branch and the queue are where most of the [evidence](how-tests-are-marked-flaky.md) comes from.
 
-To detect flakiness with AI on a test's first failure, also turn on the merge queue's [flaky retry](../mergequeue/how-to-guides/configure-flaky-test-management.md) for the same checks.
+To detect flakiness with AI on a test's first failure, also turn on the merge queue's [flaky retry](../mergequeue/how-to-guides/configure-flaky-test-management.md) for the same checks. It's enabled separately and only runs on a parallel-mode queue.
 
 ## 3. See your tests
 

@@ -6,7 +6,7 @@ description: >-
 
 # Non-Actions CI
 
-Aviator reads and reruns GitHub Actions and Buildkite jobs itself. For other CI, such as Jenkins, two pieces fill the gap:
+Aviator reruns GitHub Actions jobs itself. Every other CI, Buildkite included, reruns through a webhook, and CI such as Jenkins also needs `aviator-ci` to send its results:
 
 | | What it gives you | Needed for |
 | --- | --- | --- |
@@ -29,9 +29,9 @@ aviator-ci run --check continuous-integration/jenkins/tests \
 
 ## Rerunning checks through a webhook
 
-For CI Aviator can't retry, host an endpoint that starts the check again: an AWS Lambda, a small proxy in front of your CI, or anything else that receives HTTPS.
+For CI Aviator can't retry, host an endpoint that starts the check again: an AWS Lambda, a small proxy in front of your CI, or anything else that receives HTTPS. This is part of the merge queue's flaky retry and doesn't need the Flaky Tests add-on.
 
-1. Set the URL as the **rerun URL** under **Settings > Integrations > Webhooks**, and set the account's webhook secret there. Requests are signed with it; without a secret Aviator sends nothing.
+1. Under **Settings > Integrations > Webhooks**, set your endpoint as the **Webhook URL** in **Flaky check reruns**, and create the signing secret there. Requests are signed with it; without a secret Aviator sends nothing.
 2. Opt the repository in:
 
 ```yaml
@@ -44,7 +44,7 @@ merge_rules:
     rerun_start_timeout_seconds: 60   # how long your CI may take to report the rerun
 ```
 
-The webhook is used for every retriable check that isn't a GitHub Actions job. The URL must be `https://` and a public host.
+The webhook is used for every retriable check that isn't a GitHub Actions job, Buildkite included, so your endpoint has to rerun each CI you list. The URL must be `https://` and a public host.
 
 ### The request
 
@@ -76,7 +76,7 @@ Verify `X-Aviator-Signature-SHA256` before acting on a request; see [webhook sig
 
 ### Responding
 
-* Start the check and reply with any `2xx` within 30 seconds. Redirects aren't followed. Anything else means the check wasn't rerun, and the failure is handled as if flaky retry were off.
+* Start the check and reply with any `2xx` within 30 seconds. Redirects aren't followed. Anything else means no rerun is coming, but the failure still doesn't count toward the queue's failure depth.
 * The rerun must report a pending status to GitHub within `rerun_start_timeout_seconds`. Queuing the build is enough.
 * A second failure counts as a real one, and the pull request is dequeued.
 
@@ -93,12 +93,15 @@ AUTH = base64.b64encode(
 
 def handler(event, context):
     body = event["body"]
+    # API Gateway REST APIs keep each header's original case.
+    headers = {k.lower(): v for k, v in event["headers"].items()}
     expected = hmac.new(SECRET.encode(), body.encode(), hashlib.sha256).hexdigest()
-    if not hmac.compare_digest(expected, event["headers"].get("x-aviator-signature-sha256", "")):
+    if not hmac.compare_digest(expected, headers.get("x-aviator-signature-sha256", "")):
         return {"statusCode": 401}
     payload = json.loads(body)
-    # https://jenkins.acme.internal/job/app/42/ -> https://jenkins.acme.internal/job/app
-    job_url = payload["failed_run_url"].rstrip("/").rsplit("/", 1)[0]
+    # .../job/app/42/ or, from multibranch, .../job/app/42/display/redirect -> .../job/app
+    run_url = payload["failed_run_url"].rstrip("/").removesuffix("/display/redirect")
+    job_url = run_url.rsplit("/", 1)[0]
     req = urllib.request.Request(
         f"{job_url}/build", method="POST", headers={"Authorization": f"Basic {AUTH}"}
     )

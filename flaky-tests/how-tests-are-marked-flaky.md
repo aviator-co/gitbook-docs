@@ -60,4 +60,4 @@ flaky_tests:
 
 ## Seeing why
 
-Open a test on the **Flaky tests** page for every status change, which monitor caused it, and the runs behind it. On the merge queue's **Flaky patterns** tab, failures are grouped by signature, and a signature labelled **not flaky** there is never quarantined.
+Open a test on the **Flaky tests** page for every status change, which monitor caused it, and the runs behind it. On the merge queue's **Flaky patterns** tab, failures are grouped by signature, and a signature labelled **not flaky** there is never quarantined automatically. A test set to **Always** is still quarantined.

@@ -1,4 +1,5 @@
 ---
+icon: vial
 description: >-
   Track every test across your CI builds, find the flaky ones, and quarantine
   them so a known flaky failure stops failing builds.
