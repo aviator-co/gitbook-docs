@@ -62,7 +62,7 @@ The `|| rc=$?` keeps a shell running with `-e`, as Jenkins and GitHub Actions do
 | `--branch` | The branch under test. Default: from the CI environment, then git. |
 | `--pull-request` | The pull request number in a PR build. Default: from the CI environment. |
 | `--commit` | The full SHA under test. Default: the PR head in a Jenkins or GitHub Actions `pull_request` build, else `GIT_COMMIT`, then `git rev-parse HEAD`. Pass it when your CI builds a merge of the PR with its target. |
-| `--repo` | `owner/name`. Default: from `GIT_URL`, `BUILDKITE_REPO` or `GITHUB_REPOSITORY`. |
+| `--repo` | `owner/name`. Default: from `GIT_URL`, `BUILDKITE_REPO` or `GITHUB_REPOSITORY`, then the git remote `origin`. |
 | `--build-url` | This build's URL. Default: `BUILD_URL`, `BUILDKITE_BUILD_URL` or the GitHub Actions run. |
 | `--exit-code` | `upload` only: the test command's exit code. Required. With `0`, only reports are uploaded. |
 | `--log` | `upload` only: the test command's output. |
