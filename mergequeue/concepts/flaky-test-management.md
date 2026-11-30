@@ -9,21 +9,21 @@ description: >-
 
 When a CI check fails on a draft PR, Aviator can investigate the failure before deciding what to do about it. It detects flakiness with AI on the first failure, with no flaky history needed: if the failure looks like it would pass on a retry, Aviator reruns the check and keeps the pull request in the queue instead of dequeuing it and resetting everything behind it.
 
-This page covers how Aviator identifies a flaky failure and the two things it does about it — rerunning the check and extending the queue's look-ahead depth. To set it up, see [How to configure flaky test management](../how-to-guides/configure-flaky-test-management.md).
+This page covers how Aviator identifies a flaky failure and the two things it does about it — rerunning the check and extending the queue's look-ahead depth. To set it up, see [How to retry flaky failures in the queue](../how-to-guides/configure-flaky-test-management.md).
 
 For optimistic validation on its own, which waits on later batches without reading the failure, see [Optimistic validation](managing-flaky-tests-in-mergequeue.md).
 
 This page is about the queue's checks. To track individual tests and quarantine flaky ones on every build, see [Flaky Tests](../../flaky-tests/README.md).
 
 {% hint style="info" %}
-Flaky test management is in beta. It is off by default, must be enabled per repository, and during beta also has to be enabled on your account by Aviator. Start in [shadow mode](#shadow-mode), where Aviator records its verdicts without acting on them. See [How to configure flaky test management](../how-to-guides/configure-flaky-test-management.md).
+Flaky retry is in beta. It is off by default, must be enabled per repository, and during beta also has to be enabled on your account by Aviator. Start in [shadow mode](#shadow-mode), where Aviator records its verdicts without acting on them. See [How to retry flaky failures in the queue](../how-to-guides/configure-flaky-test-management.md).
 {% endhint %}
 
 ## The problem
 
 In [parallel mode](parallel-mode/), a failing draft PR dequeues its pull request and cascades into a queue reset. [Optimistic validation](managing-flaky-tests-in-mergequeue.md) softens this by waiting to see whether a later batch passes, but it treats every failure the same way: it has no idea *why* the check failed.
 
-That is the gap this feature fills. A test that fails because a container image could not be pulled and a test that fails because the code is broken are both just "red" to the queue. Flaky test management reads the failure, tells them apart, and retries only the first kind.
+That is the gap this feature fills. A test that fails because a container image could not be pulled and a test that fails because the code is broken are both just "red" to the queue. Flaky retry reads the failure, tells them apart, and retries only the first kind.
 
 ## How Aviator decides
 
@@ -32,9 +32,8 @@ Every failure runs through the same ladder. Each step can answer on its own, and
 1. **Is the check opted in?** If not, it's dequeued as usual.
 2. **Can the failure be read?** No log, no verdict.
 3. **Does the failure name a file this batch changes?** Then it's related, and dequeued.
-4. **Has Aviator seen this failure before?** Then it reuses that verdict.
-5. **Is the same failure hitting unrelated batches?** Then it's a repository-wide incident, not this PR's fault.
-6. **Would a rerun of the same code pass?** AI reads the failure and answers, even on the first failure. Only a clear yes keeps the PR queued and reruns the check.
+4. **Has Aviator seen this failure before, or is it hitting unrelated batches?** A known failure reuses its verdict, and one hitting unrelated batches is a repository-wide incident, not this PR's fault.
+5. **Would a rerun of the same code pass?** AI reads the failure and answers, even on the first failure. Only a clear yes keeps the PR queued and reruns the check.
 
 The steps below explain each one.
 

@@ -241,7 +241,7 @@ If a retry fails again, that is a failure: the pull request is dequeued as norma
 
 ## Tuning alongside optimistic validation
 
-Flaky test management works with [optimistic validation](../concepts/managing-flaky-tests-in-mergequeue.md), and the two interact through `optimistic_validation_failure_depth`.
+Flaky retry works with [optimistic validation](../concepts/managing-flaky-tests-in-mergequeue.md), and the two interact through `optimistic_validation_failure_depth`.
 
 ```yaml
   merge_mode:
@@ -259,11 +259,11 @@ A failure judged transient does not count toward that depth, so the queue looks 
 
 ## Provider support
 
-Available for **GitHub Actions** and **Buildkite**. The concept page covers this in more detail under [supported CI providers](../concepts/flaky-test-management.md#supported-ci-providers).
+Available for **GitHub Actions** and **Buildkite**, and for other CI through a [rerun webhook](#rerunning-checks-through-a-webhook). The concept page covers this in more detail under [supported CI providers](../concepts/flaky-test-management.md#supported-ci-providers).
 
 For GitHub Actions, Aviator retries the individual failing job rather than the whole workflow run, so matrix legs that already passed are not rerun. Jobs depending on the failed job via `needs:` are rerun with it.
 
-For Buildkite, Aviator retries the failing step within the build.
+For Buildkite, Aviator retries the failing step within the build, unless `rerun_through_webhook` is on: then every check that isn't a GitHub Actions job goes to the webhook, Buildkite included.
 
 Checks reporting as commit statuses rather than check runs, such as most Jenkins setups, give Aviator no handle to retry them. Set up a [rerun webhook](#rerunning-checks-through-a-webhook) and Aviator calls it to start the check again. Without one, they can still be investigated and can still stop a transient failure from dequeuing a pull request.
 
@@ -273,6 +273,6 @@ For CI Aviator can't retry itself, such as Jenkins, host an endpoint that starts
 
 ## Related
 
-* [Flaky test management](../concepts/flaky-test-management.md) — how a flake is identified, how it is handled, and the guarantees it holds to
+* [Retrying flaky failures in the queue](../concepts/flaky-test-management.md) — how a flake is identified, how it is handled, and the guarantees it holds to
 * [Optimistic validation](../concepts/managing-flaky-tests-in-mergequeue.md) — waiting on later batches, which this builds on
 * [Parallel mode](../concepts/parallel-mode/) — why a single failing check resets the queue
