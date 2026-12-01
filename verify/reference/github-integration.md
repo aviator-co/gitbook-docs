@@ -55,11 +55,22 @@ Some PRs get a finished check without a verification run:
 | The PR's author hasn't connected their GitHub account         | `failure`          | Connect it under **Settings → Personal → Integrations**.     |
 | The account is out of Verify runs                             | `failure`          | The check links to your plan's billing page.                |
 
+#### Stacked reviews
+
+In a [stacked review](../how-to-guides/verifying-a-stack.md), a run checks the top PR, and its check is copied onto each lower PR whose head the run's commit contains. Before a run covers a PR, its check is pending with one of these titles:
+
+| Title | Meaning |
+| ----- | ------- |
+| **Draft: not verified yet** | The review is a draft. Mark it ready with `aviator verify ready r/123`. |
+| **Ready: not verified yet** | The review is ready and hasn't run yet. |
+| **Waiting for Verify on #&lt;top PR&gt;** | Verify runs on the top PR when it's approved or ready for review, when any PR in the stack is queued, or when someone runs it. |
+| **Stack changed: not verified** | PRs were added or removed, or the stack changed on GitHub, since the last run. |
+
 ### How a PR gets its review
 
 Verify checks a PR against the review it's linked to. When a PR is opened, edited, or marked ready for review, Aviator looks for that review in this order:
 
-1. **A link in the PR body.** If the body contains a review URL (`<your Aviator URL>/r/123`), the PR links to that review. This only works when the PR's author owns the review. Otherwise Aviator comments on the PR and doesn't link it. `/verify-submit` puts this link at the top of the PR body.
+1. **A link in the PR body.** If the body contains a review URL (`<your Aviator URL>/r/123`), the PR links to that review. For a [stacked review](../how-to-guides/verifying-a-stack.md), the link adds the PR to a draft review; add a PR to a ready one with `aviator verify add`. This only works when the PR's author owns the review. Otherwise Aviator comments on the PR and doesn't link it. `/verify-submit` puts this link at the top of the PR body.
 2. **The working branch.** With no link in the body, Aviator looks for the PR author's active reviews in the repo whose working branch matches the PR's branch. If exactly one matches, the PR links to it. If more than one matches, the PR links to none of them.
 3. **Auto-create.** If nothing linked and **Auto-create review on PR open** is on for the repo (see [Connect a repository](../how-to-guides/connect-a-repository.md)), Aviator creates a review from the PR. It does this when a PR is opened, marked ready for review, approved, or queued, never for a draft and never on an edit. It comments on the PR with the review URL, writes an intent from the PR, and starts the first verification run. The review has no acceptance criteria of its own, so the account's invariants alone gate the PR. Add criteria with [`aviator edit`](cli.md#aviator-edit) or in the review. The PR's author owns the review, so their GitHub account has to be connected to Aviator. PRs the repo's [filters](configuration-reference.md#per-repo-filters) keep out, PRs from bots, and PRs whose author isn't connected get a finished check instead of a review (see [When no run starts](#when-no-run-starts)).
 
