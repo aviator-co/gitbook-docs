@@ -4,7 +4,7 @@ description: Install and flags for aviator-ci, the CLI that uploads test results
 
 # aviator-ci CLI
 
-[`aviator-ci`](https://github.com/aviator-co/ci-uploader) is an open-source, single-binary CLI. It uploads JUnit reports from every build and the log of a failed test command, and always exits with the test command's exit code, even if the upload fails. The one exception is `--quarantine`, when every failed test is [quarantined](../quarantine.md).
+[`aviator-ci`](https://github.com/aviator-co/ci-uploader) is an open-source, single-binary CLI. It uploads JUnit reports from every build and the log of a failed test command (except on GitHub Actions, where Aviator reads the job's log from GitHub), and always exits with the test command's exit code, even if the upload fails. The one exception is `--quarantine`, when every failed test is [quarantined](../quarantine.md).
 
 ## Install
 
@@ -61,9 +61,9 @@ The `|| rc=$?` keeps a shell running with `-e`, as Jenkins and GitHub Actions do
 | `--variant` | Keeps a separate history per environment, such as `linux` or `py3.12`. At most 128 characters, no `\|`. Default: on Jenkins, the stage's name. |
 | `--branch` | The branch under test. Default: from the CI environment, then git. |
 | `--pull-request` | The pull request number in a PR build. Default: from the CI environment. |
-| `--commit` | The full SHA under test. Default: the PR head in a Jenkins or GitHub Actions `pull_request` build, else `GIT_COMMIT`, then `git rev-parse HEAD`. Pass it when your CI builds a merge of the PR with its target. |
-| `--repo` | `owner/name`. Default: from `GIT_URL`, `BUILDKITE_REPO` or `GITHUB_REPOSITORY`. |
+| `--commit` | The full SHA under test. Default: the PR head in a Jenkins or GitHub Actions `pull_request` build, or in a Buildkite build of GitHub's test merge commit, else `GIT_COMMIT`, then `git rev-parse HEAD`. Pass it when your CI builds a merge of the PR with its target. |
+| `--repo` | `owner/name`. Default: from `GIT_URL`, `BUILDKITE_REPO` or `GITHUB_REPOSITORY`, then the git remote `origin`. |
 | `--build-url` | This build's URL. Default: `BUILD_URL`, `BUILDKITE_BUILD_URL` or the GitHub Actions run. |
 | `--exit-code` | `upload` only: the test command's exit code. Required. With `0`, only reports are uploaded. |
-| `--log` | `upload` only: the test command's output. |
+| `--log` | `upload` only: the test command's output. Not uploaded on GitHub Actions. |
 | `--started-at` | `upload` only: when the test command started, as Unix seconds or RFC 3339. Required with `--junit`, so reports left by an earlier build aren't counted. |
