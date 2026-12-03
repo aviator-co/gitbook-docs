@@ -9,6 +9,56 @@ hidden: true
 
 {% updates format="full" %}
 
+{% update date="2026-12-02" %}
+## 2026.12.02-3-rc1
+
+frontend: `sha256:b97b9718ecaf77675b973af94db64f5c944529e7e72bf630a9951fcc8ead178e`
+
+mergeit: `sha256:a679dad1681a76dbb0c1e189f4ca2cdeba28dc5098cf0b6c2e105c9de3e26712`
+
+{% hint style="info" %}
+Flaky test detection and quarantine is now in early access. Reach out to us if you'd like to try it.
+{% endhint %}
+
+**MergeQueue**
+
+* A failed emergency merge now resets only the draft PRs that depend on it instead of the whole queue
+* An emergency merge that fails on a merge conflict no longer retries indefinitely
+* A merge GitHub refuses with a rate limit is now retried instead of blocking the PR
+* When the fast-forward merge fallback fails, the PR is now blocked with GitHub's error instead of being retried on every pass
+* In parallel mode, the top draft PR's CI status is now validated against the target branch's required checks instead of the default branch's
+* Fewer GitHub API calls when syncing CI status for the draft PRs at the top of the queue
+* New `MQ_ROTATE_GITHUB_APPS` environment variable spreads GitHub API requests across all configured GitHub apps to avoid rate limits
+* Queues using affected targets can now create draft PRs concurrently instead of one at a time, capped per repository by the new `MQ_MAX_PARALLEL_DRAFTS` environment variable (default 4). This requires a feature flag, reach out to us for details
+* PRs that GitHub has already closed or merged are now reconciled as closed or merged in Aviator
+* Stack auto-detection now ignores closed and already-merged PRs when inferring a stack parent
+* Queues paused through a base branch pattern now show as paused in the pause dialog
+* The status comment's queue position now links to the PR page, and in parallel mode names the draft PR testing it
+* Slack queued notifications now show the PR's position in the queue
+
+**FlexReview**
+
+* FlexReview checks now complete as neutral when a PR merges before its approvals are complete
+* Reopening a PR re-runs its FlexReview checks
+
+**Inbox**
+
+* The Slack Home tab now shows your Inbox with review requests, returned and approved PRs, and counts of waiting and queued PRs
+* Snooze a PR from the Slack Home tab for a day or a week
+* The Slack Home tab prompts you to connect your Aviator and GitHub accounts when they aren't linked
+* Author filters now suggest recent PR authors, with search
+* Closed and merged PRs no longer show as needing your attention, and regain it when reopened
+* PR numbers now link to GitHub
+
+**General**
+
+* A misconfigured SAML identity provider now shows an error message instead of a server error
+* Tokens belonging to deleted users no longer authenticate
+* Removed the Aviator MCP server and OAuth dynamic client registration
+* Database migrations now retry when waiting on a lock instead of stalling the application during an upgrade
+* Container images now include the latest OS package updates
+{% endupdate %}
+
 {% update date="2026-11-17" %}
 ## 2026.11.17-2-rc1
 
