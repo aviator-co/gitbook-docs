@@ -16,6 +16,10 @@ frontend: `sha256:b97b9718ecaf77675b973af94db64f5c944529e7e72bf630a9951fcc8ead17
 
 mergeit: `sha256:a679dad1681a76dbb0c1e189f4ca2cdeba28dc5098cf0b6c2e105c9de3e26712`
 
+{% hint style="warning" %}
+Aviator was not impacted by the nginx vulnerability CVE-2026-123007 ("nginx2shell"). As a precaution, this release includes the patched nginx package, and images now pick up OS security updates on every release.
+{% endhint %}
+
 {% hint style="info" %}
 Flaky test detection and quarantine is now in early access. Reach out to us if you'd like to try it.
 {% endhint %}
@@ -56,7 +60,6 @@ Flaky test detection and quarantine is now in early access. Reach out to us if y
 * Tokens belonging to deleted users no longer authenticate
 * Removed the Aviator MCP server and OAuth dynamic client registration
 * Database migrations now retry when waiting on a lock instead of stalling the application during an upgrade
-* Container images now include the latest OS package updates
 {% endupdate %}
 
 {% update date="2026-11-17" %}
