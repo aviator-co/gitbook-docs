@@ -70,10 +70,11 @@ For on-premise installations, point the CLI at your instance with `AVIATOR_API_H
 | `aviator init`    | Set up your coding agents to capture intent before a PR. See [Set up agent hooks](../how-to-guides/set-up-agent-hooks.md).                                      |
 | `aviator hooks`   | Manage the hooks `init` installed — `aviator hooks uninstall` removes them.                                                                                     |
 | `aviator decisions` | Read and record a review's [decisions](../concepts/decisions.md). See [`aviator decisions`](#aviator-decisions).                                            |
+| `aviator specbits` | Read and submit a review's [specbits](../concepts/specbits.md), and find the guidance that applies to a branch. See [`aviator specbits`](#aviator-specbits). |
 | `aviator invariants` | Manage your account's [invariants](../concepts/invariants.md).                                                                                               |
 | `aviator version` | Print the CLI version.                                                                                                                                          |
 
-`verify`, `runbook`, `sessions`, `show`, `results`, `edit`, `dismiss`, `scenarios`, `decisions`, and `invariants` take `--json` to print a single JSON object instead of the human summary. Reviews are identified by `id` (for example `r/123`) and `url`.
+`verify`, `runbook`, `sessions`, `show`, `results`, `edit`, `dismiss`, `scenarios`, `decisions`, `specbits`, and `invariants` take `--json` to print a single JSON object instead of the human summary. Reviews are identified by `id` (for example `r/123`) and `url`.
 
 ### `aviator sessions`
 
@@ -249,6 +250,75 @@ The response has each item's decision in request order, with its comments. In `l
 
 See [Work with decisions](../how-to-guides/working-with-decisions.md#batch-recipes) for examples and errors.
 
+### `aviator specbits`
+
+Reads and submits a review's [specbits](../concepts/specbits.md): the short tables, notes, and diagrams in its Overview. Requires v0.0.39 or later. `aviator specbits submit --help` prints the current file format.
+
+Before v0.0.39 the command was `aviator artifacts`, which still works as an alias.
+
+| Subcommand | What it does |
+| ---------------------------------------------- | ------------------------------------------------------------------- |
+| `list <review>` | List a review's current specbits. |
+| `show <review> <specbit-id>` | Show one specbit in full, with its Mermaid source. |
+| `submit <review> --file <path>` | Replace the review's specbits with the set in a JSON file. `--file -` reads stdin. |
+| `guidance` | List the [guidance files](../how-to-guides/specbit-guidance-files.md) that apply to the current branch's changed files. Runs locally. |
+
+```bash
+aviator specbits list r/123 --json
+aviator specbits show r/123 31
+aviator specbits submit r/123 --file specbits.json
+aviator specbits guidance --base main
+```
+
+#### File format
+
+```json
+{
+  "summary": "Signed webhooks are checked before they reach the queue",
+  "head_sha": "abc1234",
+  "author": {"role": "coding_agent", "model": "...", "harness": "...", "skills": ["..."]},
+  "specbits": [
+    {
+      "category": "Flow",
+      "title": "Webhook signature gate",
+      "diagram": "flowchart LR\n  hook[Webhook] --> gate[Verify signature]:::new\n  gate --> queue[Queue]:::changed",
+      "body": "Requests with a bad signature get a 401 and [never reach the queue](src/webhooks/gate.py:40-48).",
+      "pr_numbers": [123]
+    }
+  ]
+}
+```
+
+| Key | Description |
+| ------------ | --------------------------------------------------------------------------------- |
+| `summary` | Optional, up to 500 characters. A short primer on what the specbits cover. |
+| `head_sha` | Optional. The commit the specbits were written against. Links to files go to the PR's diff only when this is the PR's head. |
+| `author` | Required. `role` is `person`, `coding_agent`, or `review_agent`, with optional `model`, `harness`, and `skills`. |
+| `specbits` | 1 to 30 specbits. |
+
+Each specbit:
+
+| Key | Description |
+| ------------ | --------------------------------------------------------------------------------- |
+| `category` | Required, up to 100 characters. Specbits with the same category share a tab. |
+| `title` | Required, up to 200 characters. |
+| `body` | Markdown, up to 20,000 characters. A link whose target is `path`, `path:40`, or `path:40-48` from the repo root becomes a link to that file. |
+| `diagram` | Mermaid source, up to 20,000 characters. Nodes with the classes `:::new`, `:::changed`, and `:::removed` are highlighted. |
+| `pr_numbers` | Optional, up to 50. The pull requests this specbit covers, on a review with several. |
+
+A specbit needs a `body`, a `diagram`, or both. Keys not listed here are rejected.
+
+A submit replaces the whole set, so send every specbit every time. To change one, take the `specbit_set` from `aviator specbits list <review> --json`, drop its `id` and `created_at` and each specbit's `id`, edit it, and submit the result.
+
+`submit` needs a user access token, from `aviator login` or a personal token.
+
+#### `guidance` flags
+
+| Flag | Description |
+| -------- | ------------------------------------------------------------------- |
+| `--base` | The branch or commit to compare against. Defaults to the repo's default branch. |
+| `--all` | List every guidance file in the repo, whatever the branch changed. |
+
 ### `aviator runbook`
 
 Creates a runbook from an intent and hands the implementation to Aviator's agent. Acceptance criteria are optional here.
@@ -333,6 +403,8 @@ You rarely type `aviator verify` by hand. The `/verify-submit` skill, from the [
 Run `aviator init` once per repo to have your agent remind you before a PR is opened. See [Set up agent hooks](../how-to-guides/set-up-agent-hooks.md).
 
 The `/aviator:decisions` skill, from the same plugin, records the decisions from your session with `aviator decisions apply`, and `/verify-submit` uses it to record them with the submission. See [Record decisions with /aviator:decisions](../how-to-guides/recording-decisions.md).
+
+The `/aviator:specbits` skill writes a review's specbits and submits them with `aviator specbits submit` once you approve them. See [Add specbits to a review](../how-to-guides/adding-specbits-to-a-review.md).
 
 ### See also
 
