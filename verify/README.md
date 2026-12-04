@@ -62,6 +62,7 @@ A diff shows what changed. It doesn't show what the change was for, whether it w
 | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | [Intent and acceptance criteria](how-to-guides/writing-effective-acceptance-criteria.md) | What the agent submits — what the change is for, and the verifiable assertions it must satisfy. |
 | [Decisions](concepts/decisions.md)                                     | The calls behind a change, with the reason and who made each one, person or agent.     |
+| [Specbits](concepts/specbits.md)                                       | Short tables, notes, and diagrams in a review's Overview that show the shape of the change. |
 | [Invariants](concepts/invariants.md)                                   | Team-defined rules applied to every matching change. Security baseline, data access, conventions. |
 | [Previews](concepts/previews.md)                                       | Ephemeral environments scenarios run against. Per-run, torn down after.                 |
 | [Verification layers](concepts/verification-layers.md)                 | How criteria, invariants, and domain contracts stack.                                   |
@@ -82,4 +83,5 @@ A diff shows what changed. It doesn't show what the change was for, whether it w
 * **Operations:** [Managing previews](how-to-guides/managing-previews.md) · [Seed data for previews](how-to-guides/seed-data-for-previews.md)
 * **Reviewing:** [Review verification on the pull request](how-to-guides/verify-on-github.md) · [Work with decisions](how-to-guides/working-with-decisions.md)
 * **Recording decisions:** [Record decisions with /aviator:decisions](how-to-guides/recording-decisions.md)
+* **Specbits:** [Add specbits to a review](how-to-guides/adding-specbits-to-a-review.md) · [Write specbit guidance for your team](how-to-guides/specbit-guidance-files.md)
 * **Reading results and fixing failures:** [Understanding verification results](how-to-guides/understanding-verification-results.md)

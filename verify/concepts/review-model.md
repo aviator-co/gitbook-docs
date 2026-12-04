@@ -18,8 +18,9 @@ Verify splits review into four questions and answers each one separately.
 | Does it do that? | Acceptance criteria, verdicts, and evidence | Criteria from the author and their agent. Verdicts and evidence from Verify |
 | Does it break our standing rules? | [Invariants](invariants.md) | The team's catalog. Verdicts and evidence from Verify |
 | Why is it built this way, and who made the call? | [Decisions](decisions.md) | The author, their agent, reviewers, and review agents |
+| What does the change look like? | [Specbits](specbits.md) | The author's agent, with the author's approval |
 
-The first three tell you whether the change does what was agreed. The last one tells you whether what was agreed, and how it was built, was the right call.
+The first three tell you whether the change does what was agreed. Decisions tell you whether what was agreed, and how it was built, was the right call. Specbits are there to make the change quicker to take in, and nothing judges them.
 
 ### Why decisions are the core
 
