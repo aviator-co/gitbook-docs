@@ -9,7 +9,7 @@ Intent is easiest to capture while the reasoning behind a change is still in the
 * The [Aviator CLI](../reference/cli.md)
 * An API token, as `AVIATOR_API_TOKEN` or in `~/.config/aviator/config.yaml` — see [Authentication](../reference/cli.md#authentication)
 * The `/verify-submit` skill from the [Aviator agent plugins](https://github.com/aviator-co/agent-plugins)
-* A supported agent — Claude Code or Codex
+* A supported agent — Claude Code, Codex, or Cursor
 
 ### Run init
 
@@ -27,11 +27,11 @@ By default it sets up the whole repo. It asks which agents to cover, then writes
 
 | `--scope`        | Where the hook is written                                                  | Who it covers                                              |
 | ---------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `team` (default) | `.claude/settings.json` or `.codex/hooks.json` in the repository           | Everyone who works on this repo, once you commit the files |
-| `self`           | Your own agent config: `~/.claude/settings.json`, `~/.codex/hooks.json`    | You, in every repository on this machine                   |
+| `team` (default) | `.claude/settings.json`, `.codex/hooks.json` or `.cursor/hooks.json` in the repository | Everyone who works on this repo, once you commit the files |
+| `self`           | Your own agent config: `~/.claude/settings.json`, `~/.codex/hooks.json`, `~/.cursor/hooks.json` | You, in every repository on this machine |
 | `local`          | `.claude/settings.local.json` in the repository. Claude Code only.         | You, in this repository only                               |
 
-Use `team` to roll Verify out to a team. Committing the files is what shares it. Use `self` to get the hooks without adding anything to any repository, in every repo you work in on this machine. Use `local` to try Verify in one repo without committing anything. Don't commit `.claude/settings.local.json`. Codex has no per-user repo config, so `local` skips it. If you've set `CLAUDE_CONFIG_DIR` or `CODEX_HOME`, the CLI honors them.
+Use `team` to roll Verify out to a team. Committing the files is what shares it. Use `self` to get the hooks without adding anything to any repository, in every repo you work in on this machine. Use `local` to try Verify in one repo without committing anything. Don't commit `.claude/settings.local.json`. Codex and Cursor have no per-user repo config, so `local` skips them. If you've set `CLAUDE_CONFIG_DIR` or `CODEX_HOME`, the CLI honors them.
 
 #### Which agents to cover
 
@@ -55,6 +55,18 @@ The hooks only inject text. None of them submits anything or blocks a tool call.
 
 Codex won't fire a hook it hasn't been told to trust. After running `aviator init`, run `/hooks` inside Codex and trust the Aviator hook. Until you do, the configuration is in place but nothing fires.
 
+### Cursor
+
+`aviator init --agents=cursor` writes Cursor's own `hooks.json`. The three hooks work the same way, on Cursor's `sessionStart`, `preToolUse` and `postToolUse` events, and watch Cursor's shell tool and the GitHub MCP server's `create_pull_request`.
+
+For the `/verify-submit` and decisions skills, install the `aviator` plugin from the `aviator-co/agent-plugins` marketplace in Cursor's plugin settings, or copy both skills into `.cursor/skills/`. If you also use Claude Code with the plugin installed, Cursor picks it up from there.
+
+Cursor also runs Claude Code's hooks. Where Cursor's own Aviator hooks are installed, the Claude Code ones stay quiet inside Cursor, so each reminder arrives once.
+
+Tested on Cursor 3.32 on macOS. Cursor versions without the generic `preToolUse` and `postToolUse` hook events only get the session-start instruction. Cursor on Windows runs hooks through PowerShell, which can't run them yet, so it gets no reminders.
+
+Each teammate needs an `aviator` CLI recent enough to know Cursor. With an older one, the session-start instruction says to run `brew upgrade aviator-co/tap/aviator`, and the other two hooks do nothing.
+
 ### Non-interactive use
 
 For provisioning scripts, machine images, and other places where nobody is there to answer the agent prompt, pass the answers as flags:
@@ -66,7 +78,7 @@ aviator init --scope team --agents claude,codex --yes
 | Flag       | Description                                                                                         |
 | ---------- | ----------------------------------------------------------------------------------------------------- |
 | `--scope`  | `team` (the default), `self`, or `local`.                                                           |
-| `--agents` | Comma-separated agent ids (`claude`, `codex`). Defaults to all supported agents for `team`, and the ones detected on this machine otherwise. |
+| `--agents` | Comma-separated agent ids (`claude`, `codex`, `cursor`). Defaults to all supported agents for `team`, and the ones detected on this machine otherwise. |
 | `--yes`    | Skip the prompts.                                                                                   |
 
 ### Removing the hooks
