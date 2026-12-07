@@ -35,6 +35,10 @@ In the search box, type "aviator" and select:
 
 This makes verification a required check. PRs cannot merge until verification passes.
 
+{% hint style="info" %}
+When verification is off for the workspace, set to Manual only and no run was started, or out of credits, the check is **neutral**, titled "Review ready, not verified", and links to the review. GitHub counts a neutral check as passing, so a required Verify check never blocks merging in that case. See [Reviewing without verification](../reviewing-without-verification.md) and [Pricing and limits](../pricing-and-limits.md).
+{% endhint %}
+
 #### 4. Optional: Require branches to be up to date
 
 Enable this option if you want PRs to be based on the latest target branch:
@@ -56,6 +60,7 @@ Open a PR for a branch where you've submitted an intent with `/verify-submit` or
 1. The `aviator/verify` check appears.
 2. Merge button is disabled until verification passes.
 3. If verification fails, the PR cannot be merged (without admin override).
+4. If verification is off or out of credits, the check is neutral and the PR can merge.
 
 ### Bypassing verification
 
