@@ -56,6 +56,8 @@
   * [Setting up your machine](verify/setting-up-your-machine.md)
   * [Your first verification](verify/your-first-spec.md)
   * [Setting up org invariants](verify/setting-up-org-invariants.md)
+  * [Reviewing without verification](verify/reviewing-without-verification.md)
+  * [Pricing and limits](verify/pricing-and-limits.md)
   * [Concepts](verify/concepts/README.md)
     * [How Verify reviews a change](verify/concepts/review-model.md)
     * [Decisions](verify/concepts/decisions.md)
