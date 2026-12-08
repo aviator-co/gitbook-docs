@@ -1,3 +1,7 @@
+---
+description: Point Verify at a preview your CI deploys.
+---
+
 # Registering an external preview
 
 Some teams already deploy an ephemeral environment for every pull request from their own CI. An **endpoint preview** lets Verify use that environment instead of building one: your pipeline deploys the app as it always has, then registers the resulting URL with Aviator, and verification runs against it.

@@ -1,3 +1,7 @@
+---
+description: Have your agent record the calls from its session as decisions on the review.
+---
+
 # Record decisions with /aviator:decisions
 
 `/aviator:decisions` reads your agent session, drafts the calls behind your PR as [decisions](README.md), and records them on its review once you confirm.

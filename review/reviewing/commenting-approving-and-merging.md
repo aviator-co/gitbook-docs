@@ -1,3 +1,7 @@
+---
+description: Ask questions on a review, approve on GitHub or pass it back, and merge.
+---
+
 # Commenting, approving and merging
 
 This page covers what you can do from a review page once you've read it: ask questions, approve or hand it back, and merge.
@@ -7,6 +11,8 @@ This page covers what you can do from a review page once you've read it: ask que
 Use the comment button next to the intent, the overview, a decision, a criterion, a scenario or a piece of evidence to start a thread on it. Every thread shows up in the **Conversation** tab in the side panel. Pick a thread there to jump to what it's about, or use **Show resolved** to see threads that are done.
 
 Comments support Markdown. Resolve a thread when it's answered, and reopen it if it comes back.
+
+These comments are about the review, so they stay in Aviator. To comment on the code, open a pull request's diff from the review. Those comments sync with the pull request on GitHub. See [Comments sync with GitHub](comments-sync-with-github.md).
 
 A comment on a decision is part of that decision's thread. Replying to a settled decision reopens it. See [Work with decisions](../decisions/working-with-decisions.md).
 

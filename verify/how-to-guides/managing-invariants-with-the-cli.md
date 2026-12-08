@@ -1,3 +1,7 @@
+---
+description: Create, edit and review invariants from the aviator CLI.
+---
+
 # Managing invariants with the CLI
 
 You can review and manage your account's [invariants](../concepts/invariants.md) from the terminal with the [`aviator` CLI](../../review/reference/cli.md). This guide covers what makes an invariant worth keeping, then the commands.

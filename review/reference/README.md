@@ -1,3 +1,7 @@
+---
+description: Commands, hooks and the GitHub integration, for day-to-day use.
+---
+
 # Reference
 
 Look things up here once you're using reviews day to day.

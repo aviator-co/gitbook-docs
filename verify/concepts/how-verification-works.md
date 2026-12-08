@@ -1,3 +1,7 @@
+---
+description: How a run goes from acceptance criteria to scenarios, evidence and results, and when it runs.
+---
+
 # How verification works
 
 This page follows one verification run from start to finish: which criteria it checks, how it gathers evidence, how it reaches a result, and when it runs.

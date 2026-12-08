@@ -8,7 +8,7 @@ Coding agents write code faster than anyone can check it, and reading diffs does
 
 **[Start with your first review →](review/your-first-review.md)** Sign up, connect GitHub, set up your coding agent, and share the review it opens. Free.
 
-<table data-card-size="large" data-column-title-hidden data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><h4>Review</h4></td><td>The intent, the decisions and the change in one place your team reads instead of the diff. Free.</td><td></td><td><a href="review/">review</a></td></tr><tr><td><h4>Verify</h4></td><td>Checks the running code against the review's acceptance criteria, with evidence you can see.</td><td></td><td><a href="verify/">verify</a></td></tr></tbody></table>
+<table data-card-size="large" data-column-title-hidden data-view="cards"><thead><tr><th></th><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><h4>Review</h4></td><td>The intent, the decisions and the change in one place your team reads instead of the diff. Comments sync with GitHub. Free.</td><td></td><td><a href="review/">review</a></td></tr><tr><td><h4>Verify</h4></td><td>Checks the running code against the review's acceptance criteria, with evidence you can see.</td><td></td><td><a href="verify/">verify</a></td></tr></tbody></table>
 
 ## Then ship it
 

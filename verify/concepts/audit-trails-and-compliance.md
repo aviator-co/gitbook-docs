@@ -1,3 +1,7 @@
+---
+description: What Verify records for each change, and how it maps to compliance frameworks.
+---
+
 # Audit trails and compliance
 
 Every Verify run produces an immutable record of what was submitted, what ran, what was found, and what was approved or waived. This page covers what's recorded, how it composes into a chain you can hand an auditor, and how Verify maps to common compliance frameworks.

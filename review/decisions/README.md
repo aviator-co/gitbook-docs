@@ -1,3 +1,7 @@
+---
+description: The calls behind a change, what each one records, and who made it.
+---
+
 # Decisions
 
 A decision records a call behind a pull request that a reviewer could reasonably ask "why?" about. Each one belongs to a single review, is either open or settled, and has a comment thread. Every entry says who made it, and whether that was a person or an agent.

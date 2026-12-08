@@ -1,3 +1,7 @@
+---
+description: Build your team's first set of invariants and check they apply.
+---
+
 # Setting up org invariants
 
 Invariants are rules that apply to every matching change. Instead of asking the agent to assert "requires authentication" on every submission, you encode it once. Every matching review is then checked automatically.

@@ -1,3 +1,7 @@
+---
+description: Keep previews fast, fresh and open for as long as reviewers need.
+---
+
 # Managing previews
 
 Once a preview is up, the ongoing work is keeping it fast, fresh, and matched to what scenarios need. This guide covers the recurring decisions.

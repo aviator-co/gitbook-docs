@@ -1,5 +1,5 @@
 ---
-description: Configuration surface for Verify — per-repo verify.yaml and account-level settings.
+description: "Every Verify setting: per-repo verify.yaml and account-level settings."
 ---
 
 # Configuration reference

@@ -1,3 +1,7 @@
+---
+description: Team rules that Verify checks on every matching change.
+---
+
 # Invariants
 
 An **invariant** is a team-defined rule that Verify applies to every matching change. Where user-supplied acceptance criteria describe what *this* change should do, invariants describe what *every* change should respect. They live in your Aviator account and update once for everyone.

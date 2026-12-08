@@ -1,3 +1,7 @@
+---
+description: The running environment Verify tests your change in, and when you need one.
+---
+
 # Previews
 
 A **preview** is an ephemeral environment Verify builds on demand and runs scenarios against. It's how Verify makes behavioral claims real — every "the endpoint returns X" criterion needs the code to actually run somewhere, and the preview is that somewhere.

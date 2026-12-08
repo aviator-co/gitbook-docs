@@ -1,3 +1,7 @@
+---
+description: Write acceptance criteria Verify can check reliably.
+---
+
 # Writing effective acceptance criteria
 
 Good acceptance criteria are specific, verifiable, and complete. This guide shows how to write criteria that lead to accurate verification.

@@ -1,3 +1,7 @@
+---
+description: Load the data your scenarios need into a preview.
+---
+
 # Seed data for previews
 
 Scenarios are only as good as the state they run against. A preview that boots with no data, or with different data each run, produces verdicts you can't trust. This guide covers the seeding strategies that work.

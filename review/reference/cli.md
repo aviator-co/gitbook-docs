@@ -1,3 +1,7 @@
+---
+description: Every aviator command, for you and your coding agent.
+---
+
 # Aviator CLI
 
 The `aviator` CLI opens and updates reviews from your terminal or from inside a coding agent: the intent, acceptance criteria and decisions, and the Verify runs that check them. It's the preferred way to talk to Aviator.

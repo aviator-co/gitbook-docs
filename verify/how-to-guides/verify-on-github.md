@@ -1,3 +1,7 @@
+---
+description: Read results, rerun and waive from the Verify tab on the pull request.
+---
+
 # Review verification on the pull request
 
 With the [Aviator Chrome extension](../../mergequeue/aviator-chrome-extension.md), a **Verify** tab appears in the pull request's tab row, next to Files changed. It's a trimmed-down, live view of the review page, so you can see why verification failed and unblock the PR without leaving GitHub.

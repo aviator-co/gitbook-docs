@@ -1,3 +1,7 @@
+---
+description: Every field of a preview's configuration.
+---
+
 # Preview YAML reference
 
 This page documents the `preview` block of your Verify configuration, edited in the Aviator dashboard under **Verify → Settings → Verify** (with the repo selected). For the concept of what a preview is and how it fits in, see [Concepts: Previews](../concepts/previews.md).

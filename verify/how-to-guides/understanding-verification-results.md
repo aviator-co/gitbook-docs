@@ -1,3 +1,7 @@
+---
+description: Read a Verify result, find out why it failed, and fix it.
+---
+
 # Understanding verification results
 
 This page covers how to read a review's verification results, tell how each criterion was checked, find the evidence behind a verdict, and fix a failure. It's written so a coding agent can follow it step by step, and every step names the command or the place in Aviator that does it.

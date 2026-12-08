@@ -1,13 +1,22 @@
+---
+description: Connect a GitHub repository to Aviator and pick its settings.
+---
+
 # Connect a repository
 
 This page covers connecting a GitHub repository to Aviator, so reviews can be opened on it and its pull requests link back to them. If you went through onboarding, your first repository is already connected.
 
-### Prerequisites
+### Who does what
 
-* An Aviator account. Sign up at [app.aviator.co](https://app.aviator.co).
-* Admin or owner access to the GitHub organization, or someone who has it to approve the install.
+| Step | Who |
+| --- | --- |
+| Install the GitHub App | A GitHub org owner. Anyone else can request it, and the owner approves it on GitHub. |
+| Configure the repository | An Aviator admin or maintainer. |
+| Set up the coding agents | Anyone who can merge to the repository. |
 
 ### 1. Install the GitHub App
+
+A GitHub org owner installs the app. If you aren't one, GitHub sends your request to an owner, and onboarding waits until they approve it.
 
 Onboarding asks you to **Connect to GitHub**, which installs the Aviator GitHub App. To do it later, go to **Settings → Integrations → GitHub** in Aviator.
 
@@ -20,7 +29,7 @@ If you can't install the app on your organization, onboarding also takes a fine-
 
 ### 2. Configure the repository
 
-Go to **Settings → Verify → Verify** and pick the repository. You can set:
+An Aviator admin or maintainer goes to **Settings → Verify → Verify** and picks the repository. If the repository hasn't been through onboarding yet, start it there first: Aviator scans the repository and suggests starter [invariants](../verify/concepts/invariants.md). The settings below appear once it's done.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
@@ -32,7 +41,7 @@ You don't need a preview to get started. See [Configuration reference](../verify
 
 ### 3. Set up the repository's coding agents
 
-Connecting the repository is half the setup. The other half is the coding agents that write each review. Run this once from a clone of the repository:
+Connecting the repository is half the setup. The other half is the coding agents that write each review. Someone who can merge to the repository runs this once from a clone of it:
 
 ```bash
 aviator init

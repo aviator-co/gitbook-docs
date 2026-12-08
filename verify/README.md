@@ -1,4 +1,5 @@
 ---
+description: Agents write code faster than anyone can check it. Verify checks the running change against its acceptance criteria, with evidence.
 icon: shield-check
 ---
 

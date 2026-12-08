@@ -1,3 +1,7 @@
+---
+description: Sign up, connect GitHub, set up your coding agent and share your first review. Free.
+---
+
 # Your first review
 
 This page walks you from sign-up to a review your teammate can read. It takes about 10 minutes, and you need a repository on GitHub and one of Claude Code, Codex or Cursor.
@@ -12,11 +16,11 @@ Sign up at [app.aviator.co](https://app.aviator.co). Onboarding asks what you wa
 
 ## 2. Connect GitHub
 
-Click **Connect to GitHub** and install the Aviator GitHub App on the repositories you want reviews for. If you can't install the app on your organization, use a fine-grained personal access token instead. Onboarding lists the permissions it needs.
+Click **Connect to GitHub** and install the Aviator GitHub App on the repositories you want reviews for. A GitHub org owner installs it. If you can't install the app on your organization, use a fine-grained personal access token instead. Onboarding lists the permissions it needs.
 
-If your GitHub org needs an owner to approve the install, onboarding waits until they do.
+If you aren't an owner, GitHub sends your request to one, and onboarding waits until they approve it.
 
-Then pick a repository. Aviator starts scanning it for team rules while you carry on.
+Then pick a repository. Aviator starts scanning it for team rules ([invariants](../verify/concepts/invariants.md)) while you carry on.
 
 ## 3. Set up your agent
 
@@ -39,7 +43,7 @@ Codex and Cursor need one more step each, which onboarding lists:
 
 If your GitHub account isn't linked to Aviator yet, onboarding asks you to link it first. Approving pull requests from a review needs it.
 
-Not on Homebrew, or something didn't work? See [Setting up your machine](setting-up-your-machine.md).
+Not on Homebrew, or something didn't work? See [Setting up your machine](setting-up-your-machine.md) and [Troubleshooting](troubleshooting.md).
 
 ## 4. Open your first review
 
@@ -49,13 +53,13 @@ Go to a branch with work in progress or an open pull request. Restart your agent
 Use the verify-submit skill to submit this branch for review. Show me the intent and acceptance criteria before you submit.
 ```
 
-Your agent writes the intent, the acceptance criteria and the decisions behind the change, and shows them to you. Fix anything that's off, then let it submit. It prints a link like `https://app.aviator.co/r/218`, and onboarding shows **Your agent has sent a review** with the same link.
+Your agent writes the [intent](concepts/intent.md), the [acceptance criteria](../verify/how-to-guides/writing-effective-acceptance-criteria.md) and the [decisions](decisions/README.md) behind the change, and shows them to you. Fix anything that's off, then let it submit. It prints a link like `https://app.aviator.co/r/218`, and onboarding shows **Your agent has sent a review** with the same link.
 
 For new work you don't need the prompt. The hooks remind your agent, and it asks you before it opens the pull request.
 
 ## 5. Share it with your reviewer
 
-Open the review. Under **Participants**, add the people who review your pull requests, or use **Copy link** and send it to them. They need to be in your Aviator workspace to open it. See [Sharing a review](reviewing/sharing-a-review.md).
+Open the review. Under **Participants**, add the people who review your pull requests, or use **Copy link** and send it to them. They need to be in your Aviator workspace to open it, and only a workspace admin can invite them. See [Sharing a review](reviewing/sharing-a-review.md).
 
 Your reviewer reads the intent and decisions, comments on anything they want to ask about, and approves on GitHub from the review page. See [Reading a review](reviewing/reading-a-review.md).
 

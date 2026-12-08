@@ -1,3 +1,7 @@
+---
+description: Run the implementing agent in an Aviator sandbox instead of on your machine.
+---
+
 # Running with remote agents
 
 The default Verify flow is local: you work with your coding agent in your editor, and the [Aviator CLI](../../review/reference/cli.md) submits the intent when you're done. This guide covers the alternative — running the agent remotely through Aviator Runbooks.

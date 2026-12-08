@@ -1,3 +1,7 @@
+---
+description: The GitHub App, how a pull request finds its review, and the aviator/verify check.
+---
+
 # GitHub integration
 
 Reference for how reviews and Verify work with GitHub.

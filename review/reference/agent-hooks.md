@@ -1,3 +1,7 @@
+---
+description: What aviator init installs in your coding agent, who it covers, and how to remove it.
+---
+
 # Set up agent hooks
 
 Intent is easiest to capture while the reasoning behind a change is still in the agent's context. Once the PR is open and the session has moved on, it has to be reconstructed from the diff — which is exactly what a review needs and the diff doesn't carry.

@@ -1,3 +1,7 @@
+---
+description: Run the change yourself and have Verify judge your evidence.
+---
+
 # Submitting evidence from your own run
 
 Some changes can't be exercised in a preview: there is no ephemeral environment for the repo yet, the change needs data or hardware a preview doesn't have, or you already ran it on your machine and watched it work. An **externally verified review** lets you hand Verify what you saw. You run the change yourself, describe the scenarios you exercised and attach the screenshots and responses each step produced, and Verify judges the acceptance criteria against that evidence the same way it judges evidence it collected itself.

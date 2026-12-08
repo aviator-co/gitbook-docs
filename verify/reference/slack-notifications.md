@@ -1,3 +1,7 @@
+---
+description: The Slack messages Verify sends when a run fails, and what you can do from them.
+---
+
 # Slack notifications
 
 When a verification run finishes, Verify DMs the PR author the result — and lets them re-run verification, waive a failing invariant, or remove a failing criterion without leaving Slack.

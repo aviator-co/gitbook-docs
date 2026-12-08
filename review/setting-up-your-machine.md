@@ -1,3 +1,7 @@
+---
+description: Install the CLI and the Aviator skill on your machine, and fix an agent that doesn't open reviews.
+---
+
 # Setting up your machine
 
 Use this page when your team already uses Aviator and you're setting up your own machine, when you can't use Homebrew, or when your agent doesn't open reviews. If you're new to Aviator, start with [Your first review](your-first-review.md).

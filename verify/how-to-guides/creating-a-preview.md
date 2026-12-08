@@ -1,3 +1,7 @@
+---
+description: Set up a preview so Verify can run your change.
+---
+
 # Creating a preview
 
 This guide walks through adding a preview to a repo end-to-end: registering an image with Aviator, declaring runtime secrets, configuring the preview in your Aviator Verify settings, and confirming it boots.

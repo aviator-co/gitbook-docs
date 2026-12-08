@@ -1,3 +1,7 @@
+---
+description: Have your own infrastructure start a preview when Verify asks for one.
+---
+
 # Provisioning a preview on request
 
 An endpoint preview is usually registered by CI on every push. When a deploy is expensive, or environments come from a limited pool, you may not want one per push — only one per verification. With a `provision` block on the endpoint preview, Aviator asks your system for a preview when a verification run needs one, and tells it when the preview is no longer in use. Your system builds it, registers it, and reclaims it.

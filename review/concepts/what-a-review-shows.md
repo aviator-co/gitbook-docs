@@ -1,3 +1,7 @@
+---
+description: The four questions a review answers, where each answer comes from, and what a review doesn't do.
+---
+
 # What a review shows
 
 A review gives your reviewer what they need to trust a change without rebuilding the author's reasoning from the diff. This page covers what's on it, where each part comes from, and what's left for a person to judge.
@@ -46,13 +50,14 @@ See [Author and reviewer](../decisions/README.md#author-and-reviewer) for how th
 6. **The reviewer and author go back and forth.** The reviewer comments on or reopens decisions, and the author or their agent answers and settles them. See [Work with decisions](../decisions/working-with-decisions.md).
 7. **The reviewer approves** from the review page, and the pull request moves on to your normal merge flow. See [Commenting, approving and merging](../reviewing/commenting-approving-and-merging.md).
 
-## What a review doesn't establish
+## Limits
 
-* **A criterion nobody wrote isn't checked.** Part of a review is asking whether the criteria cover the right things.
-* **A result is a judgment made from evidence, and it can be wrong.** Read the evidence for the criteria you care about most.
-* **A call nobody recorded doesn't appear.** No decisions on a review doesn't mean no calls were made.
-* **Decisions aren't verified.** Nothing checks that a decision's summary or resolution is true of the code.
-* **The diff still matters.** A review changes where review starts. Read the code wherever your judgment needs it.
+* **Without Verify, a review doesn't check that the code works.** It shows what the change is meant to do, not whether it does it. [Verify](../../verify/README.md) runs the change against its criteria.
+* **A criterion nobody wrote isn't checked.** Part of a review is asking whether the criteria cover the right things. See [Writing effective acceptance criteria](../../verify/how-to-guides/writing-effective-acceptance-criteria.md), and [invariants](../../verify/concepts/invariants.md) for the rules every change should follow.
+* **A Verify result is a judgment from evidence, and it can be wrong.** Read the evidence for the criteria you care about most. See [Understanding verification results](../../verify/how-to-guides/understanding-verification-results.md).
+* **A call nobody recorded doesn't appear.** No decisions on a review doesn't mean no calls were made. See [Record decisions](../decisions/recording-decisions.md).
+* **Decisions aren't verified.** Nothing checks that a decision's summary is true of the code. See [What decisions don't do](../decisions/README.md#what-decisions-dont-do).
+* **It doesn't replace the code.** A review changes where review starts. Read the diff wherever your judgment needs it. See [Comments sync with GitHub](../reviewing/comments-sync-with-github.md).
 
 ## See also
 

@@ -1,3 +1,7 @@
+---
+description: Block merges until the aviator/verify check passes.
+---
+
 # Configuring branch protection
 
 ## How to

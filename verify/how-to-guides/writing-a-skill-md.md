@@ -1,3 +1,7 @@
+---
+description: Tell Verify how to sign in to and find its way around your running app.
+---
+
 # Writing a Verify skill
 
 A **Verify skill** is a short markdown file that tells Verify how to drive your running app — how to sign in, what's worth checking, and where things live. It's the app-specific knowledge the agent can't infer from your code alone.

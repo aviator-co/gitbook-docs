@@ -1,3 +1,7 @@
+---
+description: Read, answer, settle and reopen the decisions on a review.
+---
+
 # Work with decisions
 
 This page covers how reviewers, authors, and their agents read, answer, settle, and reopen [decisions](README.md) on a review.

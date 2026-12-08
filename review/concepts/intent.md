@@ -1,3 +1,7 @@
+---
+description: What belongs in a review's intent, and where it comes from.
+---
+
 # Intent
 
 The intent is the first thing on a review: a few sentences on what the change is for. This page covers what belongs in it and where it comes from.
