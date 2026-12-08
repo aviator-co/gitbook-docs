@@ -62,7 +62,7 @@ To respond:
 | ---------------------------------------------- | ----------------------------------------------------------------------- |
 | Ask about or add to an open decision | **Reply…** on its thread, then **Reply**. |
 | Disagree with a settled decision | **Reply…** on its thread, then **Reply and reopen**. It moves back to Open. |
-| Reopen a settled decision | **Reopen** on its thread. |
+| Reopen a settled decision | Reply on its thread and choose **Reply and reopen**. A reopen needs a comment saying why. |
 | Settle an open decision | **Edit decision** on its row, then pick an outcome and write the resolution. |
 | Raise something new | Ask your agent, or use the CLI. The page doesn't do this yet. |
 
