@@ -106,7 +106,7 @@ Selected invariants are materialized as acceptance criteria on the review, tagge
 Two consequences:
 
 * **You don't need to think about invariants when writing the intent.** The selector handles eligibility. Your acceptance criteria stay focused on what's specific to this change.
-* **Invariant verdicts and user-criterion verdicts look identical in the review document.** The only visible difference is the source tag, and the fact that invariant criteria can't be edited per review (they can be waived).
+* **Invariant verdicts and user-criterion verdicts look identical in the review page.** The only visible difference is the source tag, and the fact that invariant criteria can't be edited per review (they can be waived).
 
 ### Writing a good invariant
 
@@ -191,7 +191,7 @@ Category: `functional_correctness`.
 
 ### Waivers
 
-Invariant verdicts can be waived with a categorized reason, from the review document, from the [Verify tab on the pull request](../how-to-guides/verify-on-github.md), or with [`aviator dismiss`](../reference/cli.md#aviator-dismiss):
+Invariant verdicts can be waived with a categorized reason, from the review page, from the [Verify tab on the pull request](../how-to-guides/verify-on-github.md), or with [`aviator dismiss`](../../review/reference/cli.md#aviator-dismiss):
 
 | Waiver category    | When to use it                                                                 |
 | ------------------ | ------------------------------------------------------------------------------ |
@@ -207,6 +207,6 @@ Every waiver is recorded in the audit trail with the reviewer, the category, and
 
 * [Setting up org invariants](../setting-up-org-invariants.md) — step-by-step setup
 * [Managing invariants with the CLI](../how-to-guides/managing-invariants-with-the-cli.md)
-* [Verification layers](verification-layers.md) — how invariants compose with criteria in a run
+* [How verification works](how-verification-works.md) — how invariants compose with criteria in a run
 * [How verification works](how-verification-works.md) — the verifier pipeline
 * [How to: Writing a SKILL.md](../how-to-guides/writing-a-skill-md.md) — for runtime context, not for rules

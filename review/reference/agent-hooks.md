@@ -1,13 +1,13 @@
 # Set up agent hooks
 
-Intent is easiest to capture while the reasoning behind a change is still in the agent's context. Once the PR is open and the session has moved on, it has to be reconstructed from the diff — which is exactly the information Verify needs and the diff doesn't carry.
+Intent is easiest to capture while the reasoning behind a change is still in the agent's context. Once the PR is open and the session has moved on, it has to be reconstructed from the diff — which is exactly what a review needs and the diff doesn't carry.
 
 `aviator init` sets up your coding agents to capture that intent as you open a pull request. It installs three hooks: a standing instruction at the start of every session, a reminder when the agent opens a PR, and a check-in after each commit or push, which also points the agent at a PR's decisions when it pulls one up to review.
 
 ### Prerequisites
 
-* The [Aviator CLI](../reference/cli.md)
-* An API token, as `AVIATOR_API_TOKEN` or in `~/.config/aviator/config.yaml` — see [Authentication](../reference/cli.md#authentication)
+* The [Aviator CLI](cli.md)
+* An API token, as `AVIATOR_API_TOKEN` or in `~/.config/aviator/config.yaml` — see [Authentication](cli.md#authentication)
 * The `/verify-submit` skill from the [Aviator agent plugins](https://github.com/aviator-co/agent-plugins)
 * A supported agent — Claude Code, Codex, or Cursor
 
@@ -31,7 +31,7 @@ By default it sets up the whole repo. It asks which agents to cover, then writes
 | `self`           | Your own agent config: `~/.claude/settings.json`, `~/.codex/hooks.json`, `~/.cursor/hooks.json` | You, in every repository on this machine |
 | `local`          | `.claude/settings.local.json` in the repository. Claude Code only.         | You, in this repository only                               |
 
-Use `team` to roll Verify out to a team. Committing the files is what shares it. Use `self` to get the hooks without adding anything to any repository, in every repo you work in on this machine. Use `local` to try Verify in one repo without committing anything. Don't commit `.claude/settings.local.json`. Codex and Cursor have no per-user repo config, so `local` skips them. If you've set `CLAUDE_CONFIG_DIR` or `CODEX_HOME`, the CLI honors them.
+Use `team` to roll Aviator out to a team. Committing the files is what shares it. Use `self` to get the hooks without adding anything to any repository, in every repo you work in on this machine. Use `local` to try it in one repo without committing anything. Don't commit `.claude/settings.local.json`. Codex and Cursor have no per-user repo config, so `local` skips them. If you've set `CLAUDE_CONFIG_DIR` or `CODEX_HOME`, the CLI honors them.
 
 #### Which agents to cover
 
@@ -47,9 +47,9 @@ Everyone the setup covers needs the CLI installed, their own `AVIATOR_API_TOKEN`
 
 **`PreToolUse`** runs `aviator hooks pre-tool-use`. It watches for PR-opening calls — `gh pr create`, `av pr`, and the GitHub MCP server's `create_pull_request` tool — and injects a reminder when it sees one. Treat it as a backstop rather than a gate: Claude and Codex deliver this context alongside the tool result, so the agent usually reads it just after the PR command has run. Every other tool call passes through untouched.
 
-**`PostToolUse`** runs `aviator hooks post-tool-use`. After a shell command that commits or pushes, it reminds the agent to look up the branch's review with `aviator sessions` and keep its criteria in line with the code, or to run `/verify-submit` before opening a PR if there's no review yet. After a command that pulls up a PR to review (`gh pr checkout`, `gh pr diff`, `gh pr review`, `av adopt --remote`, `gt get`), it points the agent at that PR's [decisions](working-with-decisions.md).
+**`PostToolUse`** runs `aviator hooks post-tool-use`. After a shell command that commits or pushes, it reminds the agent to look up the branch's review with `aviator sessions` and keep its criteria in line with the code, or to run `/verify-submit` before opening a PR if there's no review yet. After a command that pulls up a PR to review (`gh pr checkout`, `gh pr diff`, `gh pr review`, `av adopt --remote`, `gt get`), it points the agent at that PR's [decisions](../decisions/working-with-decisions.md).
 
-The hooks only inject text. None of them submits anything or blocks a tool call. `/verify-submit` is what reads the change, drafts the intent and acceptance criteria with you, and calls [`aviator verify`](../reference/cli.md#aviator-verify).
+The hooks only inject text. None of them submits anything or blocks a tool call. `/verify-submit` is what reads the change, drafts the intent and acceptance criteria with you, and calls [`aviator verify`](cli.md#aviator-verify).
 
 ### Codex needs one extra step
 
@@ -93,6 +93,6 @@ Uninstall removes only Aviator's own hook entries. Other hooks, and every other 
 
 ### See also
 
-* [Aviator CLI](../reference/cli.md) — install, authentication, and the full command surface
-* [Writing effective acceptance criteria](writing-effective-acceptance-criteria.md)
-* [Your first verification](../your-first-spec.md)
+* [Aviator CLI](cli.md) — install, authentication, and the full command surface
+* [Writing effective acceptance criteria](../../verify/how-to-guides/writing-effective-acceptance-criteria.md)
+* [Your first review](../your-first-review.md)

@@ -1,6 +1,6 @@
 # Add specbits to a review
 
-[Specbits](../concepts/specbits.md) are the short tables, notes, and diagrams in a review's Overview. Your coding agent writes them with the `/aviator:specbits` skill, and you approve them before they're submitted.
+[Specbits](README.md) are the short tables, notes, and diagrams in a review's Overview. Your coding agent writes them with the `/aviator:specbits` skill, and you approve them before they're submitted.
 
 ### Before you start
 
@@ -36,7 +36,7 @@ Then open the review and check that each diagram rendered and each link goes whe
 * **A title that says what it shows.** Specbits start collapsed.
 * **A diagram only when a picture is clearer than a table.** Draw systems, services, states, and actors. A diagram that walks from function to function is the diff redrawn.
 * **Links on the phrase they support.** Link the few places a reader would jump to.
-* **No "why".** A reason belongs in a [decision](../concepts/decisions.md).
+* **No "why".** A reason belongs in a [decision](../decisions/README.md).
 
 Leave out secrets, customer names, and production data. Anyone who can see the review can read its specbits.
 
@@ -74,6 +74,6 @@ A submit replaces the whole set. To change one specbit, start from `aviator spec
 
 ### See also
 
-* [Concepts: Specbits](../concepts/specbits.md)
+* [Concepts: Specbits](README.md)
 * [Write specbit guidance for your team](specbit-guidance-files.md)
 * [Aviator agent plugins](https://github.com/aviator-co/agent-plugins)

@@ -1,5 +1,24 @@
 redirects:
-  verify/concepts/why-intent-driven-verification: verify/concepts/review-model.md
+  verify/concepts/review-model: review/concepts/what-a-review-shows.md
+  verify/concepts/decisions: review/decisions/README.md
+  verify/how-to-guides/working-with-decisions: review/decisions/working-with-decisions.md
+  verify/how-to-guides/recording-decisions: review/decisions/recording-decisions.md
+  verify/concepts/specbits: review/specbits/README.md
+  verify/how-to-guides/adding-specbits-to-a-review: review/specbits/adding-specbits-to-a-review.md
+  verify/how-to-guides/specbit-guidance-files: review/specbits/specbit-guidance-files.md
+  verify/reference/cli: review/reference/cli.md
+  verify/how-to-guides/set-up-agent-hooks: review/reference/agent-hooks.md
+  verify/reference/github-integration: review/reference/github-integration.md
+  verify/setting-up-your-team: review/setting-up-your-team.md
+  verify/setting-up-your-machine: review/setting-up-your-machine.md
+  verify/how-to-guides/connect-a-repository: review/connect-a-repository.md
+  verify/your-first-spec: review/your-first-review.md
+  verify/how-it-works: verify/concepts/how-verification-works.md
+  verify/concepts/verification-layers: verify/concepts/how-verification-works.md
+  verify/concepts: verify/concepts/how-verification-works.md
+  verify/how-to-guides: verify/README.md
+  verify/reference: review/reference/README.md
+  verify/concepts/why-intent-driven-verification: review/concepts/what-a-review-shows.md
   testdeck-beta: flaky-tests/README.md
   testdeck-beta/getting-started: flaky-tests/getting-started.md
   testdeck-beta/testdeck-dashboard: flaky-tests/README.md

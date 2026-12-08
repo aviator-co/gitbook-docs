@@ -143,7 +143,7 @@ verify:
 
 ### Endpoint previews (`method: endpoint`)
 
-An endpoint preview is hosted outside Aviator. Your CI pipeline builds and deploys the environment for the pull request and registers its URL with Aviator; Aviator correlates that registration to the verification session, waits for it when a run needs it, drives it, and honors its expiry. It never builds or tears the environment down.
+An endpoint preview is hosted outside Aviator. Your CI pipeline builds and deploys the environment for the pull request and registers its URL with Aviator; Aviator correlates that registration to the review, waits for it when a run needs it, drives it, and honors its expiry. It never builds or tears the environment down.
 
 ```yaml
 verify:

@@ -1,6 +1,6 @@
 # Work with decisions
 
-This page covers how reviewers, authors, and their agents read, answer, settle, and reopen [decisions](../concepts/decisions.md) on a review.
+This page covers how reviewers, authors, and their agents read, answer, settle, and reopen [decisions](README.md) on a review.
 
 ### Before you start
 
@@ -92,7 +92,7 @@ A typical round trip:
 
 At the end, the record shows the agent's first call, the reviewer's objection, and the author's final call, each under the right credit.
 
-Decisions don't affect the Verify check, so a run isn't needed for the thread itself. Start one if the code changed. See [Understanding verification results](understanding-verification-results.md#starting-a-new-run).
+Decisions don't affect the Verify check, so a run isn't needed for the thread itself. Start one if the code changed. See [Understanding verification results](../../verify/how-to-guides/understanding-verification-results.md#starting-a-new-run).
 
 ### Batch recipes
 
@@ -214,7 +214,7 @@ Nothing was recorded. Fix what the error names and resend the whole batch.
 
 ### See also
 
-* [Concepts: Decisions](../concepts/decisions.md)
+* [Concepts: Decisions](README.md)
 * [Record decisions with /aviator:decisions](recording-decisions.md)
 * [Aviator CLI: `aviator decisions`](../reference/cli.md#aviator-decisions)
-* [Understanding verification results](understanding-verification-results.md)
+* [Understanding verification results](../../verify/how-to-guides/understanding-verification-results.md)

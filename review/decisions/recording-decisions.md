@@ -1,6 +1,6 @@
 # Record decisions with /aviator:decisions
 
-`/aviator:decisions` reads your agent session, drafts the calls behind your PR as [decisions](../concepts/decisions.md), and records them on its review once you confirm.
+`/aviator:decisions` reads your agent session, drafts the calls behind your PR as [decisions](README.md), and records them on its review once you confirm.
 
 ### Before you start
 
@@ -42,7 +42,7 @@ Expect a handful per run, and few of them left open. A reviewer should be able t
 
 ### Who gets credit
 
-Each decision and comment is credited to whoever made that call. See [Identity](../concepts/decisions.md#identity) for what this means.
+Each decision and comment is credited to whoever made that call. See [Identity](README.md#identity) for what this means.
 
 | In the session | Recorded as |
 | ------------------------------------------------------------ | ------------------------------------------------- |
@@ -81,5 +81,5 @@ A branch with no review has nowhere to record yet. The skill tells you, suggests
 ### See also
 
 * [Work with decisions](working-with-decisions.md)
-* [Concepts: Decisions](../concepts/decisions.md)
+* [Concepts: Decisions](README.md)
 * [Aviator agent plugins](https://github.com/aviator-co/agent-plugins)

@@ -36,7 +36,7 @@ Unknown keys are rejected: saving fails with a validation error rather than sile
 
 ### Per-repo: filters
 
-Filters narrow which pull requests get an [auto-created review](github-integration.md#how-a-pr-gets-its-review), for example to keep Verify off docs-only changes or PRs from a team you don't verify. They only matter when **Auto-create review on PR open** is on, and never apply to a PR that's already linked to a review, such as one submitted with `/verify-submit`.
+Filters narrow which pull requests get an [auto-created review](../../review/reference/github-integration.md#how-a-pr-gets-its-review), for example to keep Verify off docs-only changes or PRs from a team you don't verify. They only matter when **Auto-create review on PR open** is on, and never apply to a PR that's already linked to a review, such as one submitted with `/verify-submit`.
 
 | Key              | Type | Description                                                         |
 | ---------------- | ---- | ------------------------------------------------------------------- |

@@ -42,9 +42,9 @@ Don't proliferate previews for small differences. Two previews that share most o
 
 ### TTL and cleanup
 
-Previews are torn down when their sandbox times out. The "Open preview" link in the review document stays live until then, so reviewers can poke at the container; once it expires, it's gone.
+Previews are torn down when their sandbox times out. The "Open preview" link in the review page stays live until then, so reviewers can poke at the container; once it expires, it's gone.
 
-The window is the account-wide **Sandbox Timeout (minutes)** setting under **Verify → Settings → Sandbox** — 60 minutes by default, adjustable from 1 to 240. If reviewers need longer access for a security review, a customer demo, or a deep debugging session, raise that setting, or launch the preview again from the review document when they're ready to look.
+The window is the account-wide **Sandbox Timeout (minutes)** setting under **Verify → Settings → Sandbox** — 60 minutes by default, adjustable from 1 to 240. If reviewers need longer access for a security review, a customer demo, or a deep debugging session, raise that setting, or launch the preview again from the review page when they're ready to look.
 
 ### Updating an existing preview
 

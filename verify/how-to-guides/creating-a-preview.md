@@ -13,7 +13,7 @@ By the end, you'll have a working `default` preview that scenarios can run again
 **Prerequisites:**
 
 * Admin access to your Aviator account (to manage images and secrets)
-* The repo connected to Aviator — see [Connect a repository](connect-a-repository.md)
+* The repo connected to Aviator — see [Connect a repository](../../review/connect-a-repository.md)
 
 For the concept overview, see [Concepts: Previews](../concepts/previews.md). For the full field list, see [Preview YAML reference](../reference/preview-yaml.md).
 
@@ -121,7 +121,7 @@ Two rules of thumb:
 
 Save your preview config in Verify settings and commit the setup script to the repo. Submit with `/verify-submit` or `aviator verify` (or open a PR if you've already submitted).
 
-When the next verification run starts, watch the run timeline in the review document:
+When the next verification run starts, watch the run timeline in the review page:
 
 * You'll see a "Building preview" line while the container is prepared.
 * Then "Booting preview" while the setup script runs.
@@ -132,7 +132,7 @@ If the preview fails to boot, the failure shows up here with the exit code and t
 
 ### Step 6: Verify the open-preview link
 
-Once a run produces a verdict, open the review document. The run panel includes an **Open preview** link. Click it — it should land you at the preview's port, accessible from your browser.
+Once a run produces a verdict, open the review page. The run panel includes an **Open preview** link. Click it — it should land you at the preview's port, accessible from your browser.
 
 If the link works, the preview is fully wired. Reviewers can now open it for ad-hoc exploration during review.
 

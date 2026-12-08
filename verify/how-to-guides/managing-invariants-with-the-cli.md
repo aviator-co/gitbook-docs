@@ -1,6 +1,6 @@
 # Managing invariants with the CLI
 
-You can review and manage your account's [invariants](../concepts/invariants.md) from the terminal with the [`aviator` CLI](../reference/cli.md). This guide covers what makes an invariant worth keeping, then the commands.
+You can review and manage your account's [invariants](../concepts/invariants.md) from the terminal with the [`aviator` CLI](../../review/reference/cli.md). This guide covers what makes an invariant worth keeping, then the commands.
 
 ### What makes a good invariant
 
@@ -83,11 +83,11 @@ Things to know:
 * In `show`, the `Waived` count on the usage line includes only waivers on reviews that failed. `Waived as` and the waiver list include every waiver, so they can show more.
 * `insights` covers the last 30 days. Change that with `--since 7d`, `--since 2026-09-01`, or `--since all`. The other commands count all time.
 * `list --usage` and `insights` cover active invariants unless you pass `--status`.
-* A [waiver](../concepts/invariants.md#waivers) is made with [`aviator dismiss`](../reference/cli.md#aviator-dismiss) or from the review in Aviator.
+* A [waiver](../concepts/invariants.md#waivers) is made with [`aviator dismiss`](../../review/reference/cli.md#aviator-dismiss) or from the review in Aviator.
 * `--json` on any of these gives the full response.
 
 ### See also
 
 * [Invariant conditions](../reference/invariant-conditions.md): exact glob and language matching rules
 * [Concepts: Invariants](../concepts/invariants.md): sources, categories, and waivers
-* [Aviator CLI](../reference/cli.md): install and authentication
+* [Aviator CLI](../../review/reference/cli.md): install and authentication

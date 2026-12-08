@@ -1,6 +1,6 @@
 # Write specbit guidance for your team
 
-What a reviewer wants to see depends on the code that changed. Guidance files let a team say what [specbits](../concepts/specbits.md) they want in reviews that touch their code. They're markdown files checked into the repo, and the `/aviator:specbits` skill reads the ones that apply to the files a PR changes.
+What a reviewer wants to see depends on the code that changed. Guidance files let a team say what [specbits](README.md) they want in reviews that touch their code. They're markdown files checked into the repo, and the `/aviator:specbits` skill reads the ones that apply to the files a PR changes.
 
 ### The file
 
@@ -105,6 +105,6 @@ What happens to an invoice in each state, before and after, including the states
 
 ### See also
 
-* [Concepts: Specbits](../concepts/specbits.md)
+* [Concepts: Specbits](README.md)
 * [Add specbits to a review](adding-specbits-to-a-review.md)
 * [Aviator CLI: `aviator specbits`](../reference/cli.md#aviator-specbits)

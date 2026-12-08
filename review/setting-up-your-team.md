@@ -1,13 +1,13 @@
 # Setting up your team
 
-Getting a team onto Verify has two halves. An admin turns on agent hooks for everyone working in a given repository. Then each engineer connects their GitHub account and sets up the CLI and the Aviator skill on their own machine, which is covered in [Setting up your machine](setting-up-your-machine.md).
+Getting a team onto Aviator Review has two halves. An admin turns on agent hooks for everyone working in a given repository. Then each engineer connects their GitHub account and sets up the CLI and the Aviator skill on their own machine, which is covered in [Setting up your machine](setting-up-your-machine.md).
 
 This page is the admin half.
 
 **Before you start:**
 
-* The repository needs to be connected to Verify. See [Connect a repository](how-to-guides/connect-a-repository.md).
-* Everyone who will use Verify needs an invite to your company's Aviator workspace.
+* The repository needs to be connected to Aviator. See [Connect a repository](connect-a-repository.md).
+* Everyone who will use it needs an invite to your company's Aviator workspace.
 
 ## 1. Install the CLI
 
@@ -36,11 +36,11 @@ Then it asks which agents to set up. Select every agent used by your team in thi
 
 ## 3. Commit the hooks
 
-`init` writes `.claude/settings.json` for Claude Code and `.codex/hooks.json` for Codex, then prints the git commands to put them on a branch. Run those and open the PR. Merging it turns the hooks on for everyone.
+`init` writes `.claude/settings.json` for Claude Code, `.codex/hooks.json` for Codex and `.cursor/hooks.json` for Cursor, then prints the git commands to put them on a branch. Run those and open the PR. Merging it turns the hooks on for everyone.
 
 Support for other agents is coming. If your team uses a different one, email [howto@aviator.co](mailto:howto@aviator.co) and we'll send you the manual setup steps.
 
-Every agent session in the repo then carries a standing instruction to capture intent and acceptance criteria before a PR, plus reminders at commit and PR time. None of it blocks. A teammate missing the CLI or a sign-in still commits and opens pull requests exactly as before, gets told what's missing at their next session start, and their changes simply don't reach Verify. See [Set up agent hooks](how-to-guides/set-up-agent-hooks.md) for the detail.
+Every agent session in the repo then carries a standing instruction to capture intent and acceptance criteria before a PR, plus reminders at commit and PR time. None of it blocks. A teammate missing the CLI or a sign-in still commits and opens pull requests exactly as before, gets told what's missing at their next session start, and their changes simply don't get a review. See [Agent hooks](reference/agent-hooks.md) for the detail.
 
 ## 4. Send your team the setup steps
 
@@ -62,7 +62,7 @@ Guidance adds to `/verify-submit` rather than replacing any of it. Keep the file
 ## See also
 
 * [Setting up your machine](setting-up-your-machine.md), the half your team does
-* [Set up agent hooks](how-to-guides/set-up-agent-hooks.md), what each hook does and how to remove them
-* [Connect a repository](how-to-guides/connect-a-repository.md)
+* [Agent hooks](reference/agent-hooks.md), what each hook does and how to remove them
+* [Connect a repository](connect-a-repository.md)
 * [Aviator CLI](reference/cli.md), the full command surface
-* [Setting up org invariants](setting-up-org-invariants.md), the rules that apply to every change automatically
+* [Setting up org invariants](../verify/setting-up-org-invariants.md), the rules that apply to every change automatically

@@ -153,5 +153,5 @@ A single self-contained `default.md` works just as well — split into reference
 ### See also
 
 * [Concepts: Invariants](../concepts/invariants.md) — for rules that apply across changes
-* [How Verify works](../how-it-works.md) — where skills fit in the verification pipeline
+* [How verification works](../concepts/how-verification-works.md) — where skills fit in the verification pipeline
 * [Preview YAML](../reference/preview-yaml.md) — `verify_skill` and `secrets`

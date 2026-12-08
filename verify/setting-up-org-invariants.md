@@ -9,7 +9,7 @@ In this tutorial, you'll create a security invariant by hand, watch the selector
 **Prerequisites:**
 
 * At least one repository connected to Verify.
-* Familiar with [How Verify works](how-it-works.md) and [Concepts: Invariants](concepts/invariants.md).
+* Familiar with [How verification works](concepts/how-verification-works.md) and [Concepts: Invariants](concepts/invariants.md).
 
 ### Step 1: Open the invariant editor
 
@@ -70,7 +70,7 @@ To pause the invariant without deleting it, open its edit page and turn off the 
 
 ### Step 7: Watch it in a real review
 
-Trigger a verification on a PR that touches Go files under `src/`. Open the review document.
+Trigger a verification on a PR that touches Go files under `src/`. Open the review page.
 
 If the selector picked your invariant for this change, you'll see a criterion in the criterion list tagged as an invariant. It runs alongside the user-supplied criteria. Verdict + evidence are produced the same way.
 
@@ -99,7 +99,7 @@ The verdict explains the failure but doesn't prescribe the fix — that's delibe
 
 ### Step 9: Waive when appropriate
 
-If a verdict is wrong or doesn't apply, the reviewer can waive it with a categorized reason: `false_positive`, `doesnt_apply`, `flaky`, `accepted_risk`, or `fix_in_followup`. Waive from the review document, from the [Verify tab on the pull request](how-to-guides/verify-on-github.md), or with [`aviator dismiss`](reference/cli.md#aviator-dismiss). Every waiver is recorded in the audit trail.
+If a verdict is wrong or doesn't apply, the reviewer can waive it with a categorized reason: `false_positive`, `doesnt_apply`, `flaky`, `accepted_risk`, or `fix_in_followup`. Waive from the review page, from the [Verify tab on the pull request](how-to-guides/verify-on-github.md), or with [`aviator dismiss`](../review/reference/cli.md#aviator-dismiss). Every waiver is recorded in the audit trail.
 
 If you find yourself waiving the same invariant repeatedly, the rule is wrong. See [Concepts: Invariants — Waivers](concepts/invariants.md#waivers).
 
@@ -114,5 +114,5 @@ If you find yourself waiving the same invariant repeatedly, the rule is wrong. S
 ### Next steps
 
 * [Concepts: Invariants](concepts/invariants.md) — sources (including AI-from-PR-comments), conditions, categories, waivers.
-* [Verification layers](concepts/verification-layers.md) — how invariants compose with user criteria.
+* [How verification works](concepts/how-verification-works.md) — how invariants compose with user criteria.
 * [Understanding verification results](how-to-guides/understanding-verification-results.md) — what reviewers do when an invariant verdict goes red.

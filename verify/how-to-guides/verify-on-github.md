@@ -1,6 +1,6 @@
 # Review verification on the pull request
 
-With the [Aviator Chrome extension](../../mergequeue/aviator-chrome-extension.md), a **Verify** tab appears in the pull request's tab row, next to Files changed. It's a trimmed-down, live view of the review document, so you can see why verification failed and unblock the PR without leaving GitHub.
+With the [Aviator Chrome extension](../../mergequeue/aviator-chrome-extension.md), a **Verify** tab appears in the pull request's tab row, next to Files changed. It's a trimmed-down, live view of the review page, so you can see why verification failed and unblock the PR without leaving GitHub.
 
 <figure><img src="../../.gitbook/assets/verify-tab-pull-request.png" alt="The Verify tab selected on a GitHub pull request, showing a failed run header with rerun and open-in-Aviator buttons, four passing acceptance criteria, a failing invariant with its reason, and a waived invariant struck through with its category and reason"><figcaption><p>The Verify tab on a pull request with a failing run</p></figcaption></figure>
 
@@ -12,7 +12,7 @@ With the [Aviator Chrome extension](../../mergequeue/aviator-chrome-extension.md
 
 ### What it shows
 
-The tab opens in place of GitHub's content and mirrors the review document:
+The tab opens in place of GitHub's content and mirrors the review page:
 
 * **The run outcome** — passed, passed with N accepted failures, failed, errored, in progress, or deferred (waiting on invariant selection).
 * **The verified commit** and when and why the run happened (for example, "9 days ago on queue").
@@ -21,7 +21,7 @@ The tab opens in place of GitHub's content and mirrors the review document:
 
 The outcome tracks the `aviator/verify` check, so the tab never disagrees with it — a run that failed but has every failure waived reads as passed with accepted failures. Live updates arrive on their own; you don't need to refresh.
 
-Use **Open in Aviator** for the full review document (evidence, scenarios, run history).
+Use **Open in Aviator** for the full review page (evidence, scenarios, run history).
 
 ### Rerun verification
 
@@ -53,4 +53,4 @@ Failing acceptance-criteria rows offer **Remove…**, which drops a criterion yo
 ### Related
 
 * [Understanding verification results](understanding-verification-results.md): reading results and fixing failures.
-* [GitHub integration](../reference/github-integration.md) — the `aviator/verify` check and its states.
+* [GitHub integration](../../review/reference/github-integration.md) — the `aviator/verify` check and its states.

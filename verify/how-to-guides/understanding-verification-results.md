@@ -271,8 +271,8 @@ Include the review number (`r/<n>`, from the review's URL) when asking.
 ### See also
 
 * [How verification works](../concepts/how-verification-works.md)
-* [GitHub integration](../reference/github-integration.md)
-* [Aviator CLI](../reference/cli.md)
+* [GitHub integration](../../review/reference/github-integration.md)
+* [Aviator CLI](../../review/reference/cli.md)
 * [Writing effective acceptance criteria](writing-effective-acceptance-criteria.md)
 * [Review verification on the pull request](verify-on-github.md)
 * [Slack notifications](../reference/slack-notifications.md)

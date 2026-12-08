@@ -1,0 +1,66 @@
+# Your first review
+
+This page walks you from sign-up to a review your teammate can read. It takes about 10 minutes, and you need a repository on GitHub and one of Claude Code, Codex or Cursor.
+
+{% hint style="info" %}
+Start on the web. `aviator init` signs you in to an existing Aviator account, so it doesn't work until you've signed up at [app.aviator.co](https://app.aviator.co).
+{% endhint %}
+
+## 1. Sign up
+
+Sign up at [app.aviator.co](https://app.aviator.co). Onboarding asks what you want to improve first. Pick **Verify** under **Review**.
+
+## 2. Connect GitHub
+
+Click **Connect to GitHub** and install the Aviator GitHub App on the repositories you want reviews for. If you can't install the app on your organization, use a fine-grained personal access token instead. Onboarding lists the permissions it needs.
+
+If your GitHub org needs an owner to approve the install, onboarding waits until they do.
+
+Then pick a repository. Aviator starts scanning it for team rules while you carry on.
+
+## 3. Set up your agent
+
+On **Set up your agent**, pick Claude Code, Codex or Cursor and copy the command onboarding shows. Run it in your repository. It installs the Aviator CLI with Homebrew, runs `aviator init` to sign you in and install the agent hooks, and for Claude Code installs the Aviator plugin too.
+
+For Claude Code the command looks like this:
+
+```bash
+brew trust aviator-co/tap && \
+  brew install aviator-co/tap/aviator && \
+  aviator init --scope local --agents=claude && \
+  claude plugin marketplace add aviator-co/agent-plugins && \
+  claude plugin install aviator@aviator-plugins
+```
+
+Codex and Cursor need one more step each, which onboarding lists:
+
+* **Codex:** add the `verify-submit` skill from [aviator-co/agent-plugins](https://github.com/aviator-co/agent-plugins), then run `/hooks` in Codex and trust the Aviator hook.
+* **Cursor:** add the `aviator` plugin from the [aviator-co/agent-plugins](https://github.com/aviator-co/agent-plugins) marketplace in Cursor's plugin settings.
+
+If your GitHub account isn't linked to Aviator yet, onboarding asks you to link it first. Approving pull requests from a review needs it.
+
+Not on Homebrew, or something didn't work? See [Setting up your machine](setting-up-your-machine.md).
+
+## 4. Open your first review
+
+Go to a branch with work in progress or an open pull request. Restart your agent so it loads the skill. In Claude Code, `claude --continue` or `claude --from-pr <number>` brings back the session. Then paste the prompt onboarding gives you:
+
+```
+Use the verify-submit skill to submit this branch for review. Show me the intent and acceptance criteria before you submit.
+```
+
+Your agent writes the intent, the acceptance criteria and the decisions behind the change, and shows them to you. Fix anything that's off, then let it submit. It prints a link like `https://app.aviator.co/r/218`, and onboarding shows **Your agent has sent a review** with the same link.
+
+For new work you don't need the prompt. The hooks remind your agent, and it asks you before it opens the pull request.
+
+## 5. Share it with your reviewer
+
+Open the review. Under **Participants**, add the people who review your pull requests, or use **Copy link** and send it to them. They need to be in your Aviator workspace to open it. See [Sharing a review](reviewing/sharing-a-review.md).
+
+Your reviewer reads the intent and decisions, comments on anything they want to ask about, and approves on GitHub from the review page. See [Reading a review](reviewing/reading-a-review.md).
+
+## Next steps
+
+* [Setting up your team](setting-up-your-team.md): turn the hooks on for everyone in the repository.
+* [Verify](../verify/README.md): check the running change against its acceptance criteria.
+* [Decisions](decisions/README.md): what gets recorded and how your reviewer answers it.

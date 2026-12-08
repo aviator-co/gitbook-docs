@@ -2,7 +2,7 @@
 
 A specbit is a small piece of a spec for one change: a short table, a few sentences, or a diagram that shows something about the change that's hard to see from the intent and the diff. A review's specbits appear in the **Overview** section of the review page, after the intent and before the diff.
 
-They're written by the author's coding agent and submitted once the author approves them. To add them to a review, see [Add specbits to a review](../how-to-guides/adding-specbits-to-a-review.md). To tell agents what your team wants to see, see [Write specbit guidance for your team](../how-to-guides/specbit-guidance-files.md).
+They're written by the author's coding agent and submitted once the author approves them. To add them to a review, see [Add specbits to a review](adding-specbits-to-a-review.md). To tell agents what your team wants to see, see [Write specbit guidance for your team](specbit-guidance-files.md).
 
 {% hint style="info" %}
 Specbits were called artifacts before CLI v0.0.41.
@@ -27,7 +27,7 @@ Specbits sit next to a few similar things:
 | -------------------- | ------------------------------------------------ | -------------------------------------------------------------- |
 | Intent | Says what the change is for. | Shows the shape of the change, not its purpose. |
 | Acceptance criterion | States what the code must do. Verify judges it. | Nothing judges it. It helps a reader, and doesn't gate anything. |
-| [Decision](decisions.md) | Records why something was built this way. | Shows what was built. A "why" belongs in a decision. |
+| [Decision](../decisions/README.md) | Records why something was built this way. | Shows what was built. A "why" belongs in a decision. |
 | Evidence | Shows what the running change did. | Is written by the agent, not captured from a run. |
 
 ### What a specbit holds
@@ -59,7 +59,7 @@ Each set records who submitted it and, optionally, the commit it was written aga
 
 ### Guidance from your team
 
-What's worth showing depends on the code. A team that owns migrations wants the data shape, and a team that owns a checkout page wants the copy. Teams say so in guidance files checked into the repo, and the agent reads the ones that apply to the files a PR changes. See [Write specbit guidance for your team](../how-to-guides/specbit-guidance-files.md).
+What's worth showing depends on the code. A team that owns migrations wants the data shape, and a team that owns a checkout page wants the copy. Teams say so in guidance files checked into the repo, and the agent reads the ones that apply to the files a PR changes. See [Write specbit guidance for your team](specbit-guidance-files.md).
 
 Guidance tells the agent where to look. It doesn't require a specbit, and nothing checks that one was written.
 
@@ -72,7 +72,7 @@ Guidance tells the agent where to look. It doesn't require a specbit, and nothin
 
 ### See also
 
-* [Add specbits to a review](../how-to-guides/adding-specbits-to-a-review.md)
-* [Write specbit guidance for your team](../how-to-guides/specbit-guidance-files.md)
-* [How Verify reviews a change](review-model.md)
+* [Add specbits to a review](adding-specbits-to-a-review.md)
+* [Write specbit guidance for your team](specbit-guidance-files.md)
+* [How Verify reviews a change](../concepts/what-a-review-shows.md)
 * [Aviator CLI: `aviator specbits`](../reference/cli.md#aviator-specbits)

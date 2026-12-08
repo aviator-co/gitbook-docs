@@ -55,7 +55,7 @@ The split of responsibility:
 
 | Your CI does                                                           | Aviator does                                                                    |
 | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Builds and deploys the environment for the pull request                | Correlates the registration to the verification session for that PR or branch    |
+| Builds and deploys the environment for the pull request                | Correlates the registration to the review for that PR or branch    |
 | Registers its URL (and the commit it's running) with Aviator           | Waits for a registration when a run needs one                                    |
 | Destroys the environment on its own schedule                           | Drives the app at the registered URL and records the evidence                    |
 | Optionally deregisters early when it tears the environment down        | Stops using the registration at its expiry                                       |
@@ -99,9 +99,9 @@ This matters for cost: previews are the expensive part of verification. The clas
 
 ### Reviewer access
 
-The review document exposes a per-run "Open preview" link. Clicking it gives the reviewer access to the same ephemeral container the scenarios ran against — same data, same configuration, same code under test.
+The review page exposes a per-run "Open preview" link. Clicking it gives the reviewer access to the same ephemeral container the scenarios ran against — same data, same configuration, same code under test.
 
-The link expires when the sandbox times out and the preview is torn down. The window is controlled by **Sandbox Timeout (minutes)** under **Verify → Settings → Sandbox** (default 60, up to 240). If reviewers routinely need longer sessions, raise that setting; a preview that has already been torn down can be launched again from the review document.
+The link expires when the sandbox times out and the preview is torn down. The window is controlled by **Sandbox Timeout (minutes)** under **Verify → Settings → Sandbox** (default 60, up to 240). If reviewers routinely need longer sessions, raise that setting; a preview that has already been torn down can be launched again from the review page.
 
 ### Previews vs. CI environments
 

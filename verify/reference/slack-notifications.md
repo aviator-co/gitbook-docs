@@ -83,7 +83,7 @@ A ` · `-joined summary: the **counts** (`X of Y criteria passing`, `X of Y crit
 * **At most 3** are shown; the rest collapse into `…and N more`.
 * Each shows `file:line` when the verdict carried a location, plus the reason **truncated to 120 characters**.
 
-Full evidence is never inlined in Slack — follow the link to the review document.
+Full evidence is never inlined in Slack — follow the link to the review page.
 
 ### Actions
 
@@ -152,6 +152,6 @@ Per-event opt-out is not currently available in Aviator settings. To stop all Av
 ### See also
 
 * [Understanding verification results](../how-to-guides/understanding-verification-results.md)
-* [GitHub integration](github-integration.md)
+* [GitHub integration](../../review/reference/github-integration.md)
 * [Concepts: Invariants](../concepts/invariants.md)
 * [Slack Integration Guide](../../api/personal-integrations.md)

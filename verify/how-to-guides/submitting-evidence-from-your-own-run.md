@@ -10,8 +10,8 @@ For the alternative, where Aviator runs the scenarios against an environment, se
 
 **Prerequisites:**
 
-* The repo connected to Aviator — see [Connect a repository](connect-a-repository.md)
-* The `aviator` CLI, signed in — see [Setting up your machine](../setting-up-your-machine.md)
+* The repo connected to Aviator — see [Connect a repository](../../review/connect-a-repository.md)
+* The `aviator` CLI, signed in — see [Setting up your machine](../../review/setting-up-your-machine.md)
 
 ### Step 1: Create the review as a draft
 

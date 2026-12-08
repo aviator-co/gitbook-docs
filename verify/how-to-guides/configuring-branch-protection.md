@@ -84,5 +84,5 @@ All checks must pass for the PR to merge.
 
 ### See also
 
-* [Connect a repository](connect-a-repository.md)
-* [GitHub integration](../reference/github-integration.md)
+* [Connect a repository](../../review/connect-a-repository.md)
+* [GitHub integration](../../review/reference/github-integration.md)

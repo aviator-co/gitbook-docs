@@ -2,7 +2,7 @@
 
 A decision records a call behind a pull request that a reviewer could reasonably ask "why?" about. Each one belongs to a single review, is either open or settled, and has a comment thread. Every entry says who made it, and whether that was a person or an agent.
 
-To read, answer, or record decisions, see [Work with decisions](../how-to-guides/working-with-decisions.md). For why they matter to review, see [How Verify reviews a change](review-model.md).
+To read, answer, or record decisions, see [Work with decisions](working-with-decisions.md). For why they matter to review, see [What a review shows](../concepts/what-a-review-shows.md).
 
 ### What counts as a decision
 
@@ -21,7 +21,7 @@ Decisions sit next to a few similar things:
 | Thing | What it does | How a decision differs |
 | ---------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
 | Acceptance criterion | States what the code must do. Verify judges it. | Says why it was built this way. Nothing judges it. |
-| [Waiver](verification-layers.md) | Clears a failed criterion or invariant verdict for this PR. | Doesn't change any verdict or the Verify check. |
+| [Waiver](../../verify/concepts/how-verification-works.md) | Clears a failed criterion or invariant verdict for this PR. | Doesn't change any verdict or the Verify check. |
 | PR or code comment | Discusses a line or the PR. | Has a type, an outcome, a reason, and separate credit for people and agents. |
 
 ### What a decision holds
@@ -123,7 +123,7 @@ An entry with no badge is credited to a person. The page shows who raised the de
 
 The account is authenticated. The role isn't.
 
-* **`person` means the call was the person's. It doesn't mean these are their exact words.** When [`/aviator:decisions`](../how-to-guides/recording-decisions.md) records from a session, the agent decides whether a call was the person's, credits it as `person`, and paraphrases what they said. The person sees the drafts first and can change them. A comment typed on the review page is also `person`, and the page shows both the same way.
+* **`person` means the call was the person's. It doesn't mean these are their exact words.** When [`/aviator:decisions`](recording-decisions.md) records from a session, the agent decides whether a call was the person's, credits it as `person`, and paraphrases what they said. The person sees the drafts first and can change them. A comment typed on the review page is also `person`, and the page shows both the same way.
 * **Any client with a valid credential can declare any role.** Treat the role as a record of who made the call. Don't treat it as proof.
 * **`person` isn't an approval.** Settling a decision doesn't approve the PR or count as review sign-off.
 
@@ -131,7 +131,7 @@ Writes accept a web session, the `aviator login` credential, or a user access to
 
 ### Author and reviewer
 
-Author and reviewer are positions on a PR. Verify doesn't store either one on a decision.
+Author and reviewer are positions on a PR. Aviator doesn't store either one on a decision.
 
 |  | Author and their coding agent | Reviewer and any review agent |
 | ---------------- | ------------------------------------------------------- | ------------------------------------------------------ |
@@ -139,7 +139,7 @@ Author and reviewer are positions on a PR. Verify doesn't store either one on a 
 | Usual actions | Raise, comment, settle with a reason. | Read, comment, reopen, raise concerns. |
 | Credited as | `person` for the author, `coding_agent` for the agent. | `person` for the reviewer, `review_agent` for the agent. |
 
-The usual pattern is that the author settles and a reviewer who disagrees reopens. That's a convention and Verify doesn't enforce it, so a reviewer can settle a decision and an author can reopen one.
+The usual pattern is that the author settles and a reviewer who disagrees reopens. That's a convention and Aviator doesn't enforce it, so a reviewer can settle a decision and an author can reopen one.
 
 Two terms are easy to mix up:
 
@@ -152,15 +152,15 @@ Permissions follow the account, never the role. An agent working under your acco
 
 | Action | Who can do it |
 | ------------------------------------------ | ---------------------------------------------------- |
-| Raise, settle, reopen, comment | Any Verify user on the account. |
+| Raise, settle, reopen, comment | Anyone on the account. |
 | Change type, title, summary, or anchor | Only the user who raised the decision, and only while it's open. |
 | Edit a comment | Only the user who wrote it. |
 
 ### What decisions don't do
 
 * **They don't affect the Verify check or merging.** An open decision doesn't block anything.
-* **They don't get a verdict.** Verify doesn't check them against the code.
-* **They don't sync with GitHub.** They aren't posted to the PR and don't appear in the [Verify tab on the PR](../how-to-guides/verify-on-github.md).
+* **They don't get a verdict.** [Verify](../../verify/README.md) doesn't check them against the code.
+* **They don't sync with GitHub.** They aren't posted to the PR and don't appear in the [Verify tab on the PR](../../verify/how-to-guides/verify-on-github.md).
 * **They don't notify anyone.** Nobody hears about a new or reopened decision, so check the review.
 * **They aren't in `aviator results`.** Read them with `aviator decisions list`.
 
@@ -168,8 +168,8 @@ The chat on the review page can read a review's decisions and their comments, so
 
 ### See also
 
-* [Work with decisions](../how-to-guides/working-with-decisions.md)
-* [Record decisions with /aviator:decisions](../how-to-guides/recording-decisions.md)
-* [How Verify reviews a change](review-model.md)
-* [Audit trails and compliance](audit-trails-and-compliance.md)
+* [Work with decisions](working-with-decisions.md)
+* [Record decisions with /aviator:decisions](recording-decisions.md)
+* [What a review shows](../concepts/what-a-review-shows.md)
+* [Audit trails and compliance](../../verify/concepts/audit-trails-and-compliance.md)
 * [Aviator CLI: `aviator decisions`](../reference/cli.md#aviator-decisions)

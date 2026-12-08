@@ -13,7 +13,7 @@ For every review:
 | Verification run      | Trigger source (manual / ready / approval / queued / linked; criteria-edit appears only on older runs), commit SHA, run status, counts (passed / failed / skipped / waived) |
 | Verification result   | One per criterion: verifier path, verdict, evidence reference, reason, location                        |
 | Reviewer waiver       | Reviewer, timestamp, criterion, free-text reason, and for an invariant a category (false-positive / doesn't-apply / flaky / accepted-risk / fix-in-followup) |
-| [Decision](decisions.md) version | One per change to a decision: its type, title, summary, anchor, outcome, and resolution at that point, with the account and declared role that wrote it |
+| [Decision](../../review/decisions/README.md) version | One per change to a decision: its type, title, summary, anchor, outcome, and resolution at that point, with the account and declared role that wrote it |
 | Decision comment      | Account, declared role, for an agent its declared model, harness, and skills, timestamp, body         |
 
 Records are immutable, except for decisions. Once written, the other records can't be modified or deleted by users. A decision can change, with a version kept for each change, and its comments can be edited. See [Immutability](#immutability).
@@ -35,7 +35,7 @@ This chain answers the questions an auditor asks:
 * **Did the running code actually do it?** → Each verification result, with evidence per criterion.
 * **Who decided this could merge?** → The reviewer's recorded actions on the review.
 * **What was overridden, and why?** → Waivers, each with a category and reason.
-* **What calls were made along the way, and who made them?** → [Decisions](decisions.md), with the account and the declared role of each entry.
+* **What calls were made along the way, and who made them?** → [Decisions](../../review/decisions/README.md), with the account and the declared role of each entry.
 
 ### Segregation of duties
 
@@ -46,7 +46,7 @@ Verify supports this naturally:
 | Role           | Actor                                                                  | Tracked separately |
 | -------------- | ---------------------------------------------------------------------- | ------------------ |
 | Submitter      | The user whose token created the review                                 | yes                |
-| Reviewer       | The person approving (or waiving verdicts), from the review document or the Verify tab on the PR | yes                |
+| Reviewer       | The person approving (or waiving verdicts), from the review page or the Verify tab on the PR | yes                |
 | Verifier       | Automated — the Verify pipeline itself                                  | yes                |
 
 Account policy can require the reviewer differ from the submitter. The audit chain makes the separation explicit: a single change can't merge without two distinct actors appearing on it.
@@ -109,7 +109,7 @@ Decisions work differently:
 
 * **A decision can change, but can't be deleted.** It can be edited while it's open, and it can be settled and reopened. Each change adds a new version, and earlier versions are kept.
 * **A decision comment can be edited by its writer.** The edit replaces the text, and the earlier text isn't kept.
-* **The role on a decision is declared by the client.** The account is authenticated, but `person`, `coding_agent`, and `review_agent` aren't, and an agent can record a user's call as `person`. Don't use a decision as evidence of sign-off. Use the reviewer's approval or waiver. See [Identity](decisions.md#identity).
+* **The role on a decision is declared by the client.** The account is authenticated, but `person`, `coding_agent`, and `review_agent` aren't, and an agent can record a user's call as `person`. Don't use a decision as evidence of sign-off. Use the reviewer's approval or waiver. See [Identity](../../review/decisions/README.md#identity).
 
 ### What Verify doesn't do
 
@@ -125,5 +125,5 @@ Integrate Verify alongside your other compliance tools for full coverage.
 ### See also
 
 * [How verification works](how-verification-works.md)
-* [How Verify reviews a change](review-model.md)
-* [Decisions](decisions.md)
+* [What a review shows](../../review/concepts/what-a-review-shows.md)
+* [Decisions](../../review/decisions/README.md)

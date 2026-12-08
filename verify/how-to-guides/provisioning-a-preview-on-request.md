@@ -72,7 +72,7 @@ Both events carry the same fields:
 | `branch` | The branch being verified. |
 | `pr_number` | The pull request number, when there is one. |
 | `commit_sha` | The commit to build. Register this exact value. |
-| `session_id`, `session_url` | The verification session asking. Useful in logs and deploy names. |
+| `session_id`, `session_url` | The review asking. Useful in logs and deploy names. |
 | `preview_config` | The `name` of the endpoint preview entry. |
 
 **As a webhook**, the body also carries `action`, which is `preview_provision` or `preview_done`. The same webhook URL can carry other Aviator events, so route on `action`:

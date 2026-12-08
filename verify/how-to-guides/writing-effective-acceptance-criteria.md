@@ -211,5 +211,5 @@ Split into separate criteria:
 
 ### See also
 
-* [Your first verification](../your-first-spec.md)
+* [Your first review](../../review/your-first-review.md)
 * [How verification works](../concepts/how-verification-works.md)
