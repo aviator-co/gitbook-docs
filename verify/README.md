@@ -22,7 +22,7 @@ Every [review](../review/README.md) carries acceptance criteria: what the change
 * **It applies your team's rules.** [Invariants](concepts/invariants.md) are the comments your reviewers keep repeating, written down once. Verify checks every matching change against them.
 * **It reports on the pull request.** The `aviator/verify` check goes green or red, so you can [gate merges](how-to-guides/configuring-branch-protection.md) on it.
 
-A criterion no evidence covers is checked by reading the code, so every criterion gets a verdict.
+A criterion no evidence covers is checked by reading the code. A run passes when every criterion passes, warns or is waived. A criterion Verify couldn't evaluate counts as failed. See [How verification works](concepts/how-verification-works.md).
 
 ## What's left for the reviewer
 
@@ -30,7 +30,7 @@ Verify answers "does it do what it says?" Your reviewer still answers "is that t
 
 ## Get started
 
-1. [Open your first review](../review/your-first-review.md). Verify runs when the pull request is marked ready for review.
+1. [Open your first review](../review/your-first-review.md). Verify runs on its own when the pull request is marked ready for review, and at a few other moments. If you submit your own evidence, it waits for that evidence instead. See [When a run is triggered](concepts/how-verification-works.md#when-a-run-is-triggered).
 2. [Read the results](how-to-guides/understanding-verification-results.md) and fix what failed.
 3. [Submit evidence from your own run](how-to-guides/submitting-evidence-from-your-own-run.md), or [create a preview](how-to-guides/creating-a-preview.md) for Verify to run.
 4. [Set up your team's invariants](setting-up-org-invariants.md).

@@ -36,7 +36,7 @@ Your team can steer how the agent writes it with [team guidance](../setting-up-y
 
 ## Changing it
 
-To change the intent or criteria on a review you already have, use [`aviator edit`](../reference/cli.md#aviator-edit) or ask your agent to update the review. Running `/verify-submit` again on the same branch opens a second review instead.
+To change the intent or criteria on a review you already have, run `/verify-submit` again or ask your agent to update the review. It updates the existing review with [`aviator edit`](../reference/cli.md#aviator-edit). Each pull request gets one review, so a fresh submission for a branch that already has one is refused with a `409 session-exists` error that names the existing review.
 
 ## See also
 

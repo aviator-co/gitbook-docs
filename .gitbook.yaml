@@ -1,4 +1,26 @@
 redirects:
+  verify/setting-up-org-invariants: verify/setting-up-org-invariants.md
+  verify/concepts/how-verification-works: verify/concepts/how-verification-works.md
+  verify/concepts/invariants: verify/concepts/invariants.md
+  verify/concepts/previews: verify/concepts/previews.md
+  verify/concepts/audit-trails-and-compliance: verify/concepts/audit-trails-and-compliance.md
+  verify/reference/invariant-conditions: verify/reference/invariant-conditions.md
+  verify/reference/preview-yaml: verify/reference/preview-yaml.md
+  verify/reference/slack-notifications: verify/reference/slack-notifications.md
+  verify/reference/configuration-reference: verify/reference/configuration-reference.md
+  verify/how-to-guides/writing-effective-acceptance-criteria: verify/how-to-guides/writing-effective-acceptance-criteria.md
+  verify/how-to-guides/writing-a-skill-md: verify/how-to-guides/writing-a-skill-md.md
+  verify/how-to-guides/managing-invariants-with-the-cli: verify/how-to-guides/managing-invariants-with-the-cli.md
+  verify/how-to-guides/creating-a-preview: verify/how-to-guides/creating-a-preview.md
+  verify/how-to-guides/managing-previews: verify/how-to-guides/managing-previews.md
+  verify/how-to-guides/seed-data-for-previews: verify/how-to-guides/seed-data-for-previews.md
+  verify/how-to-guides/registering-an-external-preview: verify/how-to-guides/registering-an-external-preview.md
+  verify/how-to-guides/provisioning-a-preview-on-request: verify/how-to-guides/provisioning-a-preview-on-request.md
+  verify/how-to-guides/submitting-evidence-from-your-own-run: verify/how-to-guides/submitting-evidence-from-your-own-run.md
+  verify/how-to-guides/running-with-remote-agents: verify/how-to-guides/running-with-remote-agents.md
+  verify/how-to-guides/configuring-branch-protection: verify/how-to-guides/configuring-branch-protection.md
+  verify/how-to-guides/understanding-verification-results: verify/how-to-guides/understanding-verification-results.md
+  verify/how-to-guides/verify-on-github: verify/how-to-guides/verify-on-github.md
   verify/concepts/review-model: review/concepts/what-a-review-shows.md
   verify/concepts/decisions: review/decisions/README.md
   verify/how-to-guides/working-with-decisions: review/decisions/working-with-decisions.md

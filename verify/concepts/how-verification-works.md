@@ -23,7 +23,9 @@ See [Writing effective acceptance criteria](../how-to-guides/writing-effective-a
 
 ## 2. Scenarios and evidence
 
-Verify picks a method for each criterion. The review shows it on each one, under **How this was verified**.
+### The criterion pipeline
+
+Verify picks a method for each criterion. On the review, each criterion row shows it as an icon, Runtime or Code scan. Click the icon to see why Verify picked that method.
 
 <figure><img src="../../.gitbook/assets/verify-pipeline.svg" alt="Each criterion is classified and routed to a verifier path"><figcaption><p>Each criterion goes through one method</p></figcaption></figure>
 
@@ -32,24 +34,27 @@ Verify picks a method for each criterion. The review shows it on each one, under
 | **Code scan** | Claims about the code itself: which files change, function signatures, dependencies. | The code that shows the claim holds, or doesn't. |
 | **Runtime** | Claims about behavior: API responses, error handling, side effects, what the UI does. | Screenshots, console logs, API calls and responses, and the full trace of what the agent did. |
 
-For runtime criteria, Verify writes **scenarios**: concrete steps that would show whether the criterion holds. Then it opens the change in a [preview](previews.md), and an agent runs each scenario against the running app and captures evidence as it goes. Your [Verify skill](../how-to-guides/writing-a-skill-md.md) tells it how to sign in and find its way around.
+For runtime criteria, Verify writes **scenarios**: concrete steps that would show whether the criterion holds. Then it opens the change in a [preview](previews.md), and an agent runs each scenario against the running app and captures evidence as it goes. Your [Verify skill](../how-to-guides/writing-a-skill-md.md) tells it how to sign in and find its way around. When a result cites scenario evidence, expand the criterion and click **How this was verified** to see the scenario's steps.
 
-If there's no preview, or the preview doesn't come up, runtime criteria fall back to code scan. The review says so on each criterion.
+If there's no preview, or the preview doesn't come up, runtime criteria fall back to code scan. The expanded criterion says so, with the reason.
 
 You can also run the scenarios yourself and [submit the evidence](../how-to-guides/submitting-evidence-from-your-own-run.md) instead.
 
 ## 3. Results
 
-Once the evidence is in, Verify judges each criterion from it:
+Once the evidence is in, Verify judges the criteria from it. Each criterion shows one of these:
 
-| Result | Meaning |
-| --- | --- |
-| **Passed** | The evidence shows the criterion holds. |
-| **Failed** | The evidence shows it doesn't. |
-| **Warning** | Something's off, but not enough to fail it. |
-| **Waived** | Someone cleared a failure for this pull request, with a reason. |
+| Result | Meaning | Blocks the run? |
+| --- | --- | --- |
+| **Passed** | The evidence shows the criterion holds. | No |
+| **Warning** | Something looks off, but not enough to fail it. | No |
+| **Failed** | The evidence shows it doesn't hold, or Verify couldn't evaluate it. | Yes, until it's fixed, waived or removed |
+| **Waived** | Someone cleared a failure for this pull request, with a reason. | No |
+| **Not verified** | No result yet, for example while a run is still going or before the first run. | |
 
-A run passes only when every criterion and every applied invariant passes or is waived. Failures don't merge into one: three failing criteria show as three results. The `aviator/verify` check on the pull request follows the run. See [GitHub integration](../../review/reference/github-integration.md#the-pr-check).
+A criterion Verify couldn't evaluate shows as **Failed** and blocks like a real failure, since your next step is the same: rerun, waive or remove it. Its reason says it couldn't be evaluated.
+
+A run passes when every criterion and applied invariant has passed, warned or been waived. Failures don't merge into one: three failing criteria show as three results. The `aviator/verify` check on the pull request follows the run. See [GitHub integration](../../review/reference/github-integration.md#the-pr-check).
 
 A result is a judgment from evidence, so it can be wrong. Read the evidence for the criteria you care about most. See [Understanding verification results](../how-to-guides/understanding-verification-results.md) for reading results and fixing failures.
 
@@ -65,10 +70,12 @@ Verify runs against an open pull request. Aside from runs you start yourself, it
 | **Approval** | The PR receives code-owner approval. | `on approval` |
 | **Queued** | The PR is added to the merge queue. | `on queue` |
 | **PR linked** | An externally opened PR is linked to a review. | `on PR link` |
+| **Evidence submitted** | Every file of an [evidence submission](../how-to-guides/submitting-evidence-from-your-own-run.md) for the PR's head commit has uploaded. | `from submitted evidence` |
+| **Preview registered** | Your CI [registers a preview](../how-to-guides/registering-an-external-preview.md) for a commit that was already judged without one. The new run uses the preview. | `on preview registration` |
 
 A plain push doesn't start a run. The result you have stands until one of the moments above. Editing criteria doesn't start a run either.
 
-To start one yourself, use **Rerun verification** on the review, or [`aviator verify r/<n>`](../../review/reference/cli.md#aviator-verify). A run started from the review always runs. The CLI gives you back the existing run when an equivalent one already exists for the current commit and criteria, unless you pass `--force`.
+**Reviews with submitted evidence wait for it.** Once you've submitted scenarios for a review, automatic triggers skip a commit until a complete evidence submission for that commit is uploaded. That way the run judges your evidence instead of falling back to code scan.
 
 Verify doesn't verify the same change twice:
 
@@ -76,6 +83,19 @@ Verify doesn't verify the same change twice:
 * **Approval**, **queued** and **PR linked** each run once per commit and set of criteria. Duplicate webhooks, repeated approvals or re-queues on the same commit do nothing.
 
 A failed run doesn't count, so starting again after a pipeline problem works. If the invariants for a commit haven't been picked yet, the run is **deferred** and starts on its own once they are.
+
+### Starting a run yourself
+
+Use **Rerun verification** on the review, or [`aviator verify r/<n>`](../../review/reference/cli.md#aviator-verify). The CLI gives you back the existing run when an equivalent one already exists for the current commit and criteria, unless you pass `--force`.
+
+A run you start can still be refused:
+
+| Case | What you see | What to do |
+| --- | --- | --- |
+| A run is already going | "A verification run is already in progress for this session. Wait for it to finish before starting another." | Wait for it to finish. |
+| The account is out of Verify runs | "No Verify runs left for this cycle." | Wait for the next cycle, or ask an admin. |
+| The review is waiting for evidence for the PR's current commit | "This review is waiting for evidence to be submitted for the pull request's current commit." | Upload the evidence, or run without it with `aviator verify r/<n> --force`. |
+| The review has no open pull request | "No open PR for this review yet. Open a pull request to run verification." | Open the pull request. |
 
 ## What makes runs slow
 

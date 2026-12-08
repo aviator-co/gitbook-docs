@@ -59,7 +59,7 @@ For new work you don't need the prompt. The hooks remind your agent, and it asks
 
 ## 5. Share it with your reviewer
 
-Open the review. Under **Participants**, add the people who review your pull requests, or use **Copy link** and send it to them. They need to be in your Aviator workspace to open it, and only a workspace admin can invite them. See [Sharing a review](reviewing/sharing-a-review.md).
+Open the review. Under **Participants**, click **Edit reviewers** and add the people who review your pull requests. Or send them the link: the side panel's **Who reviews your PRs?** prompt has **Copy link**, and the review's URL works too. They need to be in your Aviator workspace to open it, and only a workspace admin can invite them. See [Sharing a review](reviewing/sharing-a-review.md).
 
 Your reviewer reads the intent and decisions, comments on anything they want to ask about, and approves on GitHub from the review page. See [Reading a review](reviewing/reading-a-review.md).
 

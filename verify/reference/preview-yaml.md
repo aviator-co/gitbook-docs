@@ -188,7 +188,7 @@ verify:
 
 | Field      | Type   | Required             | Description                                                                                                        |
 | ---------- | ------ | -------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `type`     | string | yes                  | `workflow` dispatches a GitHub Actions workflow in this repo (`workflow_dispatch`); the event arrives in the workflow's `inputs`. `webhook` posts the event to the Verify webhook URL configured for your account under **Settings → Integrations**, signed with its secret. |
+| `type`     | string | yes                  | `workflow` dispatches a GitHub Actions workflow in this repo (`workflow_dispatch`); the event arrives in the workflow's `inputs`. `webhook` posts the event to the Verify webhook URL configured for your account under **Settings → Workspace → Integrations**, signed with its secret. |
 | `workflow` | string | `workflow` only      | Filename of the workflow under `.github/workflows/`, with or without that prefix. Must be a `.yml` or `.yaml` file that declares a `workflow_dispatch` trigger. |
 | `ref`      | string | no (`workflow` only) | Which copy of the workflow file runs: `branch` (default) runs the file as it exists on the PR branch; `default_branch` runs the one on the repository's default branch. |
 

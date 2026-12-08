@@ -4,26 +4,32 @@ description: Get your review to the right reviewer, including someone who isn't 
 
 # Sharing a review
 
-This page covers how to get your review in front of the right reviewer, including someone who isn't in Aviator yet.
+Only people in your Aviator workspace can open a review. This page covers how to get yours to them, and what to do when your reviewer isn't in the workspace yet.
 
 ## Add reviewers
 
 Open the review and click **Edit reviewers** under **Participants** in the side panel. Search for the people who should review it. The list holds people in your Aviator workspace. Aviator also requests them as reviewers on the pull request on GitHub, so they hear about it either way.
 
-Until a review you opened has a reviewer, the side panel asks **Who reviews your PRs?** with the options below.
-
 ## Send the link
 
-Click **Copy link** and paste it wherever your team talks, or let the link at the top of the pull request's description do the work. Anyone in your Aviator workspace can open it.
+Copy the review's URL from your browser, `app.aviator.co/r/<number>`, and paste it wherever your team talks. The pull request's description also links to the review, so anyone who opens the pull request on GitHub can find it.
+
+## The "Who reviews your PRs?" prompt
+
+On a review you opened yourself, the side panel asks **Who reviews your PRs?** until you add the first reviewer. It has two buttons:
+
+* **Copy link** copies the review's link.
+* **Invite a teammate** opens the invite form. Only workspace admins see it.
+
+The prompt doesn't show on reviews Aviator created on its own when a pull request opened, and it goes away once the review has a reviewer.
 
 ## Invite someone who isn't in Aviator yet
 
-A review is only visible to people in your Aviator workspace. If your reviewer isn't in it yet:
+If your reviewer isn't in your workspace:
 
-* **If you're a workspace admin,** click **Invite a teammate** on the review, or go to **Settings → Workspace → Users**, and invite them by email. They get an email with a link to join. Then send them the review link.
-* **If you're not an admin,** ask an admin to invite them.
-
-Once they've joined, add them as a reviewer.
+1. A workspace admin invites them by email, from **Invite a teammate** in the prompt above or from **Settings → Workspace → Users**. If you aren't an admin, ask one.
+2. They get an email with a link to join.
+3. Once they've joined, add them as a reviewer and send them the review link.
 
 ## See also
 

@@ -60,10 +60,13 @@ To respond:
 
 | You want to | Do this |
 | ---------------------------------------------- | ----------------------------------------------------------------------- |
-| Ask about or add to an open decision | **Add comment**, then **Comment**. |
-| Disagree with a settled decision | **Add comment**, then **Comment and reopen**. It moves back to Open. |
-| Add a note without questioning the outcome | **Add comment**, then **Comment**. The decision stays settled. |
-| Raise something new or settle a decision | Ask your agent, or use the CLI. The page doesn't do either one yet. |
+| Ask about or add to an open decision | **Reply…** on its thread, then **Reply**. |
+| Disagree with a settled decision | **Reply…** on its thread, then **Reply and reopen**. It moves back to Open. |
+| Reopen a settled decision | **Reopen** on its thread. |
+| Settle an open decision | **Edit decision** on its row, then pick an outcome and write the resolution. |
+| Raise something new | Ask your agent, or use the CLI. The page doesn't do this yet. |
+
+Any reply on a settled decision reopens it, so there's no way to add a note and keep it settled.
 
 Your comments on the page are credited to you as a person. No one is notified, so tell the author when you've reopened something.
 
@@ -88,7 +91,7 @@ A typical round trip:
 | Step | Who | What happens | Credited as |
 | ---- | --------------- | ------------------------------------------------------------------- | ---------------- |
 | 1 | Author's agent | Records a call it made alone, settled as `decided`. | `coding_agent` |
-| 2 | Reviewer | Reads it on the page, disagrees, and uses **Comment and reopen**. | `person` |
+| 2 | Reviewer | Reads it on the page, disagrees, and uses **Reply and reopen**. | `person` |
 | 3 | Author | Tells the agent to list open decisions and read the comment. | |
 | 4 | Author's agent | Replies with what it found and the options. | `coding_agent` |
 | 5 | Author | Makes the call. | |

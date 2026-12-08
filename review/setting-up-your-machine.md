@@ -41,7 +41,12 @@ Codex users install the `verify-submit` skill from the same repository, then run
 
 Cursor users add the `aviator` plugin from the same marketplace in Cursor's plugin settings.
 
-If your team hasn't committed the hooks to the repo yet, set them up for yourself. `aviator init --scope local` covers just this repo and adds nothing you'd commit. `aviator init --scope self` covers every repo on this machine. See [Agent hooks](reference/agent-hooks.md#who-the-setup-covers).
+If your team hasn't committed the hooks to the repo yet, set them up for yourself:
+
+* **Claude Code:** `aviator init --scope local` covers just this repo and adds nothing you'd commit. `aviator init --scope self` covers every repo on this machine.
+* **Codex and Cursor:** use `aviator init --scope self`. They have no per-user file in the repo, so `--scope local` skips them.
+
+See [Agent hooks](reference/agent-hooks.md#who-the-setup-covers).
 
 ## Check that it works
 
@@ -59,7 +64,7 @@ Start a **fresh** agent session in the repo, make a small change, and let it ope
 | `/verify-submit` isn't a command | The Aviator skill isn't installed on this machine. |
 | The agent says the CLI isn't installed | It isn't on `PATH` here. Install it, step 2 above. |
 | The agent says no credentials were found | Run `aviator login`. |
-| Submitting fails with "Repository not found" | You're signed in to a personal account rather than your company's workspace. |
+| Submitting fails with "Repository not found." | The GitHub App or token can't reach the repository, or you're signed in to the wrong workspace. See [Troubleshooting](troubleshooting.md#repository-not-found). |
 | The review exists but the pull request never links to it | Your GitHub account isn't linked. Check Settings → Personal → Integrations. |
 | The pull request has no Verify check | The PR body has no link to the review, or the repo isn't connected. See [How a PR gets its review](reference/github-integration.md#how-a-pr-gets-its-review). |
 

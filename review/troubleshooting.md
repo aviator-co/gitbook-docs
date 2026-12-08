@@ -8,19 +8,34 @@ Find the message you're seeing below. Each one is the exact text Aviator shows, 
 
 ## Opening a review
 
-### Repository not found
+### Repository not found.
 
-You're signed in to a personal Aviator account, not your company's workspace. Ask an admin to invite you to the workspace, then run `aviator login` again.
+Your Aviator workspace can't see the repository. Either:
+
+* **The GitHub App or token can't reach it.** A GitHub org owner gives the Aviator app access to the repository under the organization's **Settings → GitHub Apps → Aviator → Configure**. If you connected with a personal access token, add the repository to the token. See [Connect a repository](connect-a-repository.md).
+* **You're signed in to the wrong workspace,** such as a personal account instead of your company's. Ask an admin to invite you to the company workspace, then run `aviator login` again.
 
 ## Approving
 
+### Connect your GitHub account to approve pull requests.
+
+Aviator approves on GitHub as you, and your Aviator user has no GitHub account linked. Open [Settings → Personal → Integrations](https://app.aviator.co/settings/personal/integrations) and click **Connect with GitHub**.
+
+### Connect your GitHub account to pass the review to the author.
+
+The same fix, for **Pass to author**: link your GitHub account in [Settings → Personal → Integrations](https://app.aviator.co/settings/personal/integrations).
+
 ### Reconnect your GitHub account to approve pull requests.
 
-Aviator approves on GitHub as you, and it can't reach GitHub with your account. Open [Settings → Personal → Integrations](https://app.aviator.co/settings/personal/integrations) and click **Connect with GitHub**.
+Your GitHub account is linked, but Aviator can't act on GitHub with it anymore, for example because the authorization expired or was revoked. Open [Settings → Personal → Integrations](https://app.aviator.co/settings/personal/integrations) and click **Connect with GitHub**.
 
 ### There are no pull requests here for you to approve.
 
 You've already approved every pull request in the review, or the ones left are yours, merged or closed.
+
+### #123 is already merged or closed.
+
+There's nothing left to approve on that pull request. The others in the review can still be approved.
 
 ### #123 is your own pull request.
 
@@ -68,7 +83,7 @@ Nothing was posted. Try again.
 
 ### Syncing reviews and comments is taking longer than usual.
 
-The first copy of the pull request's comments from GitHub is still on its way, often because GitHub is rate-limiting. Wait a few minutes and reload.
+The first copy of the pull request's comments from GitHub is still on its way, often because GitHub is rate-limiting. Wait a few minutes and click **Check again**.
 
 ## Merging
 

@@ -8,7 +8,7 @@ Reference for how reviews and Verify work with GitHub.
 
 ### GitHub App
 
-Aviator uses its GitHub App for repository access. Install it from the Aviator UI under **Settings → Integrations → GitHub**, or directly from the GitHub Marketplace.
+Aviator uses its GitHub App for repository access. Install it from [app.aviator.co/github/connect](https://app.aviator.co/github/connect), or directly from the GitHub Marketplace.
 
 #### Permissions
 
@@ -21,7 +21,7 @@ The app requests the permissions needed to read code, post checks, and surface v
 | Checks               | Read/Write | Create and update the `aviator/verify` PR check |
 | Metadata             | Read       | Basic repository info                     |
 
-If reviews or Verify don't behave as expected, the most common cause is that the GitHub App doesn't have access to the repo. Change access in GitHub under **Organization Settings → Installed GitHub Apps → Aviator → Configure**.
+If reviews or Verify don't behave as expected, the most common cause is that the GitHub App doesn't have access to the repo. Change access in GitHub under your organization's **Settings → GitHub Apps → Aviator → Configure**.
 
 ### The PR check
 

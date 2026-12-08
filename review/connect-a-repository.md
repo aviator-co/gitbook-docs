@@ -18,7 +18,7 @@ This page covers connecting a GitHub repository to Aviator, so reviews can be op
 
 A GitHub org owner installs the app. If you aren't one, GitHub sends your request to an owner, and onboarding waits until they approve it.
 
-Onboarding asks you to **Connect to GitHub**, which installs the Aviator GitHub App. To do it later, go to **Settings → Integrations → GitHub** in Aviator.
+Onboarding asks you to **Connect to GitHub**, which installs the Aviator GitHub App. To do it later, open [app.aviator.co/github/connect](https://app.aviator.co/github/connect). To change which repositories the app can reach after it's installed, use GitHub: your organization's **Settings → GitHub Apps → Aviator → Configure**.
 
 Pick which repositories the app can access:
 
@@ -29,7 +29,7 @@ If you can't install the app on your organization, onboarding also takes a fine-
 
 ### 2. Configure the repository
 
-An Aviator admin or maintainer goes to **Settings → Verify → Verify** and picks the repository. If the repository hasn't been through onboarding yet, start it there first: Aviator scans the repository and suggests starter [invariants](../verify/concepts/invariants.md). The settings below appear once it's done.
+An Aviator admin or maintainer goes to **Verify → Settings → Verify** and picks the repository. If the repository hasn't been through onboarding yet, start it there first: Aviator scans the repository and suggests starter [invariants](../verify/concepts/invariants.md). The settings below appear once it's done.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ If the hook never fires, start a fresh agent session. The standing instruction i
 
 ### Adding more repositories
 
-Give the GitHub App access to the repository, then repeat steps 2 and 3. Step 3 is per repository, since the hook configuration is committed to each one.
+Give the GitHub App access to the repository on GitHub (your organization's **Settings → GitHub Apps → Aviator → Configure**), then repeat steps 2 and 3. Step 3 is per repository, since the hook configuration is committed to each one.
 
 ### See also
 

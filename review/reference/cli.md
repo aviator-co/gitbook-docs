@@ -82,7 +82,7 @@ For on-premise installations, point the CLI at your instance with `AVIATOR_API_H
 
 ### `aviator sessions`
 
-Lists your reviews in a repo, newest first, or everyone's with `--all`. Check here before running `aviator verify`, so you don't create a second review for a branch that already has one.
+Lists your reviews in a repo, newest first, or everyone's with `--all`. Check here before running `aviator verify`, to find the review a branch already has.
 
 ```bash
 aviator sessions --repo myorg/myrepo --branch add-rate-limiting
@@ -126,7 +126,7 @@ aviator verify \
 
 The command prints the review URL and the number of criteria it recorded. The first verification run happens when the PR is marked ready for review, or when you start one with `aviator verify r/123`.
 
-A review tracks exactly one PR. Running `aviator verify` again for a branch that already has a review creates a second review. A PR opened from that branch then links to neither, unless its body links to one of them. Check with [`aviator sessions`](#aviator-sessions) first, and use [`aviator edit`](#aviator-edit) to change a review you already have. See [How a PR gets its review](github-integration.md#how-a-pr-gets-its-review).
+Each PR gets one review. Running `aviator verify` again for a branch that already has a review is refused with a `409 session-exists` error that names the existing review. Use [`aviator edit`](#aviator-edit) to change it, and [`aviator sessions`](#aviator-sessions) to find it. See [How a PR gets its review](github-integration.md#how-a-pr-gets-its-review).
 
 For stacked PRs, submit once per PR, each with its own `--working-branch`, intent, and criteria, and pass the parent branch as `--target-branch`.
 

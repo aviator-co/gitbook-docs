@@ -10,10 +10,10 @@ You can read every comment on a pull request in Aviator and answer it without op
 
 Click a pull request under **Pull requests** in the review's side panel. That opens the review's code view: the pull request's diff with its comments next to it.
 
-* **Inline threads** sit on the lines they're about, and show **Outdated** when the code has moved on.
-* The **Comments** panel lists everything said on the pull request: review summaries with their state (approved, changes requested, commented), inline threads, and the conversation. Filter it by who wrote each comment (**People**, **Agents**, **Bots**, **Aviator**) and sort it oldest first, newest first or by file.
+* **Inline threads** sit on the lines they're about. A thread marked **Outdated**, whose code has moved on, is listed above its file instead.
+* The **Comments** panel lists everything said on the pull request: review summaries with their state (approved, changes requested, commented), inline threads, and the conversation. Filter it by who wrote each comment (**People**, **Agents**, **Bots**, **Aviator**) and sort it **Oldest first**, **Newest first** or **File order**.
 
-The first time you open a pull request, the panel shows **Syncing reviews and comments** until the copy from GitHub lands.
+The first time you open a pull request, the panel shows **Syncing reviews and comments** until the copy from GitHub lands. If it takes longer than usual, click **Check again**.
 
 ## What syncs in each direction
 

@@ -66,9 +66,9 @@ Decisions sit next to a few similar things:
 
 A decision is **open** until someone **settles** it with an outcome and a resolution. It can be created already settled, which is how most decisions recorded after the fact start.
 
-Settling isn't final. Anyone can **reopen** a settled decision, and they must add a comment saying why. Reopening clears the outcome and the resolution, and someone settles it again later.
+Settling isn't final. Any reply on a settled decision reopens it, so on the review page the reply button reads **Reply and reopen**. Through the CLI or API, reopening needs a comment saying why. Reopening clears the outcome and the resolution, and someone settles it again later.
 
-* A settled decision can't change until it's reopened. Comments can still be added.
+* A settled decision can't change until it's reopened. Commenting on it reopens it.
 * Every change to a decision adds a new version, with who wrote it. Aviator keeps all of them, and the page and API show the current one.
 * A comment can be edited by the person who wrote it. The edit replaces the text, and the earlier text isn't kept. A change of mind should be a new comment or a reopen rather than an edit.
 

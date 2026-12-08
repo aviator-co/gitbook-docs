@@ -48,7 +48,7 @@ verify:
 
 `ref` chooses which copy of the workflow file runs: `branch` runs the file as it exists on the PR branch, `default_branch` runs the one on the repository's default branch. Use `default_branch` when the deploy workflow is infrastructure you don't want a PR to be able to change.
 
-**A webhook** — Aviator posts to the Verify webhook URL configured for your account under **Settings → Integrations**:
+**A webhook** — Aviator posts to the Verify webhook URL configured for your account under **Settings → Workspace → Integrations**:
 
 ```yaml
 verify:

@@ -8,7 +8,7 @@ This page covers what you can do from a review page once you've read it: ask que
 
 ## Comment on any part of the review
 
-Use the comment button next to the intent, the overview, a decision, a criterion, a scenario or a piece of evidence to start a thread on it. Every thread shows up in the **Conversation** tab in the side panel. Pick a thread there to jump to what it's about, or use **Show resolved** to see threads that are done.
+Use the comment button next to the intent, the overview, a decision, a criterion, a scenario or a piece of evidence to start a thread on it. Every thread shows up in the **Conversation** tab in the side panel. Pick a thread there to jump to what it's about, or use **Show N resolved** to see threads that are done.
 
 Comments support Markdown. Resolve a thread when it's answered, and reopen it if it comes back.
 
