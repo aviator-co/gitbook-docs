@@ -59,7 +59,7 @@ Codex won't fire a hook it hasn't been told to trust. After running `aviator ini
 
 `aviator init --agents=cursor` writes Cursor's own `hooks.json`. The three hooks work the same way, on Cursor's `sessionStart`, `preToolUse` and `postToolUse` events, and watch Cursor's shell tool and the GitHub MCP server's `create_pull_request`.
 
-For the `/verify-submit` and decisions skills, install the `aviator` plugin from the `aviator-co/agent-plugins` marketplace in Cursor's plugin settings, or copy both skills into `.cursor/skills/`. If you also use Claude Code with the plugin installed, Cursor picks it up from there.
+`aviator init` also installs the `/verify-submit` and decisions skills into `~/.agents/skills`, which Cursor and Codex both read. A skill of the same name you added yourself is kept, and uninstalling the self-scope hooks removes the ones the CLI wrote. If you also use Claude Code with the plugin installed, Cursor picks it up from there as well.
 
 Cursor also runs Claude Code's hooks. Where Cursor's own Aviator hooks are installed, the Claude Code ones stay quiet inside Cursor, so each reminder arrives once.
 

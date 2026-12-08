@@ -31,7 +31,7 @@ In Claude Code:
 /plugin install aviator@aviator-plugins
 ```
 
-Codex users install the `verify-submit` skill from the same repository, then run `/hooks` and trust the Aviator hook. Nothing fires until you do.
+For Codex and Cursor, `aviator init --agents=codex` or `--agents=cursor` installs the skills for you, into `~/.agents/skills`, where both agents read them. To add only the skills, without hooks, run `aviator init --skills-only`. Codex then needs one more step: run `/hooks` and trust the Aviator hook. Nothing fires until you do.
 
 <figure><img src="../.gitbook/assets/verify-codex-hooks-trust.png" alt="The Codex hooks screen warning that 3 hooks need review before they can run, listing PreToolUse, PostToolUse and SessionStart with counts, and offering to press t to trust all"><figcaption><p>Codex lists the three Aviator hooks as needing review until you trust them</p></figcaption></figure>
 
