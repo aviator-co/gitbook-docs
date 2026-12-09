@@ -15,7 +15,7 @@ Reviews are free forever, with or without verification. That covers the review p
 | Plan | Verification runs |
 | --- | --- |
 | Free and Team | The first 100 runs are free, then a run is $1. |
-| Scale | 50 runs per developer each month. |
+| Scale | 50 runs per developer each month, then top-ups at $1 a run. |
 | Enterprise | Bring your own AI keys. No per-run charge. |
 
 
@@ -30,7 +30,7 @@ On Enterprise, you set your own AI keys under **Verify → Settings → AI Provi
 
 ## Top-ups
 
-On Team, to keep verifying after the free runs, a workspace admin turns on top-ups on the **Billing** page, under **Verification top-ups**:
+On any plan, a workspace admin can turn on top-ups to keep verifying once the included runs are used. Top-ups are $1 a run. Turn them on from the **Billing** page, under **Verification top-ups**:
 
 1. Add a card, if the workspace doesn't have one yet.
 2. Turn on **Top up automatically**.
@@ -41,7 +41,7 @@ When the workspace has fewer than 5 runs left, Aviator charges the card for one 
 
 If the card is declined, or the monthly limit is reached, admins get an email. After a declined card, top-ups pause until an admin saves the top-up settings again.
 
-Scale and workspaces on their own AI keys don't have top-ups.
+Workspaces on their own AI keys (Enterprise) aren't charged per run, so top-ups don't apply to them.
 
 ## Team rules
 
@@ -67,8 +67,10 @@ Workspace admins get an email when the workspace has used 80% of its runs, and a
 
 | Plan | How |
 | --- | --- |
-| Team | A workspace admin upgrades the plan or turns on top-ups on the **Billing** page. |
-| Free, Scale and Enterprise | Contact [support@aviator.co](mailto:support@aviator.co). |
+| Free | Contact [support@aviator.co](mailto:support@aviator.co). |
+| Team and Scale | A workspace admin turns on top-ups or upgrades the plan on the **Billing** page. |
+| Enterprise | Runs use your own AI keys, so there's no run limit to raise. |
+| Other contract plans | Contact [support@aviator.co](mailto:support@aviator.co). |
 
 The out-of-runs check, the review and the emails all say which applies to your workspace.
 
