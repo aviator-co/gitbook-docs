@@ -8,6 +8,25 @@ description: >-
 
 {% updates format="full" %}
 
+{% update date="2026-12-01" %}
+## 2026.12.01-1-rc1
+
+**MergeQueue**
+
+* The github.com/pulls dashboard shows each pull request's Aviator queue status, as the repository's pull request list does
+* Fixed the queue state label in the pull request header sometimes showing as a blank square
+
+**Verify**
+
+* The merge panel shows the latest Verify outcome above the queue button, with a prompt the author can copy to fix failures with their coding agent
+* Failing Verify results that are out of date with the pull request or its stack are marked Stale in the Verify tab and the merge panel
+* The Verify tab header shows Verification cancelled or Nothing to verify for those runs instead of Verification passed
+
+**Inbox**
+
+* Pull requests in the inbox that have a Verify review get a button that opens the review
+{% endupdate %}
+
 {% update date="2026-11-09" %}
 ## 2026.11.09-2-rc1
 
