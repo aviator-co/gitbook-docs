@@ -22,17 +22,8 @@ mergeit: `sha256:3f0a113e762fff95281ab659da09e57ac1e450f2980df075cce66a828712e15
 * Faster responses from the queued pull requests API when the queue is deep
 * The stack status comment now lists only the PR's parents and the PRs stacked on it
 
-**Runbooks**
-
-* Claude Code sessions run by Aviator now have telemetry, error reporting and update checks turned off
-
-**Inbox**
-
-* Fixed a database deadlock between Inbox attention updates and other changes to the same PR
-
 **General**
 
-* Self-hosted installs no longer send error reports, product analytics or email through Aviator's Sentry, PostHog, HubSpot and SendGrid accounts
 * A web worker that hangs during startup is now replaced instead of timing out requests
 {% endupdate %}
 
