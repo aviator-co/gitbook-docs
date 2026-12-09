@@ -59,7 +59,7 @@ Nothing breaks when the runs are gone. The review keeps working: intent, decisio
 
 * The `aviator/verify` check on new commits is **neutral**, titled **Review ready, not verified**. A neutral check doesn't block merging, even when it's required. See [Verification settings](verification-settings.md#review-ready-not-verified).
 * The review says "No verification runs left, so this isn't verified. The review still works."
-* On Free, verification acts as if it's **Off** until the workspace has runs again: no runs start, and learning team rules waits. **Verify → Settings → Verify** says "Your free verification runs are used up. Reviews keep working. Contact us for more runs." When runs come back, so does the mode your admin picked.
+* On Free, a workspace with no runs left and no top-ups acts as if verification is **Off** until it has runs again: no runs start, and learning team rules waits. **Verify → Settings → Verify** says "Your free verification runs are used up. Reviews keep working. Contact us for more runs." When runs come back, so does the mode your admin picked.
 
 Workspace admins get an email when the workspace has used 80% of its runs, and another when it has used them all. On Scale, admins get an email naming the developer who ran out. A workspace with no admins gets these at its billing contacts.
 
@@ -67,8 +67,7 @@ Workspace admins get an email when the workspace has used 80% of its runs, and a
 
 | Plan | How |
 | --- | --- |
-| Free | Contact [support@aviator.co](mailto:support@aviator.co). |
-| Team and Scale | A workspace admin turns on top-ups or upgrades the plan on the **Billing** page. |
+| Free, Team and Scale | A workspace admin turns on top-ups on the **Billing** page, at $1 a run. |
 | Enterprise | Runs use your own AI keys, so there's no run limit to raise. |
 | Other contract plans | Contact [support@aviator.co](mailto:support@aviator.co). |
 

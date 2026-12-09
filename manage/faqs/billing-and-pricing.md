@@ -306,7 +306,7 @@ On Free and Team the whole workspace shares the runs. On Scale only the develope
 
 <summary>Can I buy extra Verify runs?</summary>
 
-Yes. On any plan, an admin turns on top-ups on the [Billing page](https://app.aviator.co/settings/workspace/billing): $1 a run, charged when fewer than 5 runs are left. On Free or a contract plan, you can also contact [support@aviator.co](mailto:support@aviator.co). Enterprise workspaces on their own AI keys aren't charged per run. See [Getting more runs](../../verify/pricing-and-limits.md#getting-more-runs).
+Yes. On any plan, an admin turns on top-ups on the [Billing page](https://app.aviator.co/settings/workspace/billing): $1 a run, charged when fewer than 5 runs are left. On a contract plan, contact [support@aviator.co](mailto:support@aviator.co). Enterprise workspaces on their own AI keys aren't charged per run. See [Getting more runs](../../verify/pricing-and-limits.md#getting-more-runs).
 
 </details>
 
