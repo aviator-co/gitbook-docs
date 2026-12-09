@@ -9,6 +9,33 @@ hidden: true
 
 {% updates format="full" %}
 
+{% update date="2026-12-04" %}
+## 2026.12.04-3-rc1
+
+frontend: `sha256:f7179b7d919d7951445a123cce02c7d9918de7ba4e3410a186af680b9e5f3e76`
+
+mergeit: `sha256:3f0a113e762fff95281ab659da09e57ac1e450f2980df075cce66a828712e154`
+
+**MergeQueue**
+
+* REST API `queue` and `update` requests can now omit `affected_targets` to keep the PR's existing affected targets. [Read the docs](https://docs.aviator.co/mergequeue/concepts/affected-targets).
+* Faster responses from the queued pull requests API when the queue is deep
+* The stack status comment now lists only the PR's parents and the PRs stacked on it
+
+**Runbooks**
+
+* Claude Code sessions run by Aviator now have telemetry, error reporting and update checks turned off
+
+**Inbox**
+
+* Fixed a database deadlock between Inbox attention updates and other changes to the same PR
+
+**General**
+
+* Self-hosted installs no longer send error reports, product analytics or email through Aviator's Sentry, PostHog, HubSpot and SendGrid accounts
+* A web worker that hangs during startup is now replaced instead of timing out requests
+{% endupdate %}
+
 {% update date="2026-12-02" %}
 ## 2026.12.02-3-rc1
 
