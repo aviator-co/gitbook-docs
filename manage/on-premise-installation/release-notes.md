@@ -9,6 +9,18 @@ hidden: true
 
 {% updates format="full" %}
 
+{% update date="2026-12-07" %}
+## 2026.12.07-2-rc1
+
+frontend: `sha256:678cfe96f1e2e658d45d6579e1ac356eaaf520e10693537cd47021b00c1bf23e`
+
+mergeit: `sha256:7934296a0f49b762ff1f675f2b56f3fdbdd8a30226ddc36626bffb6fdec9f824`
+
+**General**
+
+* Fixed an "Issuer (iss) must be a string" error when adding an alternative GitHub app in workspace settings
+{% endupdate %}
+
 {% update date="2026-12-04" %}
 ## 2026.12.04-3-rc1
 
