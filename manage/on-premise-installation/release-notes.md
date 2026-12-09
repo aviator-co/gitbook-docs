@@ -9,6 +9,36 @@ hidden: true
 
 {% updates format="full" %}
 
+{% update date="2026-12-07" %}
+## 2026.12.07-2-rc1
+
+frontend: `sha256:678cfe96f1e2e658d45d6579e1ac356eaaf520e10693537cd47021b00c1bf23e`
+
+mergeit: `sha256:7934296a0f49b762ff1f675f2b56f3fdbdd8a30226ddc36626bffb6fdec9f824`
+
+**General**
+
+* Fixed an "Issuer (iss) must be a string" error when adding an alternative GitHub app in workspace settings
+{% endupdate %}
+
+{% update date="2026-12-04" %}
+## 2026.12.04-3-rc1
+
+frontend: `sha256:f7179b7d919d7951445a123cce02c7d9918de7ba4e3410a186af680b9e5f3e76`
+
+mergeit: `sha256:3f0a113e762fff95281ab659da09e57ac1e450f2980df075cce66a828712e154`
+
+**MergeQueue**
+
+* REST API `queue` and `update` requests can now omit `affected_targets` to keep the PR's existing affected targets. [Read the docs](https://docs.aviator.co/mergequeue/concepts/affected-targets).
+* Faster responses from the queued pull requests API when the queue is deep
+* The stack status comment now lists only the PR's parents and the PRs stacked on it
+
+**General**
+
+* A web worker that hangs during startup is now replaced instead of timing out requests
+{% endupdate %}
+
 {% update date="2026-12-02" %}
 ## 2026.12.02-3-rc1
 
