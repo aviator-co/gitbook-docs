@@ -1,0 +1,73 @@
+---
+description: Review is free. Verification runs are $1 each after your first 100.
+---
+
+# Pricing and limits
+
+This page covers what's free, what a verification run costs, how to get more runs, and what happens when you run out.
+
+## Review is free
+
+Reviews are free forever, with or without verification. That covers the review page, comments that [sync with GitHub](../review/reviewing/comments-sync-with-github.md), [decisions](../review/decisions/README.md), approving and merging. See [Reviewing without verification](../review/reviewing/reading-a-review.md#when-a-review-isnt-verified).
+
+## Verification runs
+
+Every workspace's first 100 verification runs are free. After that, a run is $1.
+
+A run is counted when it finishes, and only if it actually started checking your change. These don't count:
+
+* A run that stopped because of a problem on Aviator's side.
+* A run that was replaced because the pull request moved to a newer commit while it waited for a preview.
+* A run that found nothing to verify.
+* A run that was cancelled on its own, for example because the pull request closed. A run someone cancels after it started still counts.
+
+On Enterprise, you can bring your own AI keys under **Verify → Settings → AI Provider**. Runs on your own keys aren't counted or charged.
+
+## Top-ups
+
+To keep verifying after your free runs, a workspace admin turns on top-ups on the **Billing** page, under **Verification top-ups**:
+
+1. Add a card, if the workspace doesn't have one yet.
+2. Turn on **Top up automatically**.
+3. Set the **Top-up amount**, between $20 and $1,000. The default is $100, which buys 100 runs.
+4. Optionally, set a **Monthly limit**. Top-ups stop for the month when the next one would go past it.
+
+When the workspace has fewer than 5 runs left, Aviator charges the card for one top-up and adds the runs. Runs you buy are valid for 12 months.
+
+If the card is declined, or the monthly limit is reached, admins get an email. After a declined card, top-ups pause until an admin saves the top-up settings again.
+
+Top-ups are for workspaces with a shared pool of runs. Plans that give each developer their own runs, and workspaces on their own AI keys, don't see the card.
+
+## Team rules
+
+Aviator learns [team rules](concepts/invariants.md) from a repository's review history. How many repositories it learns from depends on your plan:
+
+| Plan | Repositories |
+| --- | --- |
+| Free and Team | 3 |
+| Scale | 10 |
+| Enterprise | Unlimited |
+
+## Running out
+
+Nothing breaks when the runs are gone. The review keeps working: intent, decisions, criteria, comments, approving and merging. Only verification stops:
+
+* The `aviator/verify` check on new commits is **neutral**, titled **Review ready, not verified**. A neutral check doesn't block merging, even when it's required. See [Verification settings](verification-settings.md#review-ready-not-verified).
+* The review says "No verification runs left, so this isn't verified. The review still works."
+* On a Free workspace, verification acts as if it's **Off** until it has runs again: no runs start, and learning team rules waits. When runs come back, so does the mode your admin picked.
+
+Workspace admins get an email when the workspace has used 80% of its runs, and another when it has used them all. On plans where each developer has their own runs, admins get an email naming the developer who ran out. A workspace with no admins gets these at its billing contacts.
+
+## Getting more runs
+
+| Plan | How |
+| --- | --- |
+| Team | A workspace admin upgrades the plan or turns on top-ups on the **Billing** page. |
+| Free, Scale and Enterprise | Contact [support@aviator.co](mailto:support@aviator.co). |
+
+The out-of-runs check, the review and the emails all say which applies to your workspace.
+
+## See also
+
+* [Verification settings](verification-settings.md)
+* [Configuring branch protection](how-to-guides/configuring-branch-protection.md)

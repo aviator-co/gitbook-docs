@@ -62,7 +62,7 @@ Once a review has a run, you can follow it in the review's **Activity** panel: a
 
 ## When a run is triggered
 
-Verify runs against an open pull request. Aside from runs you start yourself, it runs on its own at a few moments in the pull request's life, not on every push. That's the **Automatic** [verification mode](#verification-mode), the default:
+Verify runs against an open pull request. Aside from runs you start yourself, it runs on its own at a few moments in the pull request's life, not on every push. This is the **Automatic** mode, the default. An admin can switch the workspace to **Manual only** or **Off** in [Verification settings](../verification-settings.md).
 
 | Moment | Runs when | Run label |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ A failed run doesn't count, so starting again after a pipeline problem works. If
 
 ### Verification mode
 
-An admin picks when verification runs, for every repository in the workspace, under **When verification runs** in **Settings → Verify**:
+An admin picks when verification runs, for every repository in the workspace, under **When verification runs** in [Verification settings](../verification-settings.md):
 
 | Mode | What runs |
 | --- | --- |
@@ -109,8 +109,8 @@ A run you start can still be refused:
 | --- | --- | --- |
 | A run is already going | "A verification run is already in progress for this session. Wait for it to finish before starting another." | Wait for it to finish. |
 | The run is waiting for invariants to be picked | "Baselines are still being generated for this review. Verify will start automatically when ready." | Nothing. It starts on its own. |
-| Verification is **Off** for the workspace | "Verification is turned off for this workspace. The review still works, and an admin can turn verification back on in Verification settings." | Ask an admin to change the mode. |
-| The account is out of Verify runs | "You've used 100% of the included verification runs, so this isn't verified. The review itself works as usual", followed by the next step for your plan. | An admin can turn on top-ups or upgrade on Billing, or contact Aviator, as the message says. |
+| Verification is **Off** | "Verification is turned off for this workspace. The review still works, and an admin can turn verification back on in Verification settings." | Ask an admin to change the mode in [Verification settings](../verification-settings.md). |
+| The account is out of Verify runs | "You've used 100% of the included verification runs, so this isn't verified. The review itself works as usual", followed by the next step for your plan. | See [Getting more runs](../pricing-and-limits.md#getting-more-runs). |
 | The review is waiting for evidence for the PR's current commit | "This review is waiting for evidence to be submitted for the pull request's current commit." | Upload the evidence, or run without it with `aviator verify r/<n> --force`. |
 | The review has no open pull request | "No open PR for this review yet. Open a pull request to run verification." | Open the pull request. |
 

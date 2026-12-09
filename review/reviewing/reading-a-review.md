@@ -33,6 +33,18 @@ The side panel has two tabs. **Info** holds the **Queue Timeline** once a pull r
 4. **Skim the settled decisions.** Pay more attention to risks the agent accepted on its own than to ones a person weighed in on.
 5. **Read the code where you need to.** Click a pull request under **Pull requests** to open its diff, with the GitHub comments next to it. See [Comments sync with GitHub](comments-sync-with-github.md).
 
+## When a review isn't verified
+
+A review doesn't need a verification run. Verification can be off or manual for your workspace, or the workspace can be out of runs. See [Verification settings](../../verify/verification-settings.md).
+
+Everything on the review page still works with no runs at all:
+
+* The intent, decisions and acceptance criteria the author's agent sent. Criteria show as **Not verified**.
+* Comments, including the ones that [sync with GitHub](comments-sync-with-github.md).
+* **Finish review** to approve or pass to the author, and merging.
+
+What you don't get is Aviator's result on each criterion and team rule, or evidence Aviator collected itself. On the pull request, the `aviator/verify` check is neutral, titled **Review ready, not verified**, and doesn't block merging.
+
 A review has limits, like criteria nobody wrote and calls nobody recorded. See [Limits](../concepts/what-a-review-shows.md#limits).
 
 ## Next

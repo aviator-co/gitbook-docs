@@ -28,6 +28,8 @@
     * [GitHub integration](review/reference/github-integration.md)
 * [Verify](verify/README.md)
   * [How verification works](verify/concepts/how-verification-works.md)
+  * [Verification settings](verify/verification-settings.md)
+  * [Pricing and limits](verify/pricing-and-limits.md)
   * [Writing effective acceptance criteria](verify/how-to-guides/writing-effective-acceptance-criteria.md)
   * [Submitting evidence from your own run](verify/how-to-guides/submitting-evidence-from-your-own-run.md)
   * [Previews](verify/concepts/previews.md)

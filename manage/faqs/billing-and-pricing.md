@@ -245,7 +245,7 @@ The **Payment history** section on the [Billing page](https://app.aviator.co/set
 
 <summary>Can I change who receives billing emails?</summary>
 
-Yes. Add one or more addresses under **Billing emails** on the [Billing page](https://app.aviator.co/settings/workspace/billing). Billing notices, including the notice when your workspace runs out of Verify runs, are sent to these addresses.
+Yes. Add one or more addresses under **Billing emails** on the [Billing page](https://app.aviator.co/settings/workspace/billing). Billing notices are sent to these addresses. Notices about Verify runs go to workspace admins, and to these addresses only when the workspace has no admins.
 
 </details>
 
@@ -255,9 +255,7 @@ Yes. Add one or more addresses under **Billing emails** on the [Billing page](ht
 
 <summary>How many Verify runs do I get?</summary>
 
-Your Verify allowance depends on your plan; see [aviator.co/pricing](https://www.aviator.co/pricing) for the current numbers. On Free and Team the allowance is shared by the whole workspace. On Scale each billed developer gets their own allowance.
-
-Runs renew once a month, and your reset date is shown on the [Verify usage page](https://app.aviator.co/settings/workspace/billing/verify). Unused runs do not roll over. Changing plans starts a fresh cycle on the new allowance.
+On Free and Team, the workspace's first 100 runs are free and shared by everyone, then a run is $1. Admins turn on top-ups on the [Billing page](https://app.aviator.co/settings/workspace/billing). On Scale, each billed developer gets their own allowance, which renews once a month. See [Pricing and limits](../../verify/pricing-and-limits.md).
 
 </details>
 
@@ -289,11 +287,9 @@ The author must have their GitHub account connected to Aviator so the run can be
 
 <summary>What happens when I run out of Verify runs?</summary>
 
-New runs are blocked rather than queued. Automatic verification is skipped and Verify posts a note on the pull request explaining why, once per pull request per cycle. Your billing contacts also receive a notice the first time the allowance is used up in a cycle.
+Reviews keep working; only verification stops. New runs aren't started, and the `aviator/verify` check on each new commit finishes as neutral, titled "Review ready, not verified", so it doesn't block merging. Workspace admins get an email at 80% used and when the runs are gone.
 
-On Free and Team the whole workspace shares one allowance, so everyone is paused until the cycle renews. On Scale only the developer who used up their allowance is paused; the rest of the team is unaffected.
-
-Verify chat is also paused while you are out of runs. To continue right away, upgrade your plan on the [Billing page](https://app.aviator.co/settings/workspace/billing).
+On Free and Team the whole workspace shares the runs. On Scale only the developer who used up their allowance is affected. See [Pricing and limits](../../verify/pricing-and-limits.md#running-out).
 
 </details>
 
@@ -310,7 +306,7 @@ Verify chat is also paused while you are out of runs. To continue right away, up
 
 <summary>Can I buy extra Verify runs?</summary>
 
-Yes, on the Scale plan. Additional runs are sold in blocks of 100; contact [sales@aviator.co](mailto:sales@aviator.co) to add them.
+On Team, an admin turns on top-ups on the [Billing page](https://app.aviator.co/settings/workspace/billing): $1 a run, charged when fewer than 5 runs are left. On Free, Scale and Enterprise, contact [support@aviator.co](mailto:support@aviator.co). See [Getting more runs](../../verify/pricing-and-limits.md#getting-more-runs).
 
 </details>
 

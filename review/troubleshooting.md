@@ -89,6 +89,20 @@ Nothing was posted. Try again.
 
 The first copy of the pull request's comments from GitHub is still on its way, often because GitHub is rate-limiting. Wait a few minutes and click **Check again**.
 
+## Verification
+
+### Review ready, not verified
+
+The `aviator/verify` check finished as neutral because no run started on the commit: verification is off or manual for your workspace, or it's out of runs. The review works as usual, and the check doesn't block merging. See [Verification settings](../verify/verification-settings.md).
+
+### There are no verification runs left, so this isn't verified. The review itself works as usual
+
+The workspace has used its verification runs. The rest of the message says how to get more. See [Pricing and limits](../verify/pricing-and-limits.md#getting-more-runs).
+
+### Verification is turned off for this workspace. The review still works, and an admin can turn verification back on in Verification settings.
+
+An admin set verification to **Off**. Ask one to pick **Automatic** or **Manual only** in [Verification settings](../verify/verification-settings.md).
+
 ## Merging
 
 ### Draft pull requests can't be merged. Mark it ready for review on GitHub.

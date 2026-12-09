@@ -56,9 +56,10 @@ Some PRs get a finished check without a verification run:
 | ------------------------------------------------------------- | ------------------ | ----------------------------------------------------------- |
 | The repo's [filters](../../verify/reference/configuration-reference.md#per-repo-filters) keep the PR out | `skipped` | The check names the filter the PR matched. |
 | The PR's author is a bot                                      | `skipped`          |                                                             |
-| Verification is **Off** or **Manual only** for the workspace (see [When verification runs](../connect-a-repository.md#when-verification-runs)) | `neutral` | Reads **Review ready, not verified**, or **Not verified** when the PR has no review. A neutral check passes branch protection. |
-| The account is out of Verify runs                             | `neutral`          | Reads **Review ready, not verified**, and says how to get more runs. |
-| The PR's author hasn't connected their GitHub account         | `failure`          | Reads **Verification not started**. Connect it under **Settings → Personal → Integrations**. With verification Off or Manual only, the check is `neutral` instead. |
+| The PR's author hasn't connected their GitHub account, and verification is **Automatic** | `failure` | Titled "Verification not started". Connect it under **Settings → Personal → Integrations**. |
+| Verification is **Off**, or **Manual only** and nobody started a run | `neutral` | Titled "Review ready, not verified". Doesn't block merging. See [Verification settings](../../verify/verification-settings.md). |
+| The workspace is out of runs                                  | `neutral`          | Titled "Review ready, not verified". The summary says how to get more runs. |
+| The PR's author has no Aviator account, and verification is **Off** or **Manual only** | `neutral` | Titled "Not verified". |
 
 ### How a PR gets its review
 

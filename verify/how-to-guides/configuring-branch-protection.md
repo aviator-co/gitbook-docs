@@ -39,7 +39,9 @@ In the search box, type "aviator" and select:
 
 This makes verification a required check. PRs cannot merge until verification passes.
 
-A PR that wasn't verified on purpose doesn't wait forever. When verification is **Off** or **Manual only** for the workspace, or the workspace is out of Verify runs, the check reports **Review ready, not verified** as neutral, which passes a required check. See [Verification mode](../concepts/how-verification-works.md#verification-mode).
+{% hint style="info" %}
+When a commit gets no verification run, because verification is off, set to Manual only with no run started, or out of runs, the check finishes as **neutral**, titled "Review ready, not verified". GitHub treats a neutral check as passing, so a required `aviator/verify` check doesn't block those pull requests. See [Verification settings](../verification-settings.md#review-ready-not-verified).
+{% endhint %}
 
 #### 4. Optional: Require branches to be up to date
 
@@ -62,6 +64,7 @@ Open a PR for a branch where you've submitted an intent with `/verify-submit` or
 1. The `aviator/verify` check appears.
 2. Merge button is disabled until verification passes.
 3. If verification fails, the PR cannot be merged (without admin override).
+4. If no run starts because verification is off, manual or out of runs, the check is neutral and the PR can merge.
 
 ### Bypassing verification
 
