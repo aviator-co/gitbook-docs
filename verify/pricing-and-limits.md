@@ -59,7 +59,7 @@ Nothing breaks when the runs are gone. The review keeps working: intent, decisio
 
 * The `aviator/verify` check on new commits is **neutral**, titled **Review ready, not verified**. A neutral check doesn't block merging, even when it's required. See [Verification settings](verification-settings.md#review-ready-not-verified).
 * The review says "You've used 100% of the included verification runs, so this isn't verified. The review still works.", followed by how to get more runs.
-* On Free, a workspace with no runs left acts as if verification is **Off** until it has runs again: no runs start, and learning team rules waits. **Verify → Settings → Verify** says "You've used 100% of the included verification runs. Reviews keep working.", followed by how to get more runs. When runs come back, so does the mode your admin picked.
+* On Free, a workspace with no runs left acts as if verification is **Off** until it has runs again: no runs start, and learning team rules waits. **Settings → Verify** says "You've used 100% of the included verification runs. Reviews keep working.", followed by how to get more runs. When runs come back, so does the mode your admin picked.
 
 On Free and Team, workspace admins get an email when the workspace has used 80% of its runs, unless top-ups are on, and another when it has used them all. On Scale, admins get an email naming the developer who ran out. A workspace with no admins gets these at its billing contacts.
 

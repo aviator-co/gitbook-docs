@@ -8,7 +8,7 @@ A workspace admin picks when verification runs. This page covers the three modes
 
 ## Pick a mode
 
-Go to **Verify → Settings → Verify**. Under **When verification runs**, pick a mode. It applies to every repository in the workspace. Only admins can change it; everyone else sees it read-only.
+Go to **Settings → Verify**. Under **When verification runs**, pick a mode. It applies to every repository in the workspace. Only admins can change it; everyone else sees it read-only.
 
 | Mode | Pull request events | Someone starts a run |
 | --- | --- | --- |
