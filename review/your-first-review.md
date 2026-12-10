@@ -28,7 +28,19 @@ Then pick a repository. Aviator starts scanning it for team rules ([invariants](
 
 ## 3. Set up your agent
 
-On **Set up your agent**, pick Claude Code, Codex or Cursor and copy the command onboarding shows. Run it in your repository. It installs the Aviator CLI with Homebrew, runs `aviator init` to sign you in and install the agent hooks, and for Claude Code installs the Aviator plugin too.
+**Set up your agent** has two steps, or one if your GitHub account is already linked.
+
+### Link your GitHub account
+
+Aviator matches the pull requests you open to you through your GitHub login. Until it's linked, a pull request your agent opens doesn't connect back to its review, and you can't approve from a review.
+
+If you signed up with GitHub, it's already linked and onboarding skips this step. Otherwise, click **Link GitHub account**, sign in to GitHub and authorize Aviator. GitHub sends you back to onboarding, which moves on to the agent setup.
+
+This is separate from the GitHub App you installed in step 2: the app gives Aviator access to the repository, and the link tells Aviator which GitHub user you are. Each teammate links their own account the same way.
+
+### Run the setup command
+
+Pick Claude Code, Codex or Cursor and copy the command onboarding shows. Run it in your repository. It installs the Aviator CLI with Homebrew, runs `aviator init` to sign you in and install the agent hooks, and for Claude Code installs the Aviator plugin too. Onboarding marks the step done once you're signed in from your terminal.
 
 For Claude Code the command looks like this:
 
@@ -40,14 +52,10 @@ brew trust aviator-co/tap && \
   claude plugin install aviator@aviator-plugins
 ```
 
-<figure><img src="../.gitbook/assets/review-onboarding-agent.png" alt="The Set up your agent page: step 1, Link your GitHub account, with a Link GitHub account button; step 2, Set up your agent, with Claude Code selected and its install command above a Copy command button" width="440"><figcaption><p>Link your GitHub account, then copy the command for your agent</p></figcaption></figure>
-
 Codex and Cursor need one more step each, which onboarding lists:
 
 * **Codex:** add the `verify-submit` skill from [aviator-co/agent-plugins](https://github.com/aviator-co/agent-plugins), then run `/hooks` in Codex and trust the Aviator hook.
 * **Cursor:** add the `aviator` plugin from the [aviator-co/agent-plugins](https://github.com/aviator-co/agent-plugins) marketplace in Cursor's plugin settings.
-
-If your GitHub account isn't linked to Aviator yet, onboarding asks you to **Link GitHub account** first. Without it, the pull requests you open don't connect to their review, and you can't approve from a review.
 
 Not on Homebrew, or something didn't work? See [Setting up your machine](setting-up-your-machine.md) and [Troubleshooting](troubleshooting.md).
 
@@ -60,8 +68,6 @@ Use the verify-submit skill to submit this branch for review. Show me the intent
 ```
 
 Your agent writes the [intent](concepts/intent.md), the [acceptance criteria](../verify/how-to-guides/writing-effective-acceptance-criteria.md) and the [decisions](decisions/README.md) behind the change, and shows them to you. Fix anything that's off, then let it submit. It prints a link like `https://app.aviator.co/r/218`, and onboarding shows **Your agent has sent a review.** with a link to it.
-
-<figure><img src="../.gitbook/assets/review-onboarding-review-sent.png" alt="The Set up your agent step with Claude Code selected, followed by a check mark and the line Your agent has sent a review. Open r/1" width="440"><figcaption><p>Onboarding links to the review once your agent sends it</p></figcaption></figure>
 
 For new work you don't need the prompt. The hooks remind your agent, and it asks you before it opens the pull request.
 
