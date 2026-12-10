@@ -1,8 +1,12 @@
+---
+description: Point Verify at a preview your CI deploys.
+---
+
 # Registering an external preview
 
 Some teams already deploy an ephemeral environment for every pull request from their own CI. An **endpoint preview** lets Verify use that environment instead of building one: your pipeline deploys the app as it always has, then registers the resulting URL with Aviator, and verification runs against it.
 
-Aviator never builds or tears down an endpoint preview. It correlates the registration to the verification session, waits for it when a run needs it, drives the app at that URL, and stops using it when the registration expires.
+Aviator never builds or tears down an endpoint preview. It correlates the registration to the review, waits for it when a run needs it, drives the app at that URL, and stops using it when the registration expires.
 
 For the alternative — Aviator booting a container from a preview image — see [Creating a preview](creating-a-preview.md). For the concept, see [Concepts: Previews](../concepts/previews.md).
 
@@ -12,13 +16,13 @@ For the alternative — Aviator booting a container from a preview image — see
 
 **Prerequisites:**
 
-* The repo connected to Aviator — see [Connect a repository](connect-a-repository.md)
+* The repo connected to Aviator — see [Connect a repository](../../review/connect-a-repository.md)
 * A CI pipeline that already deploys a reachable per-PR environment
 * An Aviator API token — see [API authentication](../../api/reference/authentication.md)
 
 ### Step 1: Declare an endpoint preview
 
-Endpoint previews are configured in your **Aviator Verify settings** (**Verify → Settings → Verify**, with the repo selected). Add a `preview` entry with `method: endpoint`:
+Endpoint previews are configured in your **Aviator Verify settings** (**Settings → Verify**, with the repo selected). Add a `preview` entry with `method: endpoint`:
 
 ```yaml
 verify:
@@ -78,8 +82,8 @@ A `202` body looks like:
 
 `status` tells you what the registration found:
 
-* **`attached`** — a verification session already existed for this pull request or branch, and the registration is now driving it. `url` links to that session.
-* **`buffered`** — the registration arrived before the session existed. It's held and attaches automatically once the session is created, so CI outrunning session creation is expected and safe.
+* **`attached`** — a review already existed for this pull request or branch, and the registration is now driving it. `url` links to that review.
+* **`buffered`** — the registration arrived before the review existed. It's held and attaches automatically once the review is created, so CI outrunning review creation is expected and safe.
 
 Registrations are append-only: re-POSTing records a new registration and the newest one wins, so blind CI retries are safe.
 
@@ -125,11 +129,11 @@ The contract:
 
 ### What a verification run does
 
-When a run reaches work that needs the preview and no current registration exists, it **waits** — the session shows that it's waiting for CI to register a preview — for up to `wait_timeout_sec`.
+When a run reaches work that needs the preview and no current registration exists, it **waits** — the review shows that it's waiting for CI to register a preview — for up to `wait_timeout_sec`.
 
 * **The registration arrives in time.** Verification proceeds against the registered URL.
 * **The wait times out.** Verification still completes, using code analysis only; runtime scenarios aren't exercised. This is a degraded result, not a failure — and a registration that lands afterwards starts a follow-up verification automatically.
-* **The registration doesn't match the branch head.** A registration whose `commit_sha` isn't the head of the branch being verified never drives the run. The session shows which commit is registered against which commit it's verifying — usually a sign the deploy job is lagging behind a newer push.
+* **The registration doesn't match the branch head.** A registration whose `commit_sha` isn't the head of the branch being verified never drives the run. The review shows which commit is registered against which commit it's verifying — usually a sign the deploy job is lagging behind a newer push.
 
 Tune `wait_timeout_sec` to your deploy time, with headroom for a queued runner. Too short and runs degrade on a slow build; too long and a broken deploy job holds the run open.
 

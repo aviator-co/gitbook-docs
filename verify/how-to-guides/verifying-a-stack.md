@@ -6,7 +6,7 @@ A stack can also be split across several reviews, each holding a run of consecut
 
 **Prerequisites:**
 
-* The [Aviator CLI](../reference/cli.md), logged in.
+* The [Aviator CLI](../../review/reference/cli.md), logged in.
 * PRs you opened, stacked on each other in one chain, for example with the [`av` CLI](../../aviator-cli/README.md).
 
 ### How a stacked review works
@@ -48,7 +48,7 @@ The PRs must form one chain, each containing the head of the PR below it. If a P
 
 ### When a stacked review runs
 
-A stacked review runs on its top PR. These start a run on the top PR's head:
+A stacked review runs on its top PR. PR events start runs only when verification is set to **Automatic**; see [Verification settings](../verification-settings.md). These start a run on the top PR's head:
 
 * The top PR is marked ready for review, approved, queued, or linked to the review.
 * Any PR in the stack is queued.
@@ -95,6 +95,6 @@ A run that checked several PRs names the review and each PR it checked in the [S
 
 ### See also
 
-* [Aviator CLI](../reference/cli.md#stacked-reviews)
-* [GitHub integration](../reference/github-integration.md)
+* [Aviator CLI](../../review/reference/cli.md#stacked-reviews)
+* [GitHub integration](../../review/reference/github-integration.md)
 * [Understanding verification results](understanding-verification-results.md)

@@ -1,11 +1,15 @@
+---
+description: Have your agent record the calls from its session as decisions on the review.
+---
+
 # Record decisions with /aviator:decisions
 
-`/aviator:decisions` reads your agent session, drafts the calls behind your PR as [decisions](../concepts/decisions.md), and records them on its review once you confirm.
+`/aviator:decisions` reads your agent session, drafts the calls behind your PR as [decisions](README.md), and records them on its review once you confirm.
 
 ### Before you start
 
-* Install the Aviator CLI (v0.0.29 or later) and the Aviator skill. See [Before you start](working-with-decisions.md#before-you-start).
-* The branch needs a review. Run `/verify-submit` first if it doesn't have one.
+* Install the Aviator CLI. See [Before you start](working-with-decisions.md#before-you-start).
+* The branch needs a review. Ask your agent to submit the branch for review first if it doesn't have one.
 
 ### Run it
 
@@ -16,6 +20,8 @@ After more work, run this in the same agent session that did the work:
 ```
 /aviator:decisions
 ```
+
+Without the Aviator plugin, ask your agent to run `aviator skill decisions` and follow it.
 
 It only knows what's in that conversation, so run it before you close the session. It shows you the drafts, with any comment credited to you in full, and records nothing until you confirm, since anyone with access to the review can read them and they can't be deleted. It then shows you what it recorded, grouped by branch, and names anything left open.
 
@@ -42,7 +48,7 @@ Expect a handful per run, and few of them left open. A reviewer should be able t
 
 ### Who gets credit
 
-Each decision and comment is credited to whoever made that call. See [Identity](../concepts/decisions.md#identity) for what this means.
+Each decision and comment is credited to whoever made that call. See [Identity](README.md#identity) for what this means.
 
 | In the session | Recorded as |
 | ------------------------------------------------------------ | ------------------------------------------------- |
@@ -81,5 +87,5 @@ A branch with no review has nowhere to record yet. The skill tells you, suggests
 ### See also
 
 * [Work with decisions](working-with-decisions.md)
-* [Concepts: Decisions](../concepts/decisions.md)
+* [Concepts: Decisions](README.md)
 * [Aviator agent plugins](https://github.com/aviator-co/agent-plugins)

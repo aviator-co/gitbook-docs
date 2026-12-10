@@ -1,17 +1,21 @@
+---
+description: Every aviator command, for you and your coding agent.
+---
+
 # Aviator CLI
 
-The `aviator` CLI submits intent and acceptance criteria to Verify from your terminal or from inside a coding agent. It is the preferred way to talk to Verify.
+The `aviator` CLI opens and updates reviews from your terminal or from inside a coding agent: the intent, acceptance criteria and decisions, and the Verify runs that check them. It's the preferred way to talk to Aviator.
 
 This is a different tool from `av`, the [Stacked PRs CLI](../../aviator-cli/). The two are installed separately and don't depend on each other.
 
 ### Install
 
 ```bash
-brew tap aviator-co/tap
+brew trust aviator-co/tap
 brew install aviator-co/tap/aviator
 ```
 
-Linux users can install the `.deb` or `.rpm` package from the [releases page](https://github.com/aviator-co/aviator-cli/releases), or download the archive for their platform.
+`brew trust` is needed on Homebrew 6 and later. Linux users can install the `.deb` or `.rpm` package from the [releases page](https://github.com/aviator-co/aviator-cli/releases), or download the archive for their platform.
 
 Confirm the install:
 
@@ -26,6 +30,8 @@ aviator version
 ```bash
 aviator login
 ```
+
+`aviator logout` removes the stored session.
 
 #### API Token
 
@@ -63,22 +69,24 @@ For on-premise installations, point the CLI at your instance with `AVIATOR_API_H
 | `aviator show`    | Show a review, its criteria, its latest verification, and its recent runs, e.g. `aviator show r/123`.                                                           |
 | `aviator results` | Show every verdict from a review's latest verification, or from an earlier run with `--run`.                                                                    |
 | `aviator verify add`, `aviator verify remove`, `aviator verify ready`, `aviator verify draft` | Group stacked PRs into one review. See [Stacked reviews](#stacked-reviews).                                                       |
-| `aviator edit`    | Update a review's intent or replace its acceptance criteria. See [`aviator edit`](#aviator-edit).                                                               |
+| `aviator edit`    | Update a review's intent, replace its acceptance criteria, or switch its preview config. See [`aviator edit`](#aviator-edit).                                                               |
 | `aviator dismiss` | Delete or waive acceptance criteria, or waive failing invariants, on a review. See [`aviator dismiss`](#aviator-dismiss).                                        |
 | `aviator scenarios` | Show what a verification run exercised and the evidence it captured. Defaults to the latest run.                                                              |
 | `aviator evidence` | Download one piece of evidence, such as a screenshot or a scenario's trace.                                                                                    |
 | `aviator evidence submit` | Submit scenarios and evidence from your own run of the change, on any review.                                           |
-| `aviator init`    | Set up your coding agents to capture intent before a PR. See [Set up agent hooks](../how-to-guides/set-up-agent-hooks.md).                                      |
-| `aviator hooks`   | Manage the hooks `init` installed — `aviator hooks uninstall` removes them.                                                                                     |
-| `aviator decisions` | Read and record a review's [decisions](../concepts/decisions.md). See [`aviator decisions`](#aviator-decisions).                                            |
-| `aviator invariants` | Manage your account's [invariants](../concepts/invariants.md).                                                                                               |
+| `aviator init`    | Set up your coding agents to capture intent before a PR. See [Agent hooks](agent-hooks.md).                                      |
+| `aviator hooks`   | Manage the hooks `init` installed — `aviator hooks install` adds them without prompts, `aviator hooks uninstall` removes them.                                                                                     |
+| `aviator skill`   | Point an agent without the Aviator plugin at one of its skills. See [`aviator skill`](#aviator-skill).                                                          |
+| `aviator decisions` | Read and record a review's [decisions](../decisions/README.md). See [`aviator decisions`](#aviator-decisions).                                            |
+| `aviator specbits` | Read and submit a review's [specbits](../specbits/README.md), and find the guidance that applies to a branch. See [`aviator specbits`](#aviator-specbits). |
+| `aviator invariants` | Manage your account's [invariants](../../verify/concepts/invariants.md).                                                                                               |
 | `aviator version` | Print the CLI version.                                                                                                                                          |
 
-`verify`, `runbook`, `sessions`, `show`, `results`, `edit`, `dismiss`, `scenarios`, `decisions`, and `invariants` take `--json` to print a single JSON object instead of the human summary. Reviews are identified by `id` (for example `r/123`) and `url`.
+`verify`, `runbook`, `sessions`, `show`, `results`, `edit`, `dismiss`, `scenarios`, `evidence submit`, `decisions`, `specbits`, and `invariants` take `--json` to print a single JSON object instead of the human summary. Reviews are identified by `id` (for example `r/123`) and `url`.
 
 ### `aviator sessions`
 
-Lists your reviews in a repo, newest first, or everyone's with `--all`. Check here before running `aviator verify`, so you don't create a second review for a branch that already has one.
+Lists your reviews in a repo, newest first, or everyone's with `--all`. Check here before running `aviator verify`, to find the review a branch already has.
 
 ```bash
 aviator sessions --repo myorg/myrepo --branch add-rate-limiting
@@ -118,20 +126,21 @@ aviator verify \
 | `--target-branch`  | no       | Base branch to verify against. Defaults to the repo default.                                                                                                        |
 | `--spec`           | no       | Path to a spec file carrying the key decisions and architecture.                                                                                                    |
 | `--scenario-guidance` | no | A note on how to verify the change, such as which seeded user to log in as. It's read until the review's first scenarios are written, and it can't be changed after. |
-| `--external-evidence` | no    | Creates the review as a draft that runs nothing until you submit evidence with `aviator evidence submit`. See [Submitting evidence from your own run](../how-to-guides/submitting-evidence-from-your-own-run.md). |
+| `--preview`        | no       | One of the repo's preview configs for the review's runs to use instead of the repo default. It sticks until changed. |
+| `--external-evidence` | no    | Creates the review as a draft that runs nothing until you submit evidence with `aviator evidence submit`. See [Submitting evidence from your own run](../../verify/how-to-guides/submitting-evidence-from-your-own-run.md). |
 | `--draft`          | no       | Creates a draft [stacked review](#stacked-reviews) that holds PRs and criteria and runs nothing until marked ready. `--working-branch` isn't needed. Can't be combined with `--external-evidence`. |
 
-The command prints the review URL and the number of criteria it recorded. The first verification run happens when the PR is marked ready for review, or when you start one with `aviator verify r/123`.
+The command prints the review URL and the number of criteria it recorded. When the workspace's verification is set to Automatic, the first verification run happens when the PR is marked ready for review. With Manual only, it happens when you start one with `aviator verify r/123`. With Off, the review still works but nothing runs.
 
-A review tracks one PR unless it's a [stacked review](#stacked-reviews). Running `aviator verify` again for a branch that already has a review creates a second review. A PR opened from that branch then links to neither, unless its body links to one of them. Check with [`aviator sessions`](#aviator-sessions) first, and use [`aviator edit`](#aviator-edit) to change a review you already have. See [How a PR gets its review](github-integration.md#how-a-pr-gets-its-review).
+Each PR gets one review, and a review tracks one PR unless it's a [stacked review](#stacked-reviews). Running `aviator verify` again for a branch that already has a review is refused with a `409 session-exists` error that names the existing review. Use [`aviator edit`](#aviator-edit) to change it, and [`aviator sessions`](#aviator-sessions) to find it. See [How a PR gets its review](github-integration.md#how-a-pr-gets-its-review).
 
 For stacked PRs, either submit once per PR, each with its own `--working-branch`, intent, and criteria, with the parent branch as `--target-branch`, or group them into a [stacked review](#stacked-reviews).
 
-To start a verification run on an existing review, pass its ID: `aviator verify r/123`. If an equivalent run already exists for the current commit and criteria, you get that run back instead of a new one. `--force` starts a fresh full run anyway. `--evaluator-only` re-judges the evidence an earlier run collected instead of collecting it again. It's refused once criteria have been added or reworded, since those need a full run. `--regenerate-scenarios "<feedback>"` rewrites the review's scenarios before the run, with the feedback saying what the new ones should do differently. The command prints the run's ID, and `aviator results r/123 --run <id>` follows that run even after a newer one starts.
+To start a verification run on an existing review, pass its ID: `aviator verify r/123`. If an equivalent run already exists for the current commit and criteria, you get that run back instead of a new one. `--force` starts a fresh full run anyway. `--evaluator-only` re-judges the evidence an earlier run collected instead of collecting it again. It's refused once criteria have been added or reworded, since those need a full run. `--regenerate-scenarios "<feedback>"` rewrites the review's scenarios before the run, with the feedback saying what the new ones should do differently. When verification is Off, it's refused with a `409 verification-off` error. The command prints the run's ID, and `aviator results r/123 --run <id>` follows that run even after a newer one starts.
 
 ### Stacked reviews
 
-A stacked review holds up to 10 stacked PRs under one intent and one set of criteria, and runs on the top PR. See [Verifying a stack of PRs](../how-to-guides/verifying-a-stack.md).
+A stacked review holds up to 10 stacked PRs under one intent and one set of criteria, and runs on the top PR. See [Verifying a stack of PRs](../../verify/how-to-guides/verifying-a-stack.md).
 
 For example, to group PRs #101 and #102 into one review, then split #102 into its own review and move the first one back to draft:
 
@@ -156,7 +165,7 @@ aviator verify draft r/123
 
 ### `aviator edit`
 
-Updates the intent of an existing review, replaces its acceptance criteria, or both.
+Updates the intent of an existing review, replaces its acceptance criteria, or switches the preview config its runs use (`--preview`), in any combination.
 
 ```bash
 aviator edit r/123 --intent "Rate limit the public API per client"
@@ -165,7 +174,7 @@ aviator edit r/123 --expected-version 4 --criteria-file criteria.txt
 
 Replacing criteria replaces the whole list, so pass the complete new set. `--expected-version` is required with criteria. Read the current version from `aviator show r/123`. If the criteria changed since you read it, the edit is refused and nothing is written, so read the version again and retry. Edits don't start a verification run; run `aviator verify r/123` when you're ready.
 
-A criterion whose text is unchanged keeps its key and the way it's checked. A reworded criterion counts as new. It gets a new key, and the next full run plans how to check it. See [Understanding verification results](../how-to-guides/understanding-verification-results.md#the-criterion-is-wrong).
+A criterion whose text is unchanged keeps its key and the way it's checked. A reworded criterion counts as new. It gets a new key, and the next full run plans how to check it. See [Understanding verification results](../../verify/how-to-guides/understanding-verification-results.md#the-criterion-is-wrong).
 
 ### `aviator dismiss`
 
@@ -179,7 +188,7 @@ aviator dismiss r/123 --criteria-json '[
 ]'
 ```
 
-`--criteria-json` (or `--criteria-json-file`) takes a JSON array. Each entry is `{"stable_key": "..."}` to delete a criterion, `{"stable_key": "...", "action": "waive", "justification": "..."}` to waive one, or `{"baseline_invariant_id": 42, "category": "...", "justification": "..."}` to waive an invariant. A waived task criterion stays waived on later runs until its text is edited. The categories are `false_positive`, `doesnt_apply`, `flaky`, `accepted_risk`, and `fix_in_followup`; see [Understanding verification results](../how-to-guides/understanding-verification-results.md#the-invariant-doesnt-fit-this-change) for when to use each. `--key` is shorthand for a `stable_key` entry and is repeatable.
+`--criteria-json` (or `--criteria-json-file`) takes a JSON array. Each entry is `{"stable_key": "..."}` to delete a criterion, `{"stable_key": "...", "action": "waive", "justification": "..."}` to waive one, or `{"baseline_invariant_id": 42, "category": "...", "justification": "..."}` to waive an invariant. A waived task criterion stays waived on later runs until its text is edited. The categories are `false_positive`, `doesnt_apply`, `flaky`, `accepted_risk`, and `fix_in_followup`; see [Understanding verification results](../../verify/how-to-guides/understanding-verification-results.md#the-invariant-doesnt-fit-this-change) for when to use each. `--key` is shorthand for a `stable_key` entry and is repeatable.
 
 `dismiss` needs a user access token, from `aviator login` or a personal token. An account-scoped API token is refused.
 
@@ -205,20 +214,20 @@ Submits the scenarios you ran yourself and the evidence each step produced. Any 
 aviator evidence submit r/123 evidence.json
 ```
 
-The manifest is a JSON file: scenarios with a summary and ordered steps, each step listing evidence files with a `type`, a `file` path relative to the manifest, and a `label` saying what the file shows. A scenario may pin the criteria it covers. The CLI uploads every file the review doesn't already have and confirms the uploads. Submitting replaces the review's previous submission. Once every file is uploaded, a draft review becomes active and a run starts if the evidence is for the pull request's head commit.
+The manifest is a JSON file: scenarios with a summary and ordered steps, each step listing evidence files with a `type`, a `file` path relative to the manifest, and a `label` saying what the file shows. A scenario may pin the criteria it covers. The CLI uploads every file the review doesn't already have and confirms the uploads. Submitting replaces the review's previous submission. Once every file is uploaded, a draft review becomes active and a run starts if the evidence is for the pull request's head commit, unless verification is Off.
 
 | Flag       | Description                                                                                          |
 | ---------- | ---------------------------------------------------------------------------------------------------- |
 | `--commit` | The full 40-character SHA the evidence was captured against. Overrides the manifest's `commit_sha`; one of the two is required. |
 | `--json`   | Print a single JSON object with the scenario and scenario run ids and one `files` entry per declared file, giving its `path`, `evidence_id` and `status`. |
 
-The manifest format and the evidence types are in [Submitting evidence from your own run](../how-to-guides/submitting-evidence-from-your-own-run.md).
+The manifest format and the evidence types are in [Submitting evidence from your own run](../../verify/how-to-guides/submitting-evidence-from-your-own-run.md).
 
-With `--json`, `aviator scenarios` also lists each scenario's steps. Each piece of evidence carries the `step_id` it was captured on. See [Understanding verification results](../how-to-guides/understanding-verification-results.md#reading-a-scenario-trace) for the trace format.
+With `--json`, `aviator scenarios` also lists each scenario's steps. Each piece of evidence carries the `step_id` it was captured on. See [Understanding verification results](../../verify/how-to-guides/understanding-verification-results.md#reading-a-scenario-trace) for the trace format.
 
 ### `aviator decisions`
 
-Reads and records a review's [decisions](../concepts/decisions.md). Requires v0.0.29 or later. `aviator decisions apply --help` prints the current batch format.
+Reads and records a review's [decisions](../decisions/README.md). Requires v0.0.29 or later. `aviator decisions apply --help` prints the current batch format.
 
 | Subcommand | What it does |
 | ---------------------------------------------- | ------------------------------------------------------------------- |
@@ -274,7 +283,76 @@ The rules the server enforces:
 
 The response has each item's decision in request order, with its comments. In `list` and `show` output, `raised_by` is the account that raised the decision, and `author` is the role and agent details of whoever wrote its current version. For a settled decision, that's who settled it. `author` here means who wrote the entry, not the PR's author.
 
-See [Work with decisions](../how-to-guides/working-with-decisions.md#batch-recipes) for examples and errors.
+See [Work with decisions](../decisions/working-with-decisions.md#batch-recipes) for examples and errors.
+
+### `aviator specbits`
+
+Reads and submits a review's [specbits](../specbits/README.md): the short tables, notes, and diagrams in its Overview. Requires v0.0.41 or later. `aviator specbits submit --help` prints the current file format.
+
+Before v0.0.41 the command was `aviator artifacts`.
+
+| Subcommand | What it does |
+| ---------------------------------------------- | ------------------------------------------------------------------- |
+| `list <review>` | List a review's current specbits. |
+| `show <review> <specbit-id>` | Show one specbit in full, with its Mermaid source. |
+| `submit <review> --file <path>` | Replace the review's specbits with the set in a JSON file. `--file -` reads stdin. |
+| `guidance` | List the [guidance files](../specbits/specbit-guidance-files.md) that apply to the current branch's changed files. Runs locally. |
+
+```bash
+aviator specbits list r/123 --json
+aviator specbits show r/123 31
+aviator specbits submit r/123 --file specbits.json
+aviator specbits guidance --base main
+```
+
+#### File format
+
+```json
+{
+  "summary": "Signed webhooks are checked before they reach the queue",
+  "head_sha": "abc1234",
+  "author": {"role": "coding_agent", "model": "...", "harness": "...", "skills": ["..."]},
+  "specbits": [
+    {
+      "category": "Flow",
+      "title": "Webhook signature gate",
+      "diagram": "flowchart LR\n  hook[Webhook] --> gate[Verify signature]:::new\n  gate --> queue[Queue]:::changed",
+      "body": "Requests with a bad signature get a 401 and [never reach the queue](src/webhooks/gate.py:40-48).",
+      "pr_numbers": [123]
+    }
+  ]
+}
+```
+
+| Key | Description |
+| ------------ | --------------------------------------------------------------------------------- |
+| `summary` | Optional, up to 500 characters. A short primer on what the specbits cover. |
+| `head_sha` | Optional. The commit the specbits were written against. Links to files go to the PR's diff only when this is the PR's head. |
+| `author` | Required. `role` is `person`, `coding_agent`, or `review_agent`, with optional `model`, `harness`, and `skills`. |
+| `specbits` | 1 to 30 specbits. |
+
+Each specbit:
+
+| Key | Description |
+| ------------ | --------------------------------------------------------------------------------- |
+| `category` | Required, up to 100 characters. Specbits with the same category share a tab. |
+| `title` | Required, up to 200 characters. |
+| `body` | Markdown, up to 20,000 characters. A link whose target is `path`, `path:40`, or `path:40-48` from the repo root becomes a link to that file. |
+| `diagram` | Mermaid source, up to 20,000 characters. Nodes with the classes `:::new`, `:::changed`, and `:::removed` are highlighted. |
+| `pr_numbers` | Optional, up to 50. The pull requests this specbit covers, on a review with several. |
+
+A specbit needs a `body`, a `diagram`, or both. Keys not listed here are rejected.
+
+A submit replaces the whole set, so send every specbit every time. To change one, take the `specbit_set` from `aviator specbits list <review> --json`, drop its `id` and `created_at` and each specbit's `id`, edit it, and submit the result.
+
+`submit` needs a user access token, from `aviator login` or a personal token.
+
+#### `guidance` flags
+
+| Flag | Description |
+| -------- | ------------------------------------------------------------------- |
+| `--base` | The branch or commit to compare against. Defaults to the repo's default branch. |
+| `--all` | List every guidance file in the repo, whatever the branch changed. |
 
 ### `aviator runbook`
 
@@ -290,7 +368,7 @@ aviator runbook \
 
 ### `aviator invariants`
 
-Manages your account's [invariants](../concepts/invariants.md). `list`, `categories`, `insights`, `show`, `reviews`, and `waivers` work with any API token. The other subcommands need a user signed in with `aviator login` or a personal access token: anyone can `create`, and the rest need a maintainer, an admin, or a member of the invariant's [owner team](../concepts/invariants.md#owner-teams). Every subcommand takes `--json` to print the result as JSON.
+Manages your account's [invariants](../../verify/concepts/invariants.md). `list`, `categories`, `owner-teams`, `insights`, `show`, `reviews`, and `waivers` work with any API token. The other subcommands need a user signed in with `aviator login` or a personal access token: anyone can `create`, and the rest need a maintainer, an admin, or a member of the invariant's [owner team](../../verify/concepts/invariants.md#owner-teams). Every subcommand takes `--json` to print the result as JSON.
 
 | Subcommand                    | What it does                                                                                    |
 | ----------------------------- | ----------------------------------------------------------------------------------------------- |
@@ -307,6 +385,8 @@ Manages your account's [invariants](../concepts/invariants.md). `list`, `categor
 | `show <id>`                   | One invariant with its usage, by version and optionally by repository, and its latest waivers.  |
 | `reviews <id>`                | The reviews an invariant applied to, with the outcome on each.                                   |
 | `waivers`                     | Waivers across the account, newest first.                                                        |
+| `owner-teams`                 | List the teams invariants can be owned by, with how many each owns.                              |
+| `set-owner <team\|default> <id>...` | Hand invariants to an owner team (`org/team-slug`), or `default` to fall back to the account's default owner team. |
 
 `list` flags:
 
@@ -330,7 +410,7 @@ Manages your account's [invariants](../concepts/invariants.md). `list`, `categor
 | `--category`                | Category slug from `aviator invariants categories`. Required on `create`.                                                   |
 | `--body`, `--body-file`     | The rule itself, inline or from a file. One is required on `create`.                                                         |
 | `--repo`                    | Limit the invariant to this `owner/repo`. Repeatable. On `edit`, replaces the existing set.                                  |
-| `--condition`               | `file_path_glob=<glob>` or `language=<tag>` to include, `file_path_glob!=<glob>` to exclude. Repeatable. On `edit`, replaces the existing set. See [Invariant conditions](invariant-conditions.md). |
+| `--condition`               | `file_path_glob=<glob>` or `language=<tag>` to include, `file_path_glob!=<glob>` to exclude. Repeatable. On `edit`, replaces the existing set. See [Invariant conditions](../../verify/reference/invariant-conditions.md). |
 | `--disable`                 | Turn the invariant off. On `edit`, only works on active invariants.                                                          |
 | `--enable`                  | Turn an active invariant back on. Use `approve` for a pending one. `edit` only.                                             |
 | `--account-scoped`          | Apply the invariant to every repository. `edit` only.                                                                        |
@@ -351,19 +431,31 @@ Manages your account's [invariants](../concepts/invariants.md). `list`, `categor
 | `--user`        | `waivers` only. `me`, or an email on the account. `me` needs a user token.                                                   |
 | `--category`    | `waivers` only. `false_positive`, `doesnt_apply`, `flaky`, `accepted_risk`, or `fix_in_followup`.                            |
 
-See [Managing invariants with the CLI](../how-to-guides/managing-invariants-with-the-cli.md) for what makes a good invariant.
+See [Managing invariants with the CLI](../../verify/how-to-guides/managing-invariants-with-the-cli.md) for what makes a good invariant.
+
+### `aviator skill`
+
+Prints where one of the Aviator plugin's skills is, so an agent without the plugin can read it and follow it. The [agent hooks](agent-hooks.md) point agents at it, so you rarely run it yourself.
+
+```bash
+aviator skill verify-submit
+```
+
+It takes `verify-submit`, `decisions`, `specbits` or `verify-evidence`, also written the way the skills name each other, such as `/aviator:decisions`. It downloads the skills from [aviator-co/agent-plugins](https://github.com/aviator-co/agent-plugins) to your user cache folder, again only when they've changed, and uses the last download with a warning if GitHub can't be reached. The first run needs network access. It works before you sign in and outside a repository.
 
 ### Using the CLI from a coding agent
 
-You rarely type `aviator verify` by hand. The `/verify-submit` skill, from the [Aviator agent plugins](https://github.com/aviator-co/agent-plugins), reads the change, drafts the intent and acceptance criteria with you, and calls the CLI for you.
+You rarely type `aviator verify` by hand. The `/verify-submit` skill reads the change, drafts the intent and acceptance criteria with you, and calls the CLI for you. It comes with the Aviator plugin from [aviator-co/agent-plugins](https://github.com/aviator-co/agent-plugins), and an agent without the plugin gets it from [`aviator skill`](#aviator-skill).
 
-Run `aviator init` once per repo to have your agent remind you before a PR is opened. See [Set up agent hooks](../how-to-guides/set-up-agent-hooks.md).
+Run `aviator init` once per repo to have your agent remind you before a PR is opened. See [Agent hooks](agent-hooks.md).
 
-The `/aviator:decisions` skill, from the same plugin, records the decisions from your session with `aviator decisions apply`, and `/verify-submit` uses it to record them with the submission. See [Record decisions with /aviator:decisions](../how-to-guides/recording-decisions.md).
+The `/aviator:decisions` skill records the decisions from your session with `aviator decisions apply`, and `/verify-submit` uses it to record them with the submission. See [Record decisions with /aviator:decisions](../decisions/recording-decisions.md).
+
+The `/aviator:specbits` skill writes a review's specbits and submits them with `aviator specbits submit` once you approve them. See [Add specbits to a review](../specbits/adding-specbits-to-a-review.md).
 
 ### See also
 
-* [Set up agent hooks](../how-to-guides/set-up-agent-hooks.md) — the pre-PR reminder
-* [Your first verification](../your-first-spec.md) — hands-on tutorial
-* [Work with decisions](../how-to-guides/working-with-decisions.md) — read, answer, and record decisions
-* [Writing effective acceptance criteria](../how-to-guides/writing-effective-acceptance-criteria.md)
+* [Agent hooks](agent-hooks.md) — the pre-PR reminder
+* [Your first review](../your-first-review.md) — hands-on tutorial
+* [Work with decisions](../decisions/working-with-decisions.md) — read, answer, and record decisions
+* [Writing effective acceptance criteria](../../verify/how-to-guides/writing-effective-acceptance-criteria.md)

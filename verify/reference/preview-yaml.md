@@ -1,6 +1,10 @@
+---
+description: Every field of a preview's configuration.
+---
+
 # Preview YAML reference
 
-This page documents the `preview` block of your Verify configuration, edited in the Aviator dashboard under **Verify → Settings → Verify** (with the repo selected). For the concept of what a preview is and how it fits in, see [Concepts: Previews](../concepts/previews.md).
+This page documents the `preview` block of your Verify configuration, edited in the Aviator dashboard under **Settings → Verify** (with the repo selected) or committed as `.aviator/verify.yml`. See [Configuration reference](configuration-reference.md). For the concept of what a preview is and how it fits in, see [Concepts: Previews](../concepts/previews.md).
 
 ### Shape
 
@@ -28,12 +32,12 @@ Every entry has a `method` that decides who owns the environment:
 
 | Method              | Who builds the environment                                                                    | Use it when                                                                                        |
 | ------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `sandbox` (default) | Aviator boots a container from a registered preview image and runs your setup script.          | You want Aviator to own the environment end to end.                                                 |
+| `sandbox` (default) | Aviator boots a sandbox from a preview image and runs your setup script.                       | You want Aviator to own the environment end to end.                                                 |
 | `endpoint`          | Your CI builds and deploys the environment, then registers its URL with Aviator.               | You already deploy a per-PR environment, or the environment needs infrastructure Aviator can't host. |
 
 `method` is optional and defaults to `sandbox`, so a config written without it keeps behaving exactly as before. The sections below document the sandbox fields; for the endpoint schema, see [Endpoint previews](#endpoint-previews-method-endpoint).
 
-A repo may declare any number of `sandbox` previews and at most one `endpoint` preview. When both kinds are present, the endpoint preview governs verification runs regardless of its position in the list; sandbox previews remain available to launch by hand.
+A repo may declare any number of `sandbox` previews and at most one `endpoint` preview. A review's runs use one preview: the one picked for the review with `aviator verify --preview` or `aviator edit --preview`, otherwise the first entry in the list that can run. The first run saves that choice on the review, so later changes to the list order don't move it. Every preview can also be launched by hand from the review.
 
 ### Sandbox fields
 
@@ -41,7 +45,8 @@ A repo may declare any number of `sandbox` previews and at most one `endpoint` p
 | ---------- | --------------- | -------- | -------------------------------------------------------------------------------------------------------- |
 | `name`     | string          | no       | Unique name within the repo. Defaults to `default`. Scenarios target a preview by this name.            |
 | `method`   | string          | no       | `sandbox` or `endpoint`. Defaults to `sandbox`.                                                          |
-| `image`    | string          | yes      | Name of a preview image. Aviator caches the image locally and boots a container from it per run.        |
+| `image`    | string          | one of `image`, `dockerfile` | A custom template's display name from **Settings → Sandbox**, or a prebuilt template id. Aviator boots a sandbox from it per run. |
+| `dockerfile` | string        | one of `image`, `dockerfile` | Path to a Dockerfile in the repo to build the image from. See [Dockerfile](#dockerfile). |
 | `port`     | int             | yes      | Port the app serves on. Aviator handles exposing this as a public URL.                                   |
 | `setup`    | string          | no       | Path (in the repo) to a setup script. Defaults to `.aviator/scripts/preview-setup.sh`. Runs after the container starts. |
 | `teardown` | string          | no       | Optional path (in the repo) to a teardown script. Runs before the container is destroyed.                |
@@ -50,9 +55,15 @@ A repo may declare any number of `sandbox` previews and at most one `endpoint` p
 
 ### Image
 
-`image` is the name of a preview image registered with Aviator for your account. Aviator caches the image locally and boots a container from it for each verification run.
+Set exactly one of `image` and `dockerfile`.
 
-You can register an image through **Settings → Sandbox** in the Aviator UI. The same image system backs both the preview environment and the coding sandbox — set both to the same image when you want them to share dependencies and tooling.
+`image` is the display name of a custom template registered for your account, or a prebuilt template id. Aviator boots a sandbox from it for each verification run.
+
+You can register an image under **Settings → Sandbox → Manage Custom Templates** in the Aviator UI. The same image system backs both the preview environment and the coding sandbox — set both to the same image when you want them to share dependencies and tooling.
+
+### Dockerfile
+
+`dockerfile` is a repo-relative path to a Dockerfile. Aviator builds the image from it, rebuilds when the file changes on the default branch, and keeps booting the last image that built until a new one builds. The Dockerfile can't use `COPY` or `ADD`, and the image must include `git`.
 
 ### Secrets
 
@@ -64,7 +75,7 @@ secrets:
   - STRIPE_KEY        # → env STRIPE_KEY=<resolved value>
 ```
 
-Secrets are managed in the Aviator UI under **Settings → Secrets**. Scoped per account, granted to repos explicitly. The preview container never sees the unresolved name — only the value.
+Secrets are managed in the Aviator UI under **Settings → Secrets**, by maintainers and admins. They're account-wide: any repository's preview can reference them. The preview container never sees the unresolved name — only the value.
 
 ### Verify skill
 
@@ -143,7 +154,9 @@ verify:
 
 ### Endpoint previews (`method: endpoint`)
 
-An endpoint preview is hosted outside Aviator. Your CI pipeline builds and deploys the environment for the pull request and registers its URL with Aviator; Aviator correlates that registration to the verification session, waits for it when a run needs it, drives it, and honors its expiry. It never builds or tears the environment down.
+The endpoint method is turned on per account. Until it's on for yours, saving a config with `method: endpoint` fails with "The endpoint preview method is not enabled for this account."
+
+An endpoint preview is hosted outside Aviator. Your CI pipeline builds and deploys the environment for the pull request and registers its URL with Aviator; Aviator correlates that registration to the review, waits for it when a run needs it, drives it, and honors its expiry. It never builds or tears the environment down.
 
 ```yaml
 verify:
@@ -163,7 +176,7 @@ verify:
 | `verify_skill`        | string | no       | Repo-relative path to this preview's [Verify skill](../how-to-guides/writing-a-skill-md.md) entry point. Overrides the default `.aviator/verify/skills/<preview-name>.md` lookup. |
 | `provision`           | object | no       | How Aviator asks your system to build a preview for a commit, and tells it when the preview is no longer needed. Leave unset when your CI deploys on every push and registers on its own. See [Provision](#provision). |
 
-Endpoint entries take none of the sandbox fields — `image`, `port`, `setup`, `teardown`, and `secrets` are all rejected, because the environment isn't Aviator's to build. Credentials for driving the app come from the registration itself.
+Endpoint entries take none of the sandbox fields — `image`, `dockerfile`, `port`, `setup`, `teardown`, and `secrets` are all rejected, because the environment isn't Aviator's to build. Credentials for driving the app come from the registration itself.
 
 Registering a preview is an API call from your CI pipeline. See [Registering an external preview](../how-to-guides/registering-an-external-preview.md) for the request shape, the waiting behavior, and the expiry and deregistration semantics.
 
@@ -184,7 +197,7 @@ verify:
 
 | Field      | Type   | Required             | Description                                                                                                        |
 | ---------- | ------ | -------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `type`     | string | yes                  | `workflow` dispatches a GitHub Actions workflow in this repo (`workflow_dispatch`); the event arrives in the workflow's `inputs`. `webhook` posts the event to the Verify webhook URL configured for your account under **Settings → Integrations**, signed with its secret. |
+| `type`     | string | yes                  | `workflow` dispatches a GitHub Actions workflow in this repo (`workflow_dispatch`); the event arrives in the workflow's `inputs`. `webhook` posts the event to the Verify webhook URL configured for your account under **Settings → Workspace → Integrations**, signed with its secret. |
 | `workflow` | string | `workflow` only      | Filename of the workflow under `.github/workflows/`, with or without that prefix. Must be a `.yml` or `.yaml` file that declares a `workflow_dispatch` trigger. |
 | `ref`      | string | no (`workflow` only) | Which copy of the workflow file runs: `branch` (default) runs the file as it exists on the PR branch; `default_branch` runs the one on the repository's default branch. |
 

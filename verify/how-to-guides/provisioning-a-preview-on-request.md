@@ -1,3 +1,7 @@
+---
+description: Have your own infrastructure start a preview when Verify asks for one.
+---
+
 # Provisioning a preview on request
 
 An endpoint preview is usually registered by CI on every push. When a deploy is expensive, or environments come from a limited pool, you may not want one per push — only one per verification. With a `provision` block on the endpoint preview, Aviator asks your system for a preview when a verification run needs one, and tells it when the preview is no longer in use. Your system builds it, registers it, and reclaims it.
@@ -44,7 +48,7 @@ verify:
 
 `ref` chooses which copy of the workflow file runs: `branch` runs the file as it exists on the PR branch, `default_branch` runs the one on the repository's default branch. Use `default_branch` when the deploy workflow is infrastructure you don't want a PR to be able to change.
 
-**A webhook** — Aviator posts to the Verify webhook URL configured for your account under **Settings → Integrations**:
+**A webhook** — Aviator posts to the Verify webhook URL configured for your account under **Settings → Workspace → Integrations**:
 
 ```yaml
 verify:
@@ -72,7 +76,7 @@ Both events carry the same fields:
 | `branch` | The branch being verified. |
 | `pr_number` | The pull request number, when there is one. |
 | `commit_sha` | The commit to build. Register this exact value. |
-| `session_id`, `session_url` | The verification session asking. Useful in logs and deploy names. |
+| `session_id`, `session_url` | The review asking. Useful in logs and deploy names. |
 | `preview_config` | The `name` of the endpoint preview entry. |
 
 **As a webhook**, the body also carries `action`, which is `preview_provision` or `preview_done`. The same webhook URL can carry other Aviator events, so route on `action`:

@@ -1,3 +1,7 @@
+---
+description: Write acceptance criteria Verify can check reliably.
+---
+
 # Writing effective acceptance criteria
 
 Good acceptance criteria are specific, verifiable, and complete. This guide shows how to write criteria that lead to accurate verification.
@@ -211,5 +215,5 @@ Split into separate criteria:
 
 ### See also
 
-* [Your first verification](../your-first-spec.md)
+* [Your first review](../../review/your-first-review.md)
 * [How verification works](../concepts/how-verification-works.md)
