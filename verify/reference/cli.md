@@ -62,7 +62,7 @@ For on-premise installations, point the CLI at your instance with `AVIATOR_API_H
 | `aviator sessions` | List reviews in a repo, or find the one on a branch or PR. See [`aviator sessions`](#aviator-sessions).                                                       |
 | `aviator show`    | Show a review, its criteria, its latest verification, and its recent runs, e.g. `aviator show r/123`.                                                           |
 | `aviator results` | Show every verdict from a review's latest verification, or from an earlier run with `--run`.                                                                    |
-| `aviator verify add`, `remove`, `ready`, `draft` | Group stacked PRs into one review. See [Stacked reviews](#stacked-reviews).                                                       |
+| `aviator verify add`, `aviator verify remove`, `aviator verify ready`, `aviator verify draft` | Group stacked PRs into one review. See [Stacked reviews](#stacked-reviews).                                                       |
 | `aviator edit`    | Update a review's intent or replace its acceptance criteria. See [`aviator edit`](#aviator-edit).                                                               |
 | `aviator dismiss` | Delete or waive acceptance criteria, or waive failing invariants, on a review. See [`aviator dismiss`](#aviator-dismiss).                                        |
 | `aviator scenarios` | Show what a verification run exercised and the evidence it captured. Defaults to the latest run.                                                              |
@@ -132,6 +132,8 @@ To start a verification run on an existing review, pass its ID: `aviator verify 
 ### Stacked reviews
 
 A stacked review holds up to 10 stacked PRs under one intent and one set of criteria, and runs on the top PR. See [Verifying a stack of PRs](../how-to-guides/verifying-a-stack.md).
+
+For example, to group PRs #101 and #102 into one review, then split #102 into its own review and move the first one back to draft:
 
 ```bash
 aviator verify --draft --repo myorg/myrepo --intent "..." --criteria-file criteria.txt
