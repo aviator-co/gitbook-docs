@@ -66,9 +66,9 @@ Decisions sit next to a few similar things:
 
 A decision is **open** until someone **settles** it with an outcome and a resolution. It can be created already settled, which is how most decisions recorded after the fact start.
 
-Settling isn't final. Any reply on a settled decision reopens it, so on the review page the reply button reads **Reply and reopen**. Through the CLI or API, reopening needs a comment saying why. Reopening clears the outcome and the resolution, and someone settles it again later.
+Settling isn't final. On the review page, a reply on a settled decision's thread reopens it, so the button reads **Reply and reopen**. **Reopen** in the decision's expanded row, or a new comment on it, offers **Comment and reopen**, or **Comment** to add a note and leave it settled. Through the CLI or API, reopening needs a comment saying why. Reopening clears the outcome and the resolution, and someone settles it again later.
 
-* A settled decision can't change until it's reopened. Commenting on it reopens it.
+* A settled decision can't change until it's reopened. A comment alone doesn't change it.
 * Every change to a decision adds a new version, with who wrote it. Aviator keeps all of them, and the page and API show the current one.
 * A comment can be edited by the person who wrote it. The edit replaces the text, and the earlier text isn't kept. A change of mind should be a new comment or a reopen rather than an edit.
 
@@ -164,7 +164,7 @@ Permissions follow the account, never the role. An agent working under your acco
 
 * **They don't affect the Verify check or merging.** An open decision doesn't block anything.
 * **They don't get a verdict.** [Verify](../../verify/README.md) doesn't check them against the code.
-* **They don't sync with GitHub.** They aren't posted to the PR and don't appear in the [Verify tab on the PR](../../verify/how-to-guides/verify-on-github.md).
+* **They don't sync with GitHub.** They aren't posted to the PR. The [Verify tab on the PR](../../verify/how-to-guides/verify-on-github.md) shows them, read-only, once the PR has a verification run.
 * **They don't notify anyone.** Nobody hears about a new or reopened decision, so check the review.
 * **They aren't in `aviator results`.** Read them with `aviator decisions list`.
 

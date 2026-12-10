@@ -15,6 +15,10 @@ Your Aviator workspace can't see the repository. Either:
 * **The GitHub App or token can't reach it.** A GitHub org owner gives the Aviator app access to the repository under the organization's **Settings → GitHub Apps → Aviator → Configure**. If you connected with a personal access token, add the repository to the token. See [Connect a repository](connect-a-repository.md).
 * **You're signed in to the wrong workspace,** such as a personal account instead of your company's. Ask an admin to invite you to the company workspace, then run `aviator login` again.
 
+### Verification is off for this workspace, so nothing here was verified.
+
+The review works as usual, but no run checks it. An admin picks Automatic or Manual only under [When verification runs](connect-a-repository.md#when-verification-runs), or follows **Turn it on in settings** on the review.
+
 ## Approving
 
 ### Connect your GitHub account to approve pull requests.

@@ -39,6 +39,8 @@ In the search box, type "aviator" and select:
 
 This makes verification a required check. PRs cannot merge until verification passes.
 
+A PR that wasn't verified on purpose doesn't wait forever. When verification is **Off** or **Manual only** for the workspace, or the workspace is out of Verify runs, the check reports **Review ready, not verified** as neutral, which passes a required check. See [Verification mode](../concepts/how-verification-works.md#verification-mode).
+
 #### 4. Optional: Require branches to be up to date
 
 Enable this option if you want PRs to be based on the latest target branch:

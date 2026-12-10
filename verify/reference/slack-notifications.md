@@ -31,9 +31,12 @@ Verify sends **one notification per run**, and only on **terminal** run statuses
 | Run status                           | Behavior                                                                                                                    |
 | ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
 | `failed`                             | Always sent.                                                                                                                |
-| `error`                              | Always sent — "Verify couldn't complete".                                                                                   |
-| `passed`                             | Sent **only** if the previous completed run failed, as a recovery message. First-try passes are silent, and you never get two success messages in a row. |
+| `error`                              | Sent — "Verify couldn't complete" — unless the review had nothing enforced to check.                                        |
+| `passed`, `empty`                    | Sent **only** if the previous completed run failed, as a recovery message. First-try passes are silent, and you never get two success messages in a row. |
 | `pending`, `in_progress`, `deferred` | Not sent — no outcome yet. A deferred run posts normally once it actually runs.                                             |
+| `cancelled`                          | Not sent.                                                                                                                   |
+
+A waive or a removed criterion that flips a finished run between failing and passing also posts a reply in the thread, if there is one.
 
 {% hint style="info" %}
 Superseded runs — cancelled because a newer run replaced them — don't send a notification.
@@ -67,17 +70,21 @@ Baseline invariants
 
 | Condition                                        | Headline                          |
 | ------------------------------------------------ | --------------------------------- |
-| Run passed, or every remaining failure is waived | ✅ **Verify passing**              |
+| Run passed                                       | ✅ **Verify passing**              |
+| Run passed because every failure is waived       | ✅ **Verify passing with N waived failures** |
+| Nothing to check                                 | ⚪ **Nothing to verify**           |
 | Run failed with unwaived failures                | ❌ **Verify failed**               |
 | Run errored                                      | ⚠️ **Verify couldn't complete**   |
 
 {% hint style="info" %}
-**Passing with exceptions.** When every remaining failure is waived, the run's status stays `failed` — not every criterion literally passed — but the merge gate is green. Slack shows it as passing so it never contradicts the `aviator/verify` check for the same run.
+**Passing with exceptions.** When every remaining failure is waived, the run passes and the merge gate is green. The headline says how many failures were waived, the same wording as the `aviator/verify` check for that run.
 {% endhint %}
+
+For a review that holds a stack of pull requests, the headline names the review (`r/<n>` and its title) and lists the stack's PRs.
 
 #### Context line
 
-A ` · `-joined summary: the **counts** (`X of Y criteria passing`, `X of Y criteria failed`, or `last run couldn't complete — not caused by your code`), the **waived count** when any, the **short commit SHA**, and a **trigger label** such as `triggered manually` — see [When a run is triggered](../concepts/how-verification-works.md#when-a-run-is-triggered). Unmapped triggers read `triggered automatically`.
+A ` · `-joined summary: the **counts** on a failed or errored run (`X of Y criteria failed`, or `last run couldn't complete — not caused by your code`), the **waived count** when any, the **short commit SHA**, a **trigger label** such as `triggered manually` — see [When a run is triggered](../concepts/how-verification-works.md#when-a-run-is-triggered) — and, when runs are metered, **`N of M runs left this cycle`**. Triggers without a label of their own, such as submitted evidence or a preview registration, read `triggered automatically`.
 
 #### Failure listing
 
@@ -107,7 +114,7 @@ Enqueues a fresh run and replies in the thread:
 🔄 Re-running verification — results will post in this thread.
 ```
 
-Rapid double-clicks collapse into a single run. If the enqueue fails, or Verify is no longer enabled for the account, the reply says so instead.
+Rapid double-clicks collapse into a single run. If the enqueue fails, Verify is no longer enabled for the account, verification is **Off** for the workspace, or the workspace is out of Verify runs, the reply says so instead.
 
 #### Waive failure
 

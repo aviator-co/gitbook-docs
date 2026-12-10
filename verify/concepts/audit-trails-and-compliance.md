@@ -14,7 +14,7 @@ For every review:
 | --------------------- | ------------------------------------------------------------------------------------------------------ |
 | Review submission     | Submitter, timestamp, intent, acceptance criteria, target branch, working branch, repo + commit         |
 | Review version        | Each iteration of the review (steps + acceptance criteria), with version number                       |
-| Verification run      | Trigger source (manual / ready / approval / queued / linked; criteria-edit appears only on older runs), commit SHA, run status, counts (passed / failed / skipped / waived) |
+| Verification run      | Trigger source (manual / ready / approval / queued / linked / push / preview registered / submitted evidence; criteria-edit appears only on older runs), commit SHA, run status, counts (passed / failed / skipped / waived) |
 | Verification result   | One per criterion: verifier path, verdict, evidence reference, reason, location                        |
 | Reviewer waiver       | Reviewer, timestamp, criterion, free-text reason, and for an invariant a category (false-positive / doesn't-apply / flaky / accepted-risk / fix-in-followup) |
 | [Decision](../../review/decisions/README.md) version | One per change to a decision: its type, title, summary, anchor, outcome, and resolution at that point, with the account and declared role that wrote it |

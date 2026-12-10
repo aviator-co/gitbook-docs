@@ -24,6 +24,18 @@ Invariants live in a per-account catalog. Each invariant has a source:
 
 Sources that aren't `manual` produce drafts. The invariant's [owner team](#owner-teams), a maintainer, or an admin promotes drafts to active in the UI; that's when they start producing verdicts.
 
+### Modes
+
+An active invariant has a **Mode**, set on its edit page:
+
+| Mode | What it does |
+| --- | --- |
+| **Enforced** | Verify evaluates it, and a failure blocks the merge. New manual invariants start here. |
+| **Shadow** | Verify evaluates it on every PR it applies to, but its results never affect the verdict and aren't shown on the PR or to the author's agent. Use it to see how a rule performs before enforcing it. |
+| **Off** | Verify doesn't evaluate it, and it stops blocking open PRs right away. |
+
+Open PRs pick up a switch to Enforced or Shadow on their next run.
+
 ### Creating invariants from Slack
 
 Mention the Aviator Slack app in a channel, or DM it, with `@Aviator invariant [repo-name] <rule description>`; when used inside a thread, the thread's messages become context for the draft, and naming a repository scopes the invariant to it (otherwise it applies account-wide). Aviator replies in the thread with the draft titles and a link to review and approve them.
@@ -103,7 +115,7 @@ Categories drive grouping in the UI and reporting in the audit trail.
 
 ### How invariants apply to a review
 
-When a review is created, a **selector** picks which eligible invariants actually apply. The selector reads the review's intent, the user-supplied acceptance criteria, and the change set, and uses an LLM to pick the catalog entries that defensibly fit the change.
+For each commit a run verifies, a **selector** picks which eligible invariants actually apply. The selector reads the review's intent, the user-supplied acceptance criteria, and the change set, and uses an LLM to pick the catalog entries that defensibly fit the change. Selection usually starts when the commit is pushed. A run that starts before it finishes is **deferred** and starts on its own once it does.
 
 Selected invariants are materialized as acceptance criteria on the review, tagged with `source: baseline_invariant`. From that point on, they flow through the [verification pipeline](how-verification-works.md) like any other criterion — same verdict shape, same evidence, same review-document treatment.
 
@@ -174,7 +186,7 @@ Most invariants worth writing start as a review comment that's been left more th
 2. **Write the assertion.** State the rule in one sentence. Don't write the *fix* — the verifier will explain what's wrong.
 3. **Pick a category.** Helps with grouping and reporting.
 4. **Add conditions if needed.** Most invariants don't need them.
-5. **Save it, then watch a week of verifications.** Manual invariants are active as soon as you save. Use the first verdicts to confirm the rule reads cleanly, and turn off the **Enabled** switch on its edit page if you need to rework it.
+5. **Save it, then watch a week of verifications.** Manual invariants are active and **Enforced** as soon as you save. Use the first verdicts to confirm the rule reads cleanly, and set its **Mode** to **Shadow** or **Off** on its edit page if you need to rework it.
 
 Example, turning a real review comment into an invariant:
 

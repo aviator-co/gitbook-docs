@@ -51,6 +51,8 @@ This page covers how to read a review's verification results, tell how each crit
 | `passed`      | Every criterion passed or was waived.                                                    |
 | `failed`      | Every criterion was judged, and at least one failed without a waiver.                    |
 | `error`       | The run broke before it could judge, so its verdicts say nothing about the code. See [Runs that didn't finish](#runs-that-didnt-finish). |
+| `cancelled`   | Someone stopped the run, or its PR merged or closed, before it reached a verdict.        |
+| `empty`       | There was nothing to check: no acceptance criteria and no enforced invariants. It doesn't block, but it isn't a pass. |
 
 The same failures, with their evidence, are in the review in Aviator, and in the [Verify tab on the PR](verify-on-github.md) if you have the Aviator Chrome extension.
 
@@ -250,7 +252,9 @@ A push doesn't start a run on its own. See [When a run is triggered](../concepts
 * `aviator verify r/<n>` starts a run. If an equivalent run already exists for the current commit and criteria, you get that run back.
 * `aviator verify r/<n> --force` starts a fresh full run anyway.
 * `aviator verify r/<n> --evaluator-only` re-judges the evidence the last run collected.
-* In Aviator, use the rerun button on the review, **Rerun verification** in the [Verify tab on the PR](verify-on-github.md), or **🔁 Re-run** on the [Slack notification](../reference/slack-notifications.md#actions).
+* In Aviator, use **Rerun verification** on the review or in the [Verify tab on the PR](verify-on-github.md), or **🔁 Re-run** on the [Slack notification](../reference/slack-notifications.md#actions).
+
+If verification is **Off** for the workspace, or the workspace is out of Verify runs, no run starts and the review says why. See [Verification mode](../concepts/how-verification-works.md#verification-mode).
 
 ### For coding agents
 

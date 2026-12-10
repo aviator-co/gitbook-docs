@@ -8,7 +8,7 @@ Only people in your Aviator workspace can open a review. This page covers how to
 
 ## Add reviewers
 
-Open the review and click **Edit reviewers** under **Participants** in the side panel. Search for the people who should review it. The list holds people in your Aviator workspace. Aviator also requests them as reviewers on the pull request on GitHub, so they hear about it either way.
+Open the review and click **Manage** under **Participants** in the side panel. Search for the people who should review it. The list holds people in your Aviator workspace. Aviator also requests them as reviewers on the pull request on GitHub, so they hear about it either way.
 
 ## Send the link
 

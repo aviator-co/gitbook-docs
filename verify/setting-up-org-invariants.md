@@ -64,13 +64,13 @@ Eligibility doesn't mean the invariant applies — the selector still decides pe
 
 ### Step 5: Save
 
-Click **Save**. Manual invariants are active as soon as you save.
+Click **Create invariant**. Manual invariants are active, in **Enforced** [mode](concepts/invariants.md#modes), as soon as you create them.
 
-From this point on, the selector considers this invariant for every new review. When it picks the invariant for a review, it materializes it as an acceptance criterion (tagged with `source: baseline_invariant`) and the criterion is verified through the standard pipeline.
+From this point on, the selector considers this invariant for every commit a run verifies. When it picks the invariant for a review, it materializes it as an acceptance criterion (tagged with `source: baseline_invariant`) and the criterion is verified through the standard pipeline.
 
 ### Step 6: Turn it off when you need to
 
-To pause the invariant without deleting it, open its edit page and turn off the **Enabled** switch under **Status**. The selector skips disabled invariants until you turn it back on.
+To pause the invariant without deleting it, open its edit page and set **Mode** to **Off**. Verify stops evaluating it until you set it back. To keep evaluating it without blocking merges, set it to **Shadow**.
 
 ### Step 7: Watch it in a real review
 

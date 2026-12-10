@@ -14,7 +14,7 @@ Comments support Markdown. Resolve a thread when it's answered, and reopen it if
 
 These comments are about the review, so they stay in Aviator. To comment on the code, open a pull request's diff from the review. Those comments sync with the pull request on GitHub. See [Comments sync with GitHub](comments-sync-with-github.md).
 
-A comment on a decision is part of that decision's thread. Replying to a settled decision reopens it. See [Work with decisions](../decisions/working-with-decisions.md).
+A comment on a decision is part of that decision's thread. Replying on a settled decision's thread reopens it. A new comment on a settled decision offers **Comment and reopen** or **Comment**, which leaves it settled. See [Work with decisions](../decisions/working-with-decisions.md).
 
 ## Finish your review
 
@@ -27,13 +27,16 @@ Approving needs your GitHub account linked to Aviator. If it isn't, the page ask
 
 ## Merge
 
-If the repository uses [MergeQueue](../../mergequeue/README.md), the review page has a merge button next to **Finish review**:
+The header has a merge button next to **Finish review** while the review's pull requests are open.
 
-* **Merge when ready** adds the pull request to the queue, which merges it once it meets your merge rules. Until then the button reads **Waiting to queue** and says what it's waiting on.
-* **In queue** shows its place in the queue. Open the menu to remove it from the queue.
-* **Retry merge** appears when the queue blocked it, along with the reason.
+If the repository uses [MergeQueue](../../mergequeue/README.md):
 
-When the review holds a stack, the button reads **Merge N PRs**. Merging the top pull request merges every one below it in the stack, including any that aren't in this review. Draft pull requests can't be merged. Mark them ready for review on GitHub first.
+* **Queue PR** adds the pull request to the queue, which merges it once CI passes on the latest base branch. When the review holds a stack, it reads **Queue N PRs** and queues the top pull request with every one below it, including any that aren't in this review. Aviator asks you to confirm when it would queue pull requests from outside the review.
+* The button is disabled, with the reason, while a pull request is a draft or still needs approval. Mark drafts ready for review on GitHub first.
+* Once queued, it reads **Waiting to queue** or **In queue** with its place in the queue. Open it to **Remove from the queue**. **Queue Timeline** in the **Info** tab shows its progress.
+* **Requeue PR** appears when the queue blocked it.
+
+If MergeQueue doesn't manage the repository, the button reads **Merge**, or **Merge N PRs** for a stack, and merges on GitHub as you. A stack merges from its top pull request.
 
 ## See also
 

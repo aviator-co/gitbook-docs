@@ -45,14 +45,14 @@ See [Author and reviewer](../decisions/README.md#author-and-reviewer) for how th
 1. **The author builds the change** with their agent.
 2. **The agent opens the review** with `/verify-submit`. It writes the intent and criteria and [records the decisions](../decisions/recording-decisions.md) the author confirms.
 3. **The author opens the pull request,** which links to the review.
-4. **Verify runs,** if the team uses it, when the pull request is marked ready for review or when someone starts a run. See [When a run is triggered](../../verify/concepts/how-verification-works.md#when-a-run-is-triggered).
+4. **Verify runs,** if the team uses it, when the pull request is marked ready for review or when someone starts a run. An admin can make it manual only or turn it off, and the review works the same without it. See [When verification runs](../connect-a-repository.md#when-verification-runs).
 5. **The reviewer reads the review.** See [Reading a review](../reviewing/reading-a-review.md).
 6. **The reviewer and author go back and forth.** The reviewer comments on or reopens decisions, and the author or their agent answers and settles them. See [Work with decisions](../decisions/working-with-decisions.md).
 7. **The reviewer approves** from the review page, and the pull request moves on to your normal merge flow. See [Commenting, approving and merging](../reviewing/commenting-approving-and-merging.md).
 
 ## Limits
 
-* **Without Verify, a review doesn't check that the code works.** It shows what the change is meant to do, not whether it does it. [Verify](../../verify/README.md) runs the change against its criteria.
+* **Without a verification run, a review doesn't check that the code works.** The page marks its criteria **Not verified**. It shows what the change is meant to do, not whether it does it. [Verify](../../verify/README.md) runs the change against its criteria.
 * **A criterion nobody wrote isn't checked.** Part of a review is asking whether the criteria cover the right things. See [Writing effective acceptance criteria](../../verify/how-to-guides/writing-effective-acceptance-criteria.md), and [invariants](../../verify/concepts/invariants.md) for the rules every change should follow.
 * **A Verify result is a judgment from evidence, and it can be wrong.** Read the evidence for the criteria you care about most. See [Understanding verification results](../../verify/how-to-guides/understanding-verification-results.md).
 * **A call nobody recorded doesn't appear.** No decisions on a review doesn't mean no calls were made. See [Record decisions](../decisions/recording-decisions.md).

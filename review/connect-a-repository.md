@@ -29,13 +29,25 @@ If you can't install the app on your organization, onboarding also takes a fine-
 
 ### 2. Configure the repository
 
-An Aviator admin or maintainer goes to **Verify → Settings → Verify** and picks the repository. If the repository hasn't been through onboarding yet, start it there first: Aviator scans the repository and suggests starter [invariants](../verify/concepts/invariants.md). The settings below appear once it's done.
+An Aviator admin or maintainer opens **Settings → Verify** ([app.aviator.co/verify/settings/verify](https://app.aviator.co/verify/settings/verify)), the page headed **Verification**, and picks the repository. If the repository hasn't been through onboarding yet, start it there first: Aviator scans the repository and suggests starter [invariants](../verify/concepts/invariants.md). The settings below appear once it's done.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
 | **Auto-create review on PR open** | Opening a PR in this repository creates a review for it. See [How a PR gets its review](reference/github-integration.md#how-a-pr-gets-its-review). Narrow which PRs it applies to with [filters](../verify/reference/configuration-reference.md#per-repo-filters). | Off |
 | **Generate invariants from PR comments** | Aviator reads merged PRs' review comments each week and proposes new [invariants](../verify/concepts/invariants.md). | On after onboarding |
 | **Config** | The repository's `verify.yaml`, including [preview environments](../verify/concepts/previews.md). | Empty |
+
+#### When verification runs
+
+At the top of the same page, **When verification runs** applies to every repository in the workspace. Only admins can change it.
+
+| Mode | What happens |
+| --- | --- |
+| **Automatic** | Each pull request is verified when it's ready for review. The default. |
+| **Manual only** | Runs only when someone starts one on a review. |
+| **Off** | Nothing is verified. Reviews, comments, decisions and approvals keep working. |
+
+A review that wasn't verified says why on the page, and its `aviator/verify` check reads **Review ready, not verified**. See [When no run starts](reference/github-integration.md#when-no-run-starts).
 
 You don't need a preview to get started. See [Configuration reference](../verify/reference/configuration-reference.md) for every setting.
 

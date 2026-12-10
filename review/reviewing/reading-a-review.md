@@ -16,17 +16,20 @@ The main column reads top to bottom:
 | --- | --- |
 | **Intent** | What the change is for, and the constraints the diff doesn't show. See [Intent](../concepts/intent.md). |
 | **Overview** | Notes or diagrams the author's agent added to explain the change. Not every review has one. |
+| **Evidence** | With [Verify](../../verify/README.md), the screenshots captured while the change ran. Only shows once there are some. |
 | **Decisions** | The calls made along the way: what was picked, what risk was accepted, what's still open, and whether a person or the agent made each call. See [Decisions](../decisions/README.md). |
-| **Acceptance criteria** | What the change must do. With [Verify](../../verify/README.md), each one has a result: **Passed**, **Failed**, **Warning** or **Waived**. |
-| **Scenarios** and **Evidence** | With Verify, what was run against the change and what it captured: screenshots, logs, API calls. |
+| **Acceptance criteria** | What the change must do. With Verify, each one has a result: **Passed**, **Failed**, **Warning** or **Waived**. A criterion with no result yet reads **Not verified**. |
+| **Scenarios** | With Verify, what was run against the change, step by step. Only shows once a run exists. |
 
-The side panel has the **Pull requests** in the review with their status and checks, the **Participants** and who has approved, the **Activity** of the latest verification run, and the **Conversation**, which holds every comment thread on the review.
+If no run has checked the review, the criteria say why: verification is off for the workspace, it only runs when someone starts it, the review is a draft, or the pull request isn't ready for review yet. The review still works without a run. You can read, comment and approve as usual. See [When verification runs](../connect-a-repository.md#when-verification-runs).
+
+The side panel has two tabs. **Info** holds the **Queue Timeline** once a pull request is queued with [MergeQueue](../../mergequeue/README.md), the preview if there is one, the **Pull requests** in the review with their status and checks, the **Participants** and who has approved, and, once a run exists, the **Activity** of the latest verification run. **Conversation** holds every comment thread on the review.
 
 ## Where to start
 
 1. **Read the intent.** If you don't agree with what the change is for, stop there and say so.
 2. **Read the open decisions.** These are questions the author hasn't settled, or calls someone reopened. They're where your judgment matters most.
-3. **Check failed results.** With Verify, open the evidence for anything that failed or that you care about most. See [Understanding verification results](../../verify/how-to-guides/understanding-verification-results.md).
+3. **Check failed results.** If the review was verified, open the evidence for anything that failed or that you care about most. See [Understanding verification results](../../verify/how-to-guides/understanding-verification-results.md).
 4. **Skim the settled decisions.** Pay more attention to risks the agent accepted on its own than to ones a person weighed in on.
 5. **Read the code where you need to.** Click a pull request under **Pull requests** to open its diff, with the GitHub comments next to it. See [Comments sync with GitHub](comments-sync-with-github.md).
 

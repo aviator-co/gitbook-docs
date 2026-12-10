@@ -23,11 +23,11 @@ For the concept overview, see [Concepts: Previews](../concepts/previews.md). For
 
 ### Step 1: Register a preview image
 
-Aviator boots a preview container from an image you register under **Settings → Sandbox**. Give it a short, stable name — e.g. `api-preview` — which you'll reference from your preview config. There are two ways to register one.
+Aviator boots a preview container from an image you register under **Settings → Sandbox → Manage Custom Templates**. Give it a short, stable name — e.g. `api-preview` — which you'll reference from your preview config. There are two ways to register one.
 
 #### Option A: From a Dockerfile
 
-Provide a Dockerfile and Aviator builds the image for you. Choose this when your service's environment can be assembled from packages and you want Aviator to own the build.
+Provide a Dockerfile and Aviator builds the image for you. Register it as a template with **Add Custom Template → From Dockerfile**, or keep the Dockerfile in the repo and point the preview's [`dockerfile`](../reference/preview-yaml.md#dockerfile) key at it, so Aviator rebuilds it when the file changes on the default branch. Choose this when your service's environment can be assembled from packages and you want Aviator to own the build.
 
 Bake in everything your service needs to run — the language runtime, system packages, and dependencies (`apt` / `npm` / `pip` installs). `git`, `git-lfs`, and the coding-agent CLI are added automatically. `COPY` and `ADD` **aren't supported**, so you can't bake your own source into the image this way — Aviator checks out the branch under test at boot, and your setup script (Step 4) builds and starts the service from that checkout.
 
@@ -41,7 +41,7 @@ Choose this when you want the preview to run your *real* environment rather than
 * **Reuse the image your CI already builds.** One build definition instead of a second Dockerfile to keep in sync, so previews mirror what you actually ship — and it covers private base images and build-time secrets Aviator's builder can't use.
 * **Faster, prod-like boots.** Bake the repository into the image (see **Repo root** below) and Aviator fetches the branch in place instead of cloning it fresh each run.
 
-1. Open **Settings → Sandbox → Add → From Registry Image**.
+1. Open **Settings → Sandbox → Manage Custom Templates**, click **Add Custom Template**, and choose **From Registry Image**.
 2. Select the registry type and enter the fully-qualified image reference, e.g. `123456789.dkr.ecr.us-west-2.amazonaws.com/api:latest`.
 3. Provide **read-only** pull credentials. Scope them as tightly as possible — Aviator only needs to pull and inspect the image:
    * **AWS ECR** — an access key ID, secret access key, and region for an IAM principal with `AmazonEC2ContainerRegistryReadOnly` on the repository.
@@ -65,15 +65,16 @@ Anything your service reads from the environment at runtime — DB password, thi
 
 For each runtime secret:
 
-1. Open **Settings → Secrets**.
+1. Open **Settings → Secrets**. You need to be a maintainer or an admin.
 2. Add the secret using the *exact name* your service expects (e.g. `DB_PASSWORD`, not `PG_PASSWORD`).
-3. Grant it to the repo.
+
+Secrets are account-wide, so any repository's preview can use them.
 
 Naming matters: each secret is injected into the preview as an environment variable of the same name.
 
 ### Step 3: Configure the preview
 
-Previews are configured in your **Aviator Verify settings**. Add a `preview` entry under `verify`:
+Previews are configured in your **Aviator Verify settings** (**Verify → Settings → Verify**, with the repo selected), or in `.aviator/verify.yml` on the default branch. Add a `preview` entry under `verify`:
 
 ```yaml
 verify:
@@ -123,20 +124,19 @@ Two rules of thumb:
 
 ### Step 5: Commit and trigger a verification
 
-Save your preview config in Verify settings and commit the setup script to the repo. Submit with `/verify-submit` or `aviator verify` (or open a PR if you've already submitted).
+Save your preview config in Verify settings (or merge `.aviator/verify.yml`) and commit the setup script to the repo. Submit with `/verify-submit` or `aviator verify` (or open a PR if you've already submitted).
 
-When the next verification run starts, watch the run timeline in the review page:
+When the next verification run starts, watch the **Activity** panel on the review page:
 
-* You'll see a "Building preview" line while the container is prepared.
-* Then "Booting preview" while the setup script runs.
-* Then "Preview ready" once the setup script finishes.
-* Scenarios start executing.
+* You'll see "Preparing environment…" while the container boots and the setup script runs.
+* Then "Environment ready" once the setup script finishes. If the preview couldn't be used, it reads "Preview unavailable, judged from code" instead.
+* Then "Running scenario 1 of N…" as scenarios start.
 
 If the preview fails to boot, the failure shows up here with the exit code and the last lines of container output.
 
 ### Step 6: Verify the open-preview link
 
-Once a run produces a verdict, open the review page. The run panel includes an **Open preview** link. Click it — it should land you at the preview's port, accessible from your browser.
+Once a run produces a verdict, open the review page. While the preview is up, the **Preview** section beside the review has an **Open live preview** link. Once it's gone, the section offers **Launch Preview** instead. Click it — it should land you at the preview's port, accessible from your browser.
 
 If the link works, the preview is fully wired. Reviewers can now open it for ad-hoc exploration during review.
 
@@ -144,9 +144,9 @@ If the link works, the preview is fully wired. Reviewers can now open it for ad-
 
 | Symptom                                         | Likely cause                                                                          |
 | ----------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `image not found`                               | The image name in your preview config doesn't match what's registered in **Sandboxes**, or the image isn't granted to this repo. |
-| Registry pull / auth error                      | For a registry-sourced image, the stored pull credentials are wrong, expired, or lack read access to the repository. Re-enter them in **Sandboxes**. |
-| Missing secret error                            | A name in `secrets` isn't defined or isn't granted to this repo.                       |
+| `image not found`                               | The image name in your preview config doesn't match a template registered under **Settings → Sandbox**. |
+| Registry pull / auth error                      | For a registry-sourced image, the stored pull credentials are wrong, expired, or lack read access to the repository. Re-enter them under **Settings → Sandbox**. |
+| Missing secret error                            | A name in `secrets` isn't defined under **Settings → Secrets**.                        |
 | Setup script never finishes / times out         | The script runs the server in the foreground and blocks. Start it in the background so the script can exit. |
 | Scenarios can't reach the service               | It bound to `localhost` only, or exited before listening. Bind to `0.0.0.0` on the configured port and confirm it's up before the setup script returns. |
 | Setup script exits non-zero                     | Migration failure or fixture path wrong. The container output shows the exact line.   |

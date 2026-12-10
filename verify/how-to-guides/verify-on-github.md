@@ -18,7 +18,7 @@ With the [Aviator Chrome extension](../../mergequeue/aviator-chrome-extension.md
 
 The tab opens in place of GitHub's content and mirrors the review page:
 
-* **The run outcome** — passed, passed with N accepted failures, failed, errored, in progress, or deferred (waiting on invariant selection).
+* **The run outcome** — passed, passed with N accepted failures, failed, errored, in progress, deferred (waiting on invariant selection), cancelled, or nothing to verify.
 * **The verified commit** and when and why the run happened (for example, "9 days ago on queue").
 * **Every criterion and invariant** with its verdict icon and, for failing rows, the reason it failed. Invariants appear in their own section and link to their invariant page.
 * **Waived rows** are struck through and show the waiver's category and reason.

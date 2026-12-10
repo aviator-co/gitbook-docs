@@ -24,12 +24,13 @@ A preview that takes 90 seconds to boot is a preview people stop trusting. If yo
 
 ### Keeping the image fresh
 
-`image` references a preview image registered with Aviator. Aviator caches the built image and boots from the cached copy per run, so a preview is only as fresh as the last build it picked up. How it refreshes depends on how the image is registered:
+A preview boots from the last image Aviator built, so it's only as fresh as that build. How it refreshes depends on where the image comes from:
 
 * **Registry-sourced images.** Push a new image to the same tag. Aviator re-pulls and rebuilds it automatically within the hour — and only when the tag's digest actually changed. To pull a new build immediately, open the image under **Settings → Sandbox** and click **Check for Update**.
-* **Dockerfile-built images.** Aviator builds these from the Dockerfile you provided at registration. When the contents need to change, register the updated image under **Settings → Sandbox**.
+* **Dockerfile-built images.** A template registered from a Dockerfile is built from the Dockerfile you provided at registration. When the contents need to change, register the updated image under **Settings → Sandbox**.
+* **A Dockerfile in the repo.** With the preview's `dockerfile` key set, Aviator rebuilds the image when the file changes on the default branch, and keeps booting the last image that built until the new one is ready.
 
-Two patterns work well for registry-sourced images. Both are set on the image itself under **Settings → Sandbox**, not in `verify.yaml` — the `image` field there only names the registered image:
+Two patterns work well for registry-sourced images. Both are set on the image itself under **Settings → Sandbox**, not in the Verify config — the `image` field there only names the registered image:
 
 * **Track a moving tag.** Register the image against a stable tag (e.g. `registry.example.com/api-preview:latest`) and let each new push flow through. Simple, recommended for most teams.
 * **Pin an exact build per release.** For changes that must be reproducible months later for compliance, register the image by digest (`…@sha256:…`) or by a versioned tag (e.g. `registry.example.com/api-preview:v1.42.0`). The exact image used at verification time stays fixed.
@@ -38,21 +39,21 @@ Two patterns work well for registry-sourced images. Both are set on the image it
 
 Most repos start with a single `default` preview. Add a second when:
 
-* **You have multiple services in one repo** that scenarios need to hit independently. Declare each as its own preview with its own port.
-* **Some scenarios need much higher fidelity** (real third-party sandboxes, big seed data) and others don't. Split into a fast `light` preview and a slow `heavy` one — most scenarios target `light`; the few that need fidelity opt into `heavy`.
+* **You have multiple services in one repo** that changes touch independently. Declare each as its own preview with its own port, and pick one per review with `--preview`.
+* **Some scenarios need much higher fidelity** (real third-party sandboxes, big seed data) and others don't. Split into a fast `light` preview and a slow `heavy` one — most reviews use `light`; the few that need fidelity pick `heavy` with `--preview heavy`.
 * **You have a prod-mirror configuration** worth verifying against. Declare it as `mirror` with production-like secrets and seed.
 
 Don't proliferate previews for small differences. Two previews that share most of their setup are easier to maintain as one preview with a setup-script switch.
 
 ### TTL and cleanup
 
-Previews are torn down when their sandbox times out. The "Open preview" link in the review page stays live until then, so reviewers can poke at the container; once it expires, it's gone.
+Previews are torn down when their sandbox times out. The **Open live preview** link on the review page stays live until then, so reviewers can poke at the container; once it expires, it's gone.
 
 The window is the account-wide **Sandbox Timeout (minutes)** setting under **Verify → Settings → Sandbox** — 60 minutes by default, adjustable from 1 to 240. If reviewers need longer access for a security review, a customer demo, or a deep debugging session, raise that setting, or launch the preview again from the review page when they're ready to look.
 
 ### Updating an existing preview
 
-Most preview changes are low-risk — your setup script is read fresh from the branch every run, and config changes take effect as soon as you save them in Verify settings.
+Most preview changes are low-risk — your setup script is read fresh from the branch every run, and config changes take effect as soon as you save them in Verify settings, or merge them to `.aviator/verify.yml` on the default branch.
 
 Two exceptions:
 

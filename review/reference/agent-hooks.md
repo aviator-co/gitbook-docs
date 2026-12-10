@@ -11,7 +11,7 @@ Intent is easiest to capture while the reasoning behind a change is still in the
 ### Prerequisites
 
 * The [Aviator CLI](cli.md)
-* An API token, as `AVIATOR_API_TOKEN` or in `~/.config/aviator/config.yaml` — see [Authentication](cli.md#authentication)
+* Credentials: sign in with `aviator login`, or set an API token as `AVIATOR_API_TOKEN` or in `~/.config/aviator/config.yaml` — see [Authentication](cli.md#authentication)
 * The `/verify-submit` skill from the [Aviator agent plugins](https://github.com/aviator-co/agent-plugins)
 * A supported agent — Claude Code, Codex, or Cursor
 
@@ -23,7 +23,7 @@ From inside the repository:
 aviator init
 ```
 
-By default it sets up the whole repo. It asks which agents to cover, then writes the hook configuration. Re-run it any time to add an agent or reconcile existing config — it's idempotent, and reports whether each hook was added, updated, or already in place.
+By default it sets up the whole repo. If you aren't signed in, it offers to run `aviator login` first. It asks which agents to cover, then writes the hook configuration. Re-run it any time to add an agent or reconcile existing config — it's idempotent, and reports whether each hook was added, updated, or already in place.
 
 #### Who the setup covers
 
@@ -41,15 +41,15 @@ Use `team` to roll Aviator out to a team. Committing the files is what shares it
 
 Pick the agents your team actually uses. A `team` setup preselects all supported agents, since it can't detect what your teammates run. `self` and `local` preselect the ones it finds on this machine.
 
-Everyone the setup covers needs the CLI installed, their own `AVIATOR_API_TOKEN`, and the `/verify-submit` skill.
+Everyone the setup covers needs the CLI installed, their own credentials (`aviator login` or a personal API token), and the `/verify-submit` skill.
 
 ### What the hooks do
 
 `init` adds three hook entries per agent, each calling back into the CLI.
 
-**`SessionStart`** runs `aviator hooks session-start`. It gives the agent a standing instruction: this repository uses Aviator Verify, capture the change's intent and acceptance criteria with `/verify-submit` before opening a pull request. This is the one doing the real work — session start is the only point that reaches the agent reliably ahead of a PR. If the skill isn't installed, the instruction also says how to get it for that agent.
+**`SessionStart`** runs `aviator hooks session-start`. It gives the agent a standing instruction: this repository uses Aviator Verify, capture the change's intent and acceptance criteria with `/verify-submit` before opening a pull request. This is the one doing the real work — session start is the only point that reaches the agent reliably ahead of a PR. If the skill isn't installed, the instruction also says how to get it for that agent. If no Aviator credentials are found, it tells the agent to ask you to run `aviator login`.
 
-**`PreToolUse`** runs `aviator hooks pre-tool-use`. It watches for PR-opening calls — `gh pr create`, `av pr`, and the GitHub MCP server's `create_pull_request` tool — and injects a reminder when it sees one. Treat it as a backstop rather than a gate: Claude and Codex deliver this context alongside the tool result, so the agent usually reads it just after the PR command has run. Every other tool call passes through untouched.
+**`PreToolUse`** runs `aviator hooks pre-tool-use`. It watches for PR-opening calls — `gh pr create`, `av pr`, `gt submit`, and the GitHub MCP server's `create_pull_request` tool — and injects a reminder when it sees one. Treat it as a backstop rather than a gate: Claude and Codex deliver this context alongside the tool result, so the agent usually reads it just after the PR command has run. Every other tool call passes through untouched.
 
 **`PostToolUse`** runs `aviator hooks post-tool-use`. After a shell command that commits or pushes, it reminds the agent to look up the branch's review with `aviator sessions` and keep its criteria in line with the code, or to run `/verify-submit` before opening a PR if there's no review yet. After a command that pulls up a PR to review (`gh pr checkout`, `gh pr diff`, `gh pr review`, `av adopt --remote`, `gt get`), it points the agent at that PR's [decisions](../decisions/working-with-decisions.md).
 

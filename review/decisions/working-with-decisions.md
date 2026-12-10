@@ -45,7 +45,7 @@ aviator decisions show r/123 7
 
 ### If you're the reviewer
 
-Each row on the page shows the title, the type, the status, and who raised it. Expand a row for the summary, resolution, and comments. A settled decision also shows who settled it.
+Each row on the page shows who raised it, the title, the status, and when. Expand a row for the type, summary, resolution, and comments. A settled decision also shows who settled it.
 
 Treat each decision as a claim, not a fact. Agents wrote many of them, and the code may have moved since.
 
@@ -61,12 +61,10 @@ To respond:
 | You want to | Do this |
 | ---------------------------------------------- | ----------------------------------------------------------------------- |
 | Ask about or add to an open decision | **Reply…** on its thread, then **Reply**. |
-| Disagree with a settled decision | **Reply…** on its thread, then **Reply and reopen**. It moves back to Open. |
-| Reopen a settled decision | Reply on its thread and choose **Reply and reopen**. A reopen needs a comment saying why. |
+| Disagree with a settled decision | Expand its row, click **Reopen**, then **Comment and reopen**. Or **Reply…** on its thread, then **Reply and reopen**. It moves back to Open. A reopen needs a comment saying why. |
+| Add a note to a settled decision and keep it settled | Use its comment button, then **Comment**. A reply on an existing thread always reopens it. |
 | Settle an open decision | **Edit decision** on its row, then pick an outcome and write the resolution. |
 | Raise something new | Ask your agent, or use the CLI. The page doesn't do this yet. |
-
-Any reply on a settled decision reopens it, so there's no way to add a note and keep it settled.
 
 Your comments on the page are credited to you as a person. No one is notified, so tell the author when you've reopened something.
 
