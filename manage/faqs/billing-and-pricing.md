@@ -255,7 +255,7 @@ Yes. Add one or more addresses under **Billing emails** on the [Billing page](ht
 
 <summary>How many Verify runs do I get?</summary>
 
-On Free and Team, the workspace's first 100 runs are free and shared by everyone, then a run is $1. On Free and Team, admins can turn on top-ups at $1 a run on the [Billing page](https://app.aviator.co/settings/workspace/billing). On Scale, each billed developer gets 50 runs a month. Enterprise workspaces bring their own AI keys, with no per-run charge. See [Pricing and limits](../../verify/pricing-and-limits.md).
+On Free and Team, the workspace gets 100 free runs, shared by everyone and valid for 90 days. After that, admins can turn on top-ups at $1 a run on the [Billing page](https://app.aviator.co/settings/workspace/billing). On Scale, each billed developer gets 50 runs a month. Enterprise workspaces bring their own AI keys, with no per-run charge. See [Pricing and limits](../../verify/pricing-and-limits.md).
 
 </details>
 
@@ -287,7 +287,7 @@ The author must have their GitHub account connected to Aviator so the run can be
 
 <summary>What happens when I run out of Verify runs?</summary>
 
-Reviews keep working; only verification stops. New runs aren't started, and the `aviator/verify` check on each new commit finishes as neutral, titled "Review ready, not verified", so it doesn't block merging. Workspace admins get an email at 80% used and when the runs are gone.
+Reviews keep working; only verification stops. New runs aren't started, and the `aviator/verify` check on each new commit finishes as neutral, titled "Review ready, not verified", so it doesn't block merging. Workspace admins get an email when the runs are gone, and on Free and Team also at 80% used unless top-ups are on.
 
 On Free and Team the whole workspace shares the runs. On Scale only the developer who used up their allowance is affected. See [Pricing and limits](../../verify/pricing-and-limits.md#running-out).
 

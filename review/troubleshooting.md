@@ -95,7 +95,7 @@ The first copy of the pull request's comments from GitHub is still on its way, o
 
 The `aviator/verify` check finished as neutral because no run started on the commit: verification is off or manual for your workspace, or it's out of runs. The review works as usual, and the check doesn't block merging. See [Verification settings](../verify/verification-settings.md).
 
-### There are no verification runs left, so this isn't verified. The review itself works as usual
+### You've used 100% of the included verification runs, so this isn't verified. The review itself works as usual
 
 The workspace has used its verification runs. The rest of the message says how to get more. See [Pricing and limits](../verify/pricing-and-limits.md#getting-more-runs).
 

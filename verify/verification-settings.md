@@ -22,9 +22,9 @@ While verification is **Off**, Aviator also stops learning [team rules](concepts
 
 ### When the free runs are used up
 
-A Free workspace that has used its free runs and has no top-ups acts as if verification is **Off** until it has runs again. The settings say "Your free verification runs are used up. Reviews keep working. Contact us for more runs." They still show the mode your admin picked, and that mode comes back with the runs.
+A Free workspace with no runs left acts as if verification is **Off** until it has runs again. The settings say "You've used 100% of the included verification runs. Reviews keep working.", followed by how to get more runs. They still show the mode your admin picked, and that mode comes back with the runs.
 
-On Free and Team, the settings also show **Verification runs: X of Y left**.
+On Free and Team, the settings also show **Verification runs: X of Y left**, with the date the runs are valid until.
 
 ## Review ready, not verified
 

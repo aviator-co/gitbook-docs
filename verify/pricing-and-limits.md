@@ -14,7 +14,7 @@ Reviews are free forever, with or without verification. That covers the review p
 
 | Plan | Verification runs |
 | --- | --- |
-| Free and Team | The first 100 runs are free, then a run is $1. |
+| Free and Team | 100 free runs for the workspace, valid for 90 days. After that, a run is $1 with top-ups. |
 | Scale | 50 runs per developer each month. |
 | Enterprise | Bring your own AI keys. No per-run charge. |
 
@@ -39,7 +39,7 @@ On Free and Team, a workspace admin can turn on top-ups to keep verifying after 
 
 When the workspace has fewer than 5 runs left, Aviator charges the card for one top-up and adds the runs. Runs you buy are valid for 12 months.
 
-If the card is declined, or the monthly limit is reached, admins get an email. After a declined card, top-ups pause until an admin saves the top-up settings again.
+If a top-up charge fails, or the monthly limit is reached, admins get an email. After a failed charge, top-ups pause until an admin saves the top-up settings again. Top-ups don't charge while verification is **Off**, and moving the workspace to Free turns them off.
 
 Top-ups are only on Free and Team.
 
@@ -58,10 +58,10 @@ Aviator learns [team rules](concepts/invariants.md) from a repository's review h
 Nothing breaks when the runs are gone. The review keeps working: intent, decisions, criteria, comments, approving and merging. Only verification stops:
 
 * The `aviator/verify` check on new commits is **neutral**, titled **Review ready, not verified**. A neutral check doesn't block merging, even when it's required. See [Verification settings](verification-settings.md#review-ready-not-verified).
-* The review says "No verification runs left, so this isn't verified. The review still works."
-* On Free, a workspace with no runs left and no top-ups acts as if verification is **Off** until it has runs again: no runs start, and learning team rules waits. **Verify → Settings → Verify** says "Your free verification runs are used up. Reviews keep working. Contact us for more runs." When runs come back, so does the mode your admin picked.
+* The review says "You've used 100% of the included verification runs, so this isn't verified. The review still works.", followed by how to get more runs.
+* On Free, a workspace with no runs left acts as if verification is **Off** until it has runs again: no runs start, and learning team rules waits. **Verify → Settings → Verify** says "You've used 100% of the included verification runs. Reviews keep working.", followed by how to get more runs. When runs come back, so does the mode your admin picked.
 
-Workspace admins get an email when the workspace has used 80% of its runs, and another when it has used them all. On Scale, admins get an email naming the developer who ran out. A workspace with no admins gets these at its billing contacts.
+On Free and Team, workspace admins get an email when the workspace has used 80% of its runs, unless top-ups are on, and another when it has used them all. On Scale, admins get an email naming the developer who ran out. A workspace with no admins gets these at its billing contacts.
 
 ## Getting more runs
 
