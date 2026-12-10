@@ -8,7 +8,7 @@ This page is the umbrella reference for Verify configuration. Per-concept refere
 
 ### Per-repo: `.aviator/verify.yml`
 
-The root of all per-repo configuration. Edit it in the Aviator dashboard under **Verify → Settings → Verify** with the repository selected, or commit it to the repository's default branch as `.aviator/verify.yml` (or `.aviator/verify.yaml`). Each change is versioned, and the editor's **History** tab lists earlier versions.
+The root of all per-repo configuration. Edit it in the Aviator dashboard under **Settings → Verify** with the repository selected, or commit it to the repository's default branch as `.aviator/verify.yml` (or `.aviator/verify.yaml`). Each change is versioned, and the editor's **History** tab lists earlier versions.
 
 While a valid file is on the default branch, it manages the config: a push that changes it is applied, and the editor is read-only. If the file is removed or fails validation, the editor takes over again, starting from the last config that applied.
 
@@ -74,7 +74,7 @@ Detailed in its own reference page:
 
 ### Per-repo: toggles
 
-Under **Verify → Settings → Verify**, with the repository selected:
+Under **Settings → Verify**, with the repository selected:
 
 | Setting | Description |
 | --- | --- |
@@ -89,7 +89,7 @@ Configure in **Verify → Settings**. These apply across the account rather than
 
 #### Verification
 
-Set at the top of **Verify → Settings → Verify**. Only admins can change them.
+Set at the top of **Settings → Verify**. Only admins can change them.
 
 | Setting | Description |
 | --- | --- |

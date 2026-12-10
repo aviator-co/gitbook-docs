@@ -24,7 +24,7 @@ There is a third option for a change you can run but Aviator can't: run it yours
 
 | Phase        | What happens                                                                                |
 | ------------ | ------------------------------------------------------------------------------------------- |
-| **Define**   | The preview is configured in the Verify settings in the Aviator dashboard (**Verify → Settings → Verify**, with the repo selected), or in `.aviator/verify.yml`. |
+| **Define**   | The preview is configured in the Verify settings in the Aviator dashboard (**Settings → Verify**, with the repo selected), or in `.aviator/verify.yml`. |
 | **Build**    | Aviator boots a sandbox from the preview's image and prepares the environment.               |
 | **Boot**     | The setup script runs. The declared port becomes reachable.                                  |
 | **Use**      | Scenarios execute against the preview. Reviewers can also open it from the UI.               |

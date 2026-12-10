@@ -74,7 +74,7 @@ Naming matters: each secret is injected into the preview as an environment varia
 
 ### Step 3: Configure the preview
 
-Previews are configured in your **Aviator Verify settings** (**Verify → Settings → Verify**, with the repo selected), or in `.aviator/verify.yml` on the default branch. Add a `preview` entry under `verify`:
+Previews are configured in your **Aviator Verify settings** (**Settings → Verify**, with the repo selected), or in `.aviator/verify.yml` on the default branch. Add a `preview` entry under `verify`:
 
 ```yaml
 verify:

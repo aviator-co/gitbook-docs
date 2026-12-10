@@ -89,7 +89,7 @@ A failed run doesn't count, so starting again after a pipeline problem works. If
 
 ### Verification mode
 
-An admin picks when verification runs, for every repository in the workspace, under **When verification runs** in **Verify → Settings → Verify**:
+An admin picks when verification runs, for every repository in the workspace, under **When verification runs** in **Settings → Verify**:
 
 | Mode | What runs |
 | --- | --- |

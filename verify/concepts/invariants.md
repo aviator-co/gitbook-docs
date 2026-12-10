@@ -80,7 +80,7 @@ The **Owner** field on the invariant's edit page is a team picker. Anyone who ca
 
 #### Default owner team
 
-Admins can set a **Default invariant owner team** in **Verify → Settings → Verify**. It owns every invariant that didn't get a team of its own, across all repositories. Changing the default immediately re-owns every invariant without a team, including ones created before you set it. Invariants with a team of their own keep it.
+Admins can set a **Default invariant owner team** in **Settings → Verify**. It owns every invariant that didn't get a team of its own, across all repositories. Changing the default immediately re-owns every invariant without a team, including ones created before you set it. Invariants with a team of their own keep it.
 
 ### Conditions
 

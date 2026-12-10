@@ -22,7 +22,7 @@ For the alternative — Aviator booting a container from a preview image — see
 
 ### Step 1: Declare an endpoint preview
 
-Endpoint previews are configured in your **Aviator Verify settings** (**Verify → Settings → Verify**, with the repo selected). Add a `preview` entry with `method: endpoint`:
+Endpoint previews are configured in your **Aviator Verify settings** (**Settings → Verify**, with the repo selected). Add a `preview` entry with `method: endpoint`:
 
 ```yaml
 verify:
