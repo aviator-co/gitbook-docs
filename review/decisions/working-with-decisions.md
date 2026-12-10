@@ -8,9 +8,7 @@ This page covers how reviewers, authors, and their agents read, answer, settle, 
 
 ### Before you start
 
-Install the Aviator CLI and the Aviator skill. Agents use both to read and record decisions.
-
-**1. Install the CLI and sign in.** You need v0.0.29 or later.
+Install the Aviator CLI and sign in. Agents use it to read and record decisions.
 
 ```bash
 brew trust aviator-co/tap
@@ -18,16 +16,9 @@ brew install aviator-co/tap/aviator
 aviator login
 ```
 
-If you already have it, run `brew upgrade aviator-co/tap/aviator`. Check that it works with `aviator decisions --help`.
+Check that it works with `aviator decisions --help`.
 
-**2. Install the skill.** In Claude Code:
-
-```
-/plugin marketplace add aviator-co/agent-plugins
-/plugin install aviator@aviator-plugins
-```
-
-This adds `/aviator:decisions`, which records the decisions from your agent session and reads them back in a review. See [Record decisions with /aviator:decisions](recording-decisions.md).
+The decisions skill records the decisions from your agent session and reads them back in a review. The Aviator plugin adds it, as `/aviator:decisions` in Claude Code. Without the plugin, ask your agent to run `aviator skill decisions` and follow it. See [Record decisions with /aviator:decisions](recording-decisions.md), and [Claude Code](../agents/claude-code.md), [Codex](../agents/codex.md) or [Cursor](../agents/cursor.md) to add the plugin.
 
 To only read and comment on the review page, you just need to sign in to Aviator. See [Setting up your machine](../setting-up-your-machine.md) for the full setup.
 

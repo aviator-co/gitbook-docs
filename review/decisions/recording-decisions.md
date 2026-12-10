@@ -8,8 +8,8 @@ description: Have your agent record the calls from its session as decisions on t
 
 ### Before you start
 
-* Install the Aviator CLI (v0.0.29 or later) and the Aviator skill. See [Before you start](working-with-decisions.md#before-you-start).
-* The branch needs a review. Run `/verify-submit` first if it doesn't have one.
+* Install the Aviator CLI. See [Before you start](working-with-decisions.md#before-you-start).
+* The branch needs a review. Ask your agent to submit the branch for review first if it doesn't have one.
 
 ### Run it
 
@@ -20,6 +20,8 @@ After more work, run this in the same agent session that did the work:
 ```
 /aviator:decisions
 ```
+
+Without the Aviator plugin, ask your agent to run `aviator skill decisions` and follow it.
 
 It only knows what's in that conversation, so run it before you close the session. It shows you the drafts, with any comment credited to you in full, and records nothing until you confirm, since anyone with access to the review can read them and they can't be deleted. It then shows you what it recorded, grouped by branch, and names anything left open.
 
