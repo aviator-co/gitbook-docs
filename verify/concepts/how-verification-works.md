@@ -1,117 +1,125 @@
+---
+description: How a run goes from acceptance criteria to scenarios, evidence and results, and when it runs.
+---
+
 # How verification works
 
-This document goes deeper than the [How it works](../how-it-works.md) narrative. It covers what actually happens inside a verification run — how criteria are classified, how each verifier produces evidence, and why the same code always yields the same verdict.
+This page follows one verification run from start to finish: which criteria it checks, how it gathers evidence, how it reaches a result, and when it runs.
 
-### A verification run, end to end
+<figure><img src="../../.gitbook/assets/verify-how-it-works.svg" alt="Four-stage workflow: build, submit intent, verify, review"><figcaption><p>Where Verify sits between the author's agent and the reviewer</p></figcaption></figure>
 
-Once a verification auto-run trigger fires (or you start a run by hand), Aviator does three things in order:
+## 1. Criteria
 
-1. **Constructs the run.** Pulls the change set (the diff against the target branch), the acceptance criteria, and the invariants whose conditions match the change. Allocates a preview if any criterion will need one.
-2. **Routes each check through the pipeline.** Every criterion runs through one of two verifier paths. Verdicts are produced in parallel where possible.
-3. **Compiles the results.** Verdicts, evidence, and links to the preview are assembled into the review document.
+A run checks two kinds of acceptance criteria, listed separately on the review:
 
-The run is observable in real time — the review document streams updates as verdicts land.
+| | Where it comes from | Applies to |
+| --- | --- | --- |
+| **Acceptance criteria** | The author's agent writes them with `/verify-submit`, or someone adds them with [`aviator edit`](../../review/reference/cli.md#aviator-edit). | This change only. |
+| **Invariants** | Your team's [catalog](invariants.md). For each commit it verifies, Verify picks the ones that apply to the change. | Every matching change. |
 
-### When a run is triggered
+Put a check in an invariant when it recurs: if you'd write the same criterion on the next ten changes, it's a team rule. Keep checks that only make sense for this change as acceptance criteria. Invariant criteria can't be edited on a review. If one is wrong, fix the invariant.
 
-Verify runs against an open PR. Aside from manual runs you start yourself, it runs on its own at a few specific moments in the PR's life rather than on every push:
+See [Writing effective acceptance criteria](../how-to-guides/writing-effective-acceptance-criteria.md).
 
-| Moment             | Runs when                                                              | Run label      |
-| ------------------ | --------------------------------------------------------------------- | -------------- |
-| **PR ready**       | A PR with acceptance criteria first becomes ready for review (leaves draft). | `on PR ready`  |
-| **Approval**       | The PR receives code-owner approval.                                  | `on approval`  |
-| **Queued**         | The PR is added to the merge queue.                                   | `on queue`     |
-| **PR linked**      | An externally-opened PR is linked to a review.                        | `on PR link`   |
-
-A plain push to the branch does **not** start a run. Pushing keeps the change set fresh and pre-computes baselines so the next triggered run is fast, but the verdict you already have stands until one of the moments above fires. Editing criteria doesn't start a run either. You can also start a run by hand. One started from the review in Aviator bypasses every rule below and always executes. [`aviator verify r/<n>`](../reference/cli.md#aviator-verify) returns the existing run when an equivalent one already exists for the current commit and criteria, unless you pass `--force`.
-
-Verify de-duplicates so the same change isn't verified twice:
-
-* **PR ready** fires once per PR. Flipping it back to draft and ready again, or amending the commit, won't re-run it.
-* **Approval**, **queued**, and **PR linked** each run once per commit + criteria set. Duplicate webhooks, repeated approvals, or re-queues on the same commit are no-ops.
-
-A failed run doesn't count against de-duplication, so re-triggering after a pipeline issue works. And if baseline invariants for a commit haven't been selected yet, the run is **deferred** and starts automatically once that selection finishes — see [Understanding verification results](../how-to-guides/understanding-verification-results.md) for the `deferred` status.
+## 2. Scenarios and evidence
 
 ### The criterion pipeline
 
-<figure><img src="../../.gitbook/assets/verify-pipeline.svg" alt="Each criterion is classified and routed to a verifier path"><figcaption><p>One criterion → one verifier path → one verdict with evidence</p></figcaption></figure>
+Verify picks a method for each criterion. On the review, each criterion row shows it as an icon, Runtime or Code scan. Click the icon to see why Verify picked that method.
 
-Each criterion goes through exactly one verifier. A classifier picks the path based on the criterion text and the files the change touched.
+<figure><img src="../../.gitbook/assets/verify-pipeline.svg" alt="Each criterion is classified and routed to a verifier path"><figcaption><p>Each criterion goes through one method</p></figcaption></figure>
 
-| Verifier      | Picked when…                                                                                | Produces                                                              |
-| ------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| **Code-scan** | The criterion is a structural assertion — file scope, dependency surface, function signature, type. | The diff or AST snippets that demonstrate the claim.                  |
-| **Runtime**   | The criterion is behavioral — endpoint contract, error shape, side effect, UI behavior.    | Screenshots, console logs, DOM snapshots, API responses, full trace.  |
+| Method | Used for | Evidence |
+| --- | --- | --- |
+| **Code scan** | Claims about the code itself: which files change, function signatures, dependencies. | The code that shows the claim holds, or doesn't. |
+| **Runtime** | Claims about behavior: API responses, error handling, side effects, what the UI does. | Screenshots, console logs, API calls and responses, and the full trace of what the agent did. |
 
-If you read a verdict and disagree with the path the classifier picked, that's a signal — usually the criterion was written ambiguously enough to land in the wrong path. Tightening the criterion text usually moves it back.
+For runtime criteria, Verify writes **scenarios**: concrete steps that would show whether the criterion holds. Then it opens the change in a [preview](previews.md), and an agent runs each scenario against the running app and captures evidence as it goes. Your [Verify skill](../how-to-guides/writing-a-skill-md.md) tells it how to sign in and find its way around. When a result cites scenario evidence, expand the criterion and click **How this was verified** to see the scenario's steps.
 
-### How runtime verification actually runs
+If there's no preview, or the preview doesn't come up, runtime criteria fall back to code scan. The expanded criterion says so, with the reason.
 
-Runtime verdicts are the most expensive. They need:
+You can also run the scenarios yourself and [submit the evidence](../how-to-guides/submitting-evidence-from-your-own-run.md) instead.
 
-1. A **preview** to run against (see [Concepts: Previews](previews.md)).
-2. A **skill set** that tells the agent how to operate the preview — base URL, test users, fixtures (see [Writing a SKILL.md](../how-to-guides/writing-a-skill-md.md)).
-3. The **criterion text** — the specific claim being verified.
+## 3. Results
 
-The runtime runner is an agent that drives the preview through a small program tailored to the criterion: set up preconditions, exercise the endpoint or click through the flow, capture evidence, compare to the expected shape. It records what it did and what came back.
+Once the evidence is in, Verify judges the criteria from it. Each criterion shows one of these:
 
-Evidence shapes for runtime verdicts:
+| Result | Meaning | Blocks the run? |
+| --- | --- | --- |
+| **Passed** | The evidence shows the criterion holds. | No |
+| **Warning** | Something looks off, but not enough to fail it. | No |
+| **Failed** | The evidence shows it doesn't hold, or Verify couldn't evaluate it. | Yes, until it's fixed, waived or removed |
+| **Waived** | Someone cleared a failure for this pull request, with a reason. | No |
+| **Not verified** | No result yet, for example while a run is still going or before the first run. | |
 
-| Evidence type | When                                                       |
-| ------------- | ---------------------------------------------------------- |
-| Screenshot    | UI scenarios, visual assertions.                           |
-| DOM snapshot  | UI state assertions, "the modal closed after X."           |
-| Console log   | Client-side error/behavior assertions.                     |
-| API response  | Backend assertions — status, headers, body shape, timing.  |
-| Trace         | Full agent transcript of the run, captured for every scenario. |
+A criterion Verify couldn't evaluate shows as **Failed** and blocks like a real failure, since your next step is the same: rerun, waive or remove it. Its reason says it couldn't be evaluated.
 
-This is the part most teams underinvest in early — a thin SKILL.md and stale seed data produce runtime verdicts you can't trust. The pipeline runs fast, but the verdict is only as good as the preview it ran against.
+A run passes when every criterion and applied invariant has passed, warned or been waived. Failures don't merge into one: three failing criteria show as three results. The `aviator/verify` check on the pull request follows the run. See [GitHub integration](../../review/reference/github-integration.md#the-pr-check).
 
-### How invariants compose with criteria
+A result is a judgment from evidence, so it can be wrong. Read the evidence for the criteria you care about most. See [Understanding verification results](../how-to-guides/understanding-verification-results.md) for reading results and fixing failures.
 
-Invariants are your team's standing rules. When the review is created, the invariant selector picks which active invariants apply to this change based on the intent, the criteria, and the change set — and materializes each pick as an acceptance criterion (tagged with `source: baseline_invariant`).
+Once a review has a run, you can follow it in the review's **Activity** panel: analyzing the code, generating scenarios, preparing the environment, running each scenario, collecting evidence, and deciding.
 
-The composition rule: a run passes only if every criterion — user-authored or invariant-materialized — passes. Failures stack: one failed user criterion plus two failed invariants produces three verdicts on the same review document, not one merged failure.
+## When a run is triggered
 
-See [Verification layers](verification-layers.md) for how invariants and user criteria interact, and [Invariants](invariants.md) for where invariants come from and how the selector works.
+Verify runs against an open pull request. Aside from runs you start yourself, it runs on its own at a few moments in the pull request's life, not on every push. This is the **Automatic** mode, the default. An admin can switch the workspace to **Manual only** or **Off** in [Verification settings](../verification-settings.md).
 
-### Determinism
+| Moment | Runs when | Run label |
+| --- | --- | --- |
+| **PR ready** | A PR with acceptance criteria first becomes ready for review (leaves draft), or a ready PR gets its first criteria. | `on PR ready` |
+| **Approval** | The PR receives code-owner approval. | `on approval` |
+| **Queued** | The PR is added to the merge queue. | `on queue` |
+| **PR linked** | An externally opened PR is linked to a review. | `on PR link` |
+| **Evidence submitted** | Every file of an [evidence submission](../how-to-guides/submitting-evidence-from-your-own-run.md) for the PR's head commit has uploaded. | `from submitted evidence` |
+| **Preview registered** | Your CI [registers a preview](../how-to-guides/registering-an-external-preview.md) for a commit that was already judged without one. The new run uses the preview. | `on preview registration` |
+| **Push during a run** | A push lands while a run is going on the old head. That run stops and a new one starts on the new head. | `via push` |
 
-Code-scan verdicts are deterministic. Run the same change against the same criterion twice — same verdict, same evidence.
+A push doesn't start a run when none is going. The result you have stands until one of the moments above. Editing criteria doesn't start a run either.
 
-Runtime verdicts depend on an agent driving the preview, which uses an LLM. They're stable for the same input but not strictly reproducible across re-runs. The system mitigates this by caching evidence per criterion + change set so re-runs of the same content don't re-execute.
+**Reviews with submitted evidence wait for it.** Once you've submitted scenarios for a review, automatic triggers skip a commit until a complete evidence submission for that commit is uploaded. That way the run judges your evidence instead of falling back to code scan.
 
-Why determinism matters where you can get it:
+Verify doesn't verify the same change twice:
 
-* You can reproduce failures.
-* Re-runs after no code changes don't flip results.
-* Audit records hold up across time.
+* **PR ready** fires once per PR. Flipping it back to draft and ready again, or amending the commit, won't re-run it.
+* **Approval**, **queued** and **PR linked** each run once per commit and set of criteria. Duplicate webhooks, repeated approvals or re-queues on the same commit do nothing.
 
-### Performance
+A failed run doesn't count, so starting again after a pipeline problem works. If the invariants for a commit haven't been picked yet, the run is **deferred** and starts on its own once they are.
 
-A typical run completes in 30–120 seconds:
+**Stacks.** One review can hold a stack of pull requests. A run verifies the top PR's head and reports on every PR in the stack. An event on a lower PR waits for the top PR, unless the lower PR is being queued or the top PR already has code-owner approval or is queued. A review that's still a draft runs nothing until it's marked ready.
 
-| Factor                  | Effect                                                                                   |
-| ----------------------- | ---------------------------------------------------------------------------------------- |
-| Diff size               | Larger diffs → more code-scan + invariant matches. Sub-linear.                          |
-| Number of criteria      | One verifier per criterion. Linear; parallelized where possible.                         |
-| Runtime criteria        | Each runtime criterion drives the preview. Dominates total time once present.           |
-| Preview cold-start      | Most of the variance. Bake heavy work into the image — see [Managing previews](../how-to-guides/managing-previews.md). |
-| Matching invariant count| Linear; usually cheap. Most invariants resolve from the diff.                            |
+### Verification mode
 
-If a run is slow, look at the runtime-criterion count and the preview boot time. Those two dominate.
+An admin picks when verification runs, for every repository in the workspace, under **When verification runs** in [Verification settings](../verification-settings.md):
 
-### Comparison with other approaches
+| Mode | What runs |
+| --- | --- |
+| **Automatic** (default) | The moments above, plus runs anyone starts. |
+| **Manual only** | Only runs someone starts from the review or with `aviator verify`, and runs from [submitted evidence](../how-to-guides/submitting-evidence-from-your-own-run.md). |
+| **Off** | Nothing. Reviews, comments, decisions and approvals keep working. |
 
-**vs. static analysis.** Static analysis tools (linters, type checkers) verify syntax and patterns. Verify checks declared intent against the running behavior. Static analysis says "this variable is unused." Verify says "this endpoint doesn't return what the intent said it should." Use both — they catch different things.
+When the mode skips a run, or the workspace is out of Verify runs, the review still works and says why nothing was verified. The `aviator/verify` check reports **Review ready, not verified** as neutral, which passes a required check. Running out of runs doesn't change the mode: runs resume when more are available.
 
-**vs. tests.** Tests assert that specific inputs produce specific outputs, written by the developer. Verify runs runtime checks driven by the submitted intent against an ephemeral preview. Tests check what you remembered to write a test for. Verify checks what you said the change was supposed to do. Tests catch regressions; verification catches intent drift.
+### Starting a run yourself
 
-**vs. AI code review.** AI code review tools leave comments on diffs. They're faster than human review but inherit the same limitations: no record of intent, no systematic coverage, sampling-based, no audit trail. Verify starts from declared intent and produces structured verdicts with evidence.
+Use **Rerun verification** on the review, or [`aviator verify r/<n>`](../../review/reference/cli.md#aviator-verify). The CLI gives you back the existing run when an equivalent one already exists for the current commit and criteria, unless you pass `--force`.
 
-### See also
+A run you start can still be refused:
 
-* [How Verify works](../how-it-works.md) — the end-to-end narrative
+| Case | What you see | What to do |
+| --- | --- | --- |
+| A run is already going | "A verification run is already in progress for this session. Wait for it to finish before starting another." | Wait for it to finish. |
+| The run is waiting for invariants to be picked | "Baselines are still being generated for this review. Verify will start automatically when ready." | Nothing. It starts on its own. |
+| Verification is **Off** | "Verification is turned off for this workspace. The review still works, and an admin can turn verification back on in Verification settings." | Ask an admin to change the mode in [Verification settings](../verification-settings.md). |
+| The account is out of Verify runs | "You've used 100% of the included verification runs, so this isn't verified. The review itself works as usual", followed by the next step for your plan. | See [Getting more runs](../pricing-and-limits.md#getting-more-runs). |
+| The review is waiting for evidence for the PR's current commit | "This review is waiting for evidence to be submitted for the pull request's current commit." | Upload the evidence, or run without it with `aviator verify r/<n> --force`. |
+| The review has no open pull request | "No open PR for this review yet. Open a pull request to run verification." | Open the pull request. |
+
+## What makes runs slow
+
+Most runs finish in a few minutes. Runtime criteria and preview start-up take most of the time. If runs are slow, look at how many criteria need runtime checks and how long your preview takes to boot. See [Managing previews](../how-to-guides/managing-previews.md).
+
+## See also
+
 * [Invariants](invariants.md)
 * [Previews](previews.md)
-* [Verification layers](verification-layers.md)
+* [What a review shows](../../review/concepts/what-a-review-shows.md)

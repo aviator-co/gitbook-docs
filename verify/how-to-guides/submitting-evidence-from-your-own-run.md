@@ -1,3 +1,7 @@
+---
+description: Run the change yourself and have Verify judge your evidence.
+---
+
 # Submitting evidence from your own run
 
 Some changes can't be exercised in a preview: there is no ephemeral environment for the repo yet, the change needs data or hardware a preview doesn't have, or you already ran it on your machine and watched it work. An **externally verified review** lets you hand Verify what you saw. You run the change yourself, describe the scenarios you exercised and attach the screenshots and responses each step produced, and Verify judges the acceptance criteria against that evidence the same way it judges evidence it collected itself.
@@ -10,8 +14,8 @@ For the alternative, where Aviator runs the scenarios against an environment, se
 
 **Prerequisites:**
 
-* The repo connected to Aviator — see [Connect a repository](connect-a-repository.md)
-* The `aviator` CLI, signed in — see [Setting up your machine](../setting-up-your-machine.md)
+* The repo connected to Aviator — see [Connect a repository](../../review/connect-a-repository.md)
+* The `aviator` CLI, signed in — see [Setting up your machine](../../review/setting-up-your-machine.md)
 
 ### Step 1: Create the review as a draft
 
@@ -107,7 +111,7 @@ The evidence is bound to the commit you ran: the full 40-character SHA in the ma
 
 ### Step 5: The run
 
-Once every file of the submission is uploaded, a draft review becomes active, and a run starts if the evidence is for the pull request's head commit. That holds for a draft pull request too, and for one opened after you submitted: the run starts when the pull request is linked to the review. `aviator evidence submit` prints the run it started. Every run on a review with submitted scenarios goes straight to judging; there is no collector phase and no preview to wait for.
+Once every file of the submission is uploaded, a draft review becomes active, and a run starts if the evidence is for the pull request's head commit. That's true in the **Manual only** [verification mode](../concepts/how-verification-works.md#verification-mode) too, since submitting is asking for a run. When verification is **Off**, nothing runs. That holds for a draft pull request too, and for one opened after you submitted: the run starts when the pull request is linked to the review. `aviator evidence submit` prints the run it started. Every run on a review with submitted scenarios goes straight to judging; there is no collector phase and no preview to wait for.
 
 Until the evidence for the head commit is complete, the review waits, so it isn't judged from code alone while you're still capturing. That applies after each new commit too: the usual triggers (marking the PR ready for review, approving it, queueing it) are held, and `aviator verify r/123` is refused. To run anyway and have the criteria judged from code, pass `--force`:
 

@@ -1,6 +1,10 @@
+---
+description: Read, answer, settle and reopen the decisions on a review.
+---
+
 # Work with decisions
 
-This page covers how reviewers, authors, and their agents read, answer, settle, and reopen [decisions](../concepts/decisions.md) on a review.
+This page covers how reviewers, authors, and their agents read, answer, settle, and reopen [decisions](README.md) on a review.
 
 ### Before you start
 
@@ -41,7 +45,7 @@ aviator decisions show r/123 7
 
 ### If you're the reviewer
 
-Each row on the page shows the title, the type, the status, and who raised it. Expand a row for the summary, resolution, and comments. A settled decision also shows who settled it.
+Each row on the page shows who raised it, the title, the status, and when. Expand a row for the type, summary, resolution, and comments. A settled decision also shows who settled it.
 
 Treat each decision as a claim, not a fact. Agents wrote many of them, and the code may have moved since.
 
@@ -56,10 +60,11 @@ To respond:
 
 | You want to | Do this |
 | ---------------------------------------------- | ----------------------------------------------------------------------- |
-| Ask about or add to an open decision | **Add comment**, then **Comment**. |
-| Disagree with a settled decision | **Add comment**, then **Comment and reopen**. It moves back to Open. |
-| Add a note without questioning the outcome | **Add comment**, then **Comment**. The decision stays settled. |
-| Raise something new or settle a decision | Ask your agent, or use the CLI. The page doesn't do either one yet. |
+| Ask about or add to an open decision | **Reply…** on its thread, then **Reply**. |
+| Disagree with a settled decision | Expand its row, click **Reopen**, then **Comment and reopen**. Or **Reply…** on its thread, then **Reply and reopen**. It moves back to Open. A reopen needs a comment saying why. |
+| Add a note to a settled decision and keep it settled | Use its comment button, then **Comment**. A reply on an existing thread always reopens it. |
+| Settle an open decision | **Edit decision** on its row, then pick an outcome and write the resolution. |
+| Raise something new | Ask your agent, or use the CLI. The page doesn't do this yet. |
 
 Your comments on the page are credited to you as a person. No one is notified, so tell the author when you've reopened something.
 
@@ -84,7 +89,7 @@ A typical round trip:
 | Step | Who | What happens | Credited as |
 | ---- | --------------- | ------------------------------------------------------------------- | ---------------- |
 | 1 | Author's agent | Records a call it made alone, settled as `decided`. | `coding_agent` |
-| 2 | Reviewer | Reads it on the page, disagrees, and uses **Comment and reopen**. | `person` |
+| 2 | Reviewer | Reads it on the page, disagrees, and uses **Reply and reopen**. | `person` |
 | 3 | Author | Tells the agent to list open decisions and read the comment. | |
 | 4 | Author's agent | Replies with what it found and the options. | `coding_agent` |
 | 5 | Author | Makes the call. | |
@@ -92,7 +97,7 @@ A typical round trip:
 
 At the end, the record shows the agent's first call, the reviewer's objection, and the author's final call, each under the right credit.
 
-Decisions don't affect the Verify check, so a run isn't needed for the thread itself. Start one if the code changed. See [Understanding verification results](understanding-verification-results.md#starting-a-new-run).
+Decisions don't affect the Verify check, so a run isn't needed for the thread itself. Start one if the code changed. See [Understanding verification results](../../verify/how-to-guides/understanding-verification-results.md#starting-a-new-run).
 
 ### Batch recipes
 
@@ -214,7 +219,7 @@ Nothing was recorded. Fix what the error names and resend the whole batch.
 
 ### See also
 
-* [Concepts: Decisions](../concepts/decisions.md)
+* [Concepts: Decisions](README.md)
 * [Record decisions with /aviator:decisions](recording-decisions.md)
 * [Aviator CLI: `aviator decisions`](../reference/cli.md#aviator-decisions)
-* [Understanding verification results](understanding-verification-results.md)
+* [Understanding verification results](../../verify/how-to-guides/understanding-verification-results.md)

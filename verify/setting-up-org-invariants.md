@@ -1,3 +1,7 @@
+---
+description: Build your team's first set of invariants and check they apply.
+---
+
 # Setting up org invariants
 
 Invariants are rules that apply to every matching change. Instead of asking the agent to assert "requires authentication" on every submission, you encode it once. Every matching review is then checked automatically.
@@ -9,7 +13,7 @@ In this tutorial, you'll create a security invariant by hand, watch the selector
 **Prerequisites:**
 
 * At least one repository connected to Verify.
-* Familiar with [How Verify works](how-it-works.md) and [Concepts: Invariants](concepts/invariants.md).
+* Familiar with [How verification works](concepts/how-verification-works.md) and [Concepts: Invariants](concepts/invariants.md).
 
 ### Step 1: Open the invariant editor
 
@@ -60,17 +64,17 @@ Eligibility doesn't mean the invariant applies — the selector still decides pe
 
 ### Step 5: Save
 
-Click **Save**. Manual invariants are active as soon as you save.
+Click **Create invariant**. Manual invariants are active, in **Enforced** [mode](concepts/invariants.md#modes), as soon as you create them.
 
-From this point on, the selector considers this invariant for every new review. When it picks the invariant for a review, it materializes it as an acceptance criterion (tagged with `source: baseline_invariant`) and the criterion is verified through the standard pipeline.
+From this point on, the selector considers this invariant for every commit a run verifies. When it picks the invariant for a review, it materializes it as an acceptance criterion (tagged with `source: baseline_invariant`) and the criterion is verified through the standard pipeline.
 
 ### Step 6: Turn it off when you need to
 
-To pause the invariant without deleting it, open its edit page and turn off the **Enabled** switch under **Status**. The selector skips disabled invariants until you turn it back on.
+To pause the invariant without deleting it, open its edit page and set **Mode** to **Off**. Verify stops evaluating it until you set it back. To keep evaluating it without blocking merges, set it to **Shadow**.
 
 ### Step 7: Watch it in a real review
 
-Trigger a verification on a PR that touches Go files under `src/`. Open the review document.
+Trigger a verification on a PR that touches Go files under `src/`. Open the review page.
 
 If the selector picked your invariant for this change, you'll see a criterion in the criterion list tagged as an invariant. It runs alongside the user-supplied criteria. Verdict + evidence are produced the same way.
 
@@ -99,7 +103,7 @@ The verdict explains the failure but doesn't prescribe the fix — that's delibe
 
 ### Step 9: Waive when appropriate
 
-If a verdict is wrong or doesn't apply, the reviewer can waive it with a categorized reason: `false_positive`, `doesnt_apply`, `flaky`, `accepted_risk`, or `fix_in_followup`. Waive from the review document, from the [Verify tab on the pull request](how-to-guides/verify-on-github.md), or with [`aviator dismiss`](reference/cli.md#aviator-dismiss). Every waiver is recorded in the audit trail.
+If a verdict is wrong or doesn't apply, the reviewer can waive it with a categorized reason: `false_positive`, `doesnt_apply`, `flaky`, `accepted_risk`, or `fix_in_followup`. Waive from the review page, from the [Verify tab on the pull request](how-to-guides/verify-on-github.md), or with [`aviator dismiss`](../review/reference/cli.md#aviator-dismiss). Every waiver is recorded in the audit trail.
 
 If you find yourself waiving the same invariant repeatedly, the rule is wrong. See [Concepts: Invariants — Waivers](concepts/invariants.md#waivers).
 
@@ -114,5 +118,5 @@ If you find yourself waiving the same invariant repeatedly, the rule is wrong. S
 ### Next steps
 
 * [Concepts: Invariants](concepts/invariants.md) — sources (including AI-from-PR-comments), conditions, categories, waivers.
-* [Verification layers](concepts/verification-layers.md) — how invariants compose with user criteria.
+* [How verification works](concepts/how-verification-works.md) — how invariants compose with user criteria.
 * [Understanding verification results](how-to-guides/understanding-verification-results.md) — what reviewers do when an invariant verdict goes red.

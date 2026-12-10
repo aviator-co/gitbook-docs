@@ -1,5 +1,6 @@
 ---
 icon: layer-group
+hidden: true
 ---
 
 # Runbooks

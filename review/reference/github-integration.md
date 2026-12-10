@@ -1,10 +1,14 @@
+---
+description: The GitHub App, how a pull request finds its review, and the aviator/verify check.
+---
+
 # GitHub integration
 
-Reference for how Verify integrates with GitHub.
+Reference for how reviews and Verify work with GitHub.
 
 ### GitHub App
 
-Verify uses the Aviator GitHub App for repository access. Install it from the Aviator UI under **Settings → Integrations → GitHub**, or directly from the GitHub Marketplace.
+Aviator uses its GitHub App for repository access. Install it from [app.aviator.co/github/connect](https://app.aviator.co/github/connect), or directly from the GitHub Marketplace.
 
 #### Permissions
 
@@ -17,14 +21,14 @@ The app requests the permissions needed to read code, post checks, and surface v
 | Checks               | Read/Write | Create and update the `aviator/verify` PR check |
 | Metadata             | Read       | Basic repository info                     |
 
-If you don't see Verify behaving as expected, the most common cause is that the GitHub App doesn't have access to the repo. Change access in GitHub under **Organization Settings → Installed GitHub Apps → Aviator → Configure**.
+If reviews or Verify don't behave as expected, the most common cause is that the GitHub App doesn't have access to the repo. Change access in GitHub under your organization's **Settings → GitHub Apps → Aviator → Configure**.
 
 ### The PR check
 
 Every verification run is mirrored to GitHub as a single PR check.
 
 * **Check name:** `aviator/verify`
-* **Where it shows up:** the PR's "Checks" tab and the merge-readiness summary. With the [Aviator Chrome extension](../../mergequeue/aviator-chrome-extension.md), a [**Verify** tab](../how-to-guides/verify-on-github.md) also appears in the PR tab row for acting on the run from the PR.
+* **Where it shows up:** the PR's "Checks" tab and the merge-readiness summary. With the [Aviator Chrome extension](../../mergequeue/aviator-chrome-extension.md), a [**Verify** tab](../../verify/how-to-guides/verify-on-github.md) also appears in the PR tab row for acting on the run from the PR.
 
 #### Check states
 
@@ -40,7 +44,7 @@ The check state tracks the verification run's status:
 | `deferred`              | `in_progress`      | Waiting for invariant selection before the run starts.|
 | `empty`                 | `skipped`          | Nothing to verify: no acceptance criteria and no invariants apply. |
 
-The check summary links back to the review in Aviator for the full review document.
+The check summary links back to the review in Aviator for the full review page.
 
 The check doesn't only move when a run finishes. Waiving a verdict or removing an acceptance criterion recounts the latest run against the criteria still active and updates the check right away, so it can flip to `success` without a new run.
 
@@ -50,10 +54,12 @@ Some PRs get a finished check without a verification run:
 
 | Situation                                                     | GitHub check state | Notes                                                       |
 | ------------------------------------------------------------- | ------------------ | ----------------------------------------------------------- |
-| The repo's [filters](configuration-reference.md#per-repo-filters) keep the PR out | `skipped` | The check names the filter the PR matched. |
+| The repo's [filters](../../verify/reference/configuration-reference.md#per-repo-filters) keep the PR out | `skipped` | The check names the filter the PR matched. |
 | The PR's author is a bot                                      | `skipped`          |                                                             |
-| The PR's author hasn't connected their GitHub account         | `failure`          | Connect it under **Settings → Personal → Integrations**.     |
-| The account is out of Verify runs                             | `failure`          | The check links to your plan's billing page.                |
+| The PR's author hasn't connected their GitHub account, and verification is **Automatic** | `failure` | Titled "Verification not started". Connect it under **Settings → Personal → Integrations**. |
+| Verification is **Off**, or **Manual only** and nobody started a run | `neutral` | Titled "Review ready, not verified". Doesn't block merging. See [Verification settings](../../verify/verification-settings.md). |
+| The workspace is out of runs                                  | `neutral`          | Titled "Review ready, not verified". The summary says how to get more runs. |
+| The PR's author has no Aviator account, and verification is **Off** or **Manual only** | `neutral` | Titled "Not verified". |
 
 ### How a PR gets its review
 
@@ -61,7 +67,7 @@ Verify checks a PR against the review it's linked to. When a PR is opened, edite
 
 1. **A link in the PR body.** If the body contains a review URL (`<your Aviator URL>/r/123`), the PR links to that review. This only works when the PR's author owns the review. Otherwise Aviator comments on the PR and doesn't link it. `/verify-submit` puts this link at the top of the PR body.
 2. **The working branch.** With no link in the body, Aviator looks for the PR author's active reviews in the repo whose working branch matches the PR's branch. If exactly one matches, the PR links to it. If more than one matches, the PR links to none of them.
-3. **Auto-create.** If nothing linked and **Auto-create review on PR open** is on for the repo (see [Connect a repository](../how-to-guides/connect-a-repository.md)), Aviator creates a review from the PR. It does this when a PR is opened, marked ready for review, approved, or queued, never for a draft and never on an edit. It comments on the PR with the review URL, writes an intent from the PR, and starts the first verification run. The review has no acceptance criteria of its own, so the account's invariants alone gate the PR. Add criteria with [`aviator edit`](cli.md#aviator-edit) or in the review. The PR's author owns the review, so their GitHub account has to be connected to Aviator. PRs the repo's [filters](configuration-reference.md#per-repo-filters) keep out, PRs from bots, and PRs whose author isn't connected get a finished check instead of a review (see [When no run starts](#when-no-run-starts)).
+3. **Auto-create.** If nothing linked and **Auto-create review on PR open** is on for the repo (see [Connect a repository](../connect-a-repository.md)), Aviator creates a review from the PR. It does this when a PR is opened, marked ready for review, approved, or queued, never for a draft and never on an edit. It comments on the PR with the review URL, writes an intent from the PR, and starts the first verification run if verification is **Automatic**. The review has no acceptance criteria of its own, so the account's invariants alone gate the PR. Add criteria with [`aviator edit`](cli.md#aviator-edit) or in the review. The PR's author owns the review, so their GitHub account has to be connected to Aviator. PRs the repo's [filters](../../verify/reference/configuration-reference.md#per-repo-filters) keep out, PRs from bots, and PRs whose author isn't connected get a finished check instead of a review (see [When no run starts](#when-no-run-starts)).
 
 Two reviews on one branch break step 2: the PR links to neither, and with auto-create on, Aviator creates a third review from the PR. Before submitting, check for an existing review with `aviator sessions --repo <owner/repo> --branch <branch>`, and keep the review link in the PR body.
 
@@ -81,11 +87,11 @@ Recommended settings:
 ☑ Require branches to be up to date before merging (optional)
 ```
 
-See [Configuring branch protection](../how-to-guides/configuring-branch-protection.md) for the step-by-step.
+See [Configuring branch protection](../../verify/how-to-guides/configuring-branch-protection.md) for the step-by-step.
 
 ### See also
 
-* [Configuring branch protection](../how-to-guides/configuring-branch-protection.md)
-* [Connect a repository](../how-to-guides/connect-a-repository.md)
-* [Understanding verification results](../how-to-guides/understanding-verification-results.md)
-* [Slack notifications](slack-notifications.md)
+* [Configuring branch protection](../../verify/how-to-guides/configuring-branch-protection.md)
+* [Connect a repository](../connect-a-repository.md)
+* [Understanding verification results](../../verify/how-to-guides/understanding-verification-results.md)
+* [Slack notifications](../../verify/reference/slack-notifications.md)
