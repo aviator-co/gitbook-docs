@@ -18,6 +18,8 @@ For how to read the results behind a notification, see [Understanding verificati
 
 Verify keeps **one thread per pull request**, in the PR author's DM with the Aviator app. The first notification posts the thread root; every later result posts as a reply, so the whole PR reads as one conversation.
 
+A [stacked review](../how-to-guides/verifying-a-stack.md) keeps one thread for the review. A run that checked several PRs names the review and each PR it checked, as in "Verify failed on r/123 (#101, #102, #103)".
+
 The root doubles as a **live status summary** — it re-renders after each result, and after any waive or removal, rather than waiting for the next run.
 
 {% hint style="info" %}

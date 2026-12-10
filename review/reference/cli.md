@@ -68,6 +68,7 @@ For on-premise installations, point the CLI at your instance with `AVIATOR_API_H
 | `aviator sessions` | List reviews in a repo, or find the one on a branch or PR. See [`aviator sessions`](#aviator-sessions).                                                       |
 | `aviator show`    | Show a review, its criteria, its latest verification, and its recent runs, e.g. `aviator show r/123`.                                                           |
 | `aviator results` | Show every verdict from a review's latest verification, or from an earlier run with `--run`.                                                                    |
+| `aviator verify add`, `aviator verify remove`, `aviator verify ready`, `aviator verify draft` | Group stacked PRs into one review. See [Stacked reviews](#stacked-reviews).                                                       |
 | `aviator edit`    | Update a review's intent, replace its acceptance criteria, or switch its preview config. See [`aviator edit`](#aviator-edit).                                                               |
 | `aviator dismiss` | Delete or waive acceptance criteria, or waive failing invariants, on a review. See [`aviator dismiss`](#aviator-dismiss).                                        |
 | `aviator scenarios` | Show what a verification run exercised and the evidence it captured. Defaults to the latest run.                                                              |
@@ -127,14 +128,40 @@ aviator verify \
 | `--scenario-guidance` | no | A note on how to verify the change, such as which seeded user to log in as. It's read until the review's first scenarios are written, and it can't be changed after. |
 | `--preview`        | no       | One of the repo's preview configs for the review's runs to use instead of the repo default. It sticks until changed. |
 | `--external-evidence` | no    | Creates the review as a draft that runs nothing until you submit evidence with `aviator evidence submit`. See [Submitting evidence from your own run](../../verify/how-to-guides/submitting-evidence-from-your-own-run.md). |
+| `--draft`          | no       | Creates a draft [stacked review](#stacked-reviews) that holds PRs and criteria and runs nothing until marked ready. `--working-branch` isn't needed. Can't be combined with `--external-evidence`. |
 
 The command prints the review URL and the number of criteria it recorded. When the workspace's verification is set to Automatic, the first verification run happens when the PR is marked ready for review. With Manual only, it happens when you start one with `aviator verify r/123`. With Off, the review still works but nothing runs.
 
-Each PR gets one review. Running `aviator verify` again for a branch that already has a review is refused with a `409 session-exists` error that names the existing review. Use [`aviator edit`](#aviator-edit) to change it, and [`aviator sessions`](#aviator-sessions) to find it. See [How a PR gets its review](github-integration.md#how-a-pr-gets-its-review).
+Each PR gets one review, and a review tracks one PR unless it's a [stacked review](#stacked-reviews). Running `aviator verify` again for a branch that already has a review is refused with a `409 session-exists` error that names the existing review. Use [`aviator edit`](#aviator-edit) to change it, and [`aviator sessions`](#aviator-sessions) to find it. See [How a PR gets its review](github-integration.md#how-a-pr-gets-its-review).
 
-For stacked PRs, submit once per PR, each with its own `--working-branch`, intent, and criteria, and pass the parent branch as `--target-branch`.
+For stacked PRs, either submit once per PR, each with its own `--working-branch`, intent, and criteria, with the parent branch as `--target-branch`, or group them into a [stacked review](#stacked-reviews).
 
 To start a verification run on an existing review, pass its ID: `aviator verify r/123`. If an equivalent run already exists for the current commit and criteria, you get that run back instead of a new one. `--force` starts a fresh full run anyway. `--evaluator-only` re-judges the evidence an earlier run collected instead of collecting it again. It's refused once criteria have been added or reworded, since those need a full run. `--regenerate-scenarios "<feedback>"` rewrites the review's scenarios before the run, with the feedback saying what the new ones should do differently. When verification is Off, it's refused with a `409 verification-off` error. The command prints the run's ID, and `aviator results r/123 --run <id>` follows that run even after a newer one starts.
+
+### Stacked reviews
+
+A stacked review holds up to 10 stacked PRs under one intent and one set of criteria, and runs on the top PR. See [Verifying a stack of PRs](../../verify/how-to-guides/verifying-a-stack.md).
+
+For example, to group PRs #101 and #102 into one review, then split #102 into its own review and move the first one back to draft:
+
+```bash
+aviator verify --draft --repo myorg/myrepo --intent "..." --criteria-file criteria.txt
+aviator verify add r/123 --pr 101 --pr 102 --criteria-file criteria.txt --expected-version 1
+aviator verify ready r/123
+aviator verify remove r/123 --pr 102 --criteria-file criteria.txt --expected-version 2
+aviator verify add --new --repo myorg/myrepo --pr 102 --intent "..." --criteria-file criteria-102.txt --from r/123
+aviator verify draft r/123
+```
+
+| Command | What it does |
+| ------- | ------------ |
+| `aviator verify add r/123` | Adds the `--pr` PRs to a draft or ready review. Adding to a ready review cancels a running verification and holds the PRs' checks until the next run. |
+| `aviator verify add --new` | Opens a new ready review from the `--pr` PRs, with `--repo`, `--intent` and criteria. `--from` links it to the review the PRs were removed from. |
+| `aviator verify remove r/123` | Removes the `--pr` PRs. The PRs left must still form one chain. A running verification is cancelled. |
+| `aviator verify ready r/123` | Marks a draft review ready. It starts no run. |
+| `aviator verify draft r/123` | Moves a ready review back to draft. A running verification finishes. |
+
+`add` and `remove` replace the review's full criteria list, like `aviator edit`. Pass `--criteria` or `--criteria-file` with the criteria for every PR the review will hold, and `--expected-version` from `aviator show`. Without `--intent`, the intent stays as it was. `--pr` is repeatable, in any order. Every command takes `--json`.
 
 ### `aviator edit`
 

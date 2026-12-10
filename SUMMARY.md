@@ -35,6 +35,7 @@
   * [Pricing and limits](verify/pricing-and-limits.md)
   * [Writing effective acceptance criteria](verify/how-to-guides/writing-effective-acceptance-criteria.md)
   * [Submitting evidence from your own run](verify/how-to-guides/submitting-evidence-from-your-own-run.md)
+  * [Verifying a stack of PRs](verify/how-to-guides/verifying-a-stack.md)
   * [Previews](verify/concepts/previews.md)
     * [Creating a preview](verify/how-to-guides/creating-a-preview.md)
     * [Managing previews](verify/how-to-guides/managing-previews.md)
