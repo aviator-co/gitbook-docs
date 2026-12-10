@@ -40,28 +40,25 @@ This is separate from the GitHub App you installed in step 2: the app gives Avia
 
 ### Run the setup command
 
-Pick Claude Code, Codex or Cursor and copy the command onboarding shows. Run it in your repository. It installs the Aviator CLI with Homebrew, runs `aviator init` to sign you in and install the agent hooks, and for Claude Code installs the Aviator plugin too. Onboarding marks the step done once you're signed in from your terminal.
+Pick Claude Code, Codex or Cursor and copy the command onboarding shows. Run it in your repository. It installs the Aviator CLI with Homebrew and runs `aviator init`, which signs you in and installs the agent hooks. Onboarding marks the step done once you're signed in from your terminal.
 
 For Claude Code the command looks like this:
 
 ```bash
 brew trust aviator-co/tap && \
   brew install aviator-co/tap/aviator && \
-  aviator init --scope local --agents=claude && \
-  claude plugin marketplace add aviator-co/agent-plugins && \
-  claude plugin install aviator@aviator-plugins
+  aviator init --scope local --agents=claude
 ```
 
-Codex and Cursor need one more step each, which onboarding lists:
+In Codex, also run `/hooks` and trust the Aviator hooks. Nothing fires until you do.
 
-* **Codex:** add the `verify-submit` skill from [aviator-co/agent-plugins](https://github.com/aviator-co/agent-plugins), then run `/hooks` in Codex and trust the Aviator hook.
-* **Cursor:** add the `aviator` plugin from the [aviator-co/agent-plugins](https://github.com/aviator-co/agent-plugins) marketplace in Cursor's plugin settings.
+That's all you need. Your agent may suggest installing the Aviator plugin, but it's optional. See [Claude Code](agents/claude-code.md), [Codex](agents/codex.md) or [Cursor](agents/cursor.md).
 
 Not on Homebrew, or something didn't work? See [Setting up your machine](setting-up-your-machine.md) and [Troubleshooting](troubleshooting.md).
 
 ## 4. Open your first review
 
-Go to a branch with work in progress or an open pull request. Restart your agent so it loads the skill. In Claude Code, `claude --continue` or `claude --from-pr <number>` brings back the session. Then paste the prompt onboarding gives you:
+Go to a branch with work in progress or an open pull request. Restart your agent so it picks up the hooks. In Claude Code, `claude --continue` or `claude --from-pr <number>` brings back the session. Then paste the prompt onboarding gives you:
 
 ```
 Use the verify-submit skill to submit this branch for review. Show me the intent and acceptance criteria before you submit.

@@ -64,7 +64,7 @@ Pick the agents your team uses. It writes the hook configuration into the reposi
 ### 4. Check that it works
 
 1. Make a small change in this repo with your coding agent.
-2. Let it open a pull request. The hooks should prompt it to run `/verify-submit` first. If they don't, run `/verify-submit` yourself.
+2. Let it open a pull request. The hooks should prompt it to submit the branch for review first. If they don't, ask it to.
 3. Open the review link the CLI prints. You should land on the review for this repo.
 4. Check that the pull request's description links to the review.
 

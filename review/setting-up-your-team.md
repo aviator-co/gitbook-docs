@@ -4,7 +4,7 @@ description: Turn on the agent hooks for everyone working in a repository.
 
 # Setting up your team
 
-Getting a team onto Aviator Review has two halves. Someone who can merge to the repository turns on agent hooks for everyone working in a given repository. Then each engineer connects their GitHub account and sets up the CLI and the Aviator skill on their own machine, which is covered in [Setting up your machine](setting-up-your-machine.md).
+Getting a team onto Aviator Review has two halves. Someone who can merge to the repository turns on agent hooks for everyone working in a given repository. Then each engineer connects their GitHub account and sets up the CLI on their own machine, which is covered in [Setting up your machine](setting-up-your-machine.md).
 
 This page is the first half.
 

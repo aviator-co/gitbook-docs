@@ -12,7 +12,6 @@ Intent is easiest to capture while the reasoning behind a change is still in the
 
 * The [Aviator CLI](cli.md)
 * Credentials: sign in with `aviator login`, or set an API token as `AVIATOR_API_TOKEN` or in `~/.config/aviator/config.yaml` — see [Authentication](cli.md#authentication)
-* The `/verify-submit` skill from the [Aviator agent plugins](https://github.com/aviator-co/agent-plugins)
 * A supported agent — Claude Code, Codex, or Cursor
 
 ### Run init
@@ -41,35 +40,29 @@ Use `team` to roll Aviator out to a team. Committing the files is what shares it
 
 Pick the agents your team actually uses. A `team` setup preselects all supported agents, since it can't detect what your teammates run. `self` and `local` preselect the ones it finds on this machine.
 
-Everyone the setup covers needs the CLI installed, their own credentials (`aviator login` or a personal API token), and the `/verify-submit` skill.
+Everyone the setup covers needs the CLI installed and their own credentials (`aviator login` or a personal API token).
 
 ### What the hooks do
 
 `init` adds three hook entries per agent, each calling back into the CLI.
 
-**`SessionStart`** runs `aviator hooks session-start`. It gives the agent a standing instruction: this repository uses Aviator Verify, capture the change's intent and acceptance criteria with `/verify-submit` before opening a pull request. This is the one doing the real work — session start is the only point that reaches the agent reliably ahead of a PR. If the skill isn't installed, the instruction also says how to get it for that agent. If no Aviator credentials are found, it tells the agent to ask you to run `aviator login`.
+**`SessionStart`** runs `aviator hooks session-start`. It gives the agent a standing instruction: this repository uses Aviator Verify, capture the change's intent and acceptance criteria with `/verify-submit` before opening a pull request. This is the one doing the real work — session start is the only point that reaches the agent reliably ahead of a PR. If the Aviator plugin isn't installed, the instruction says how to install it in that agent, and until then to run `aviator skill verify-submit`, which fetches the skill for the agent to follow. If no Aviator credentials are found, it tells the agent to ask you to run `aviator login`.
 
 **`PreToolUse`** runs `aviator hooks pre-tool-use`. It watches for PR-opening calls — `gh pr create`, `av pr`, `gt submit`, and the GitHub MCP server's `create_pull_request` tool — and injects a reminder when it sees one. Treat it as a backstop rather than a gate: Claude and Codex deliver this context alongside the tool result, so the agent usually reads it just after the PR command has run. Every other tool call passes through untouched.
 
 **`PostToolUse`** runs `aviator hooks post-tool-use`. After a shell command that commits or pushes, it reminds the agent to look up the branch's review with `aviator sessions` and keep its criteria in line with the code, or to run `/verify-submit` before opening a PR if there's no review yet. After a command that pulls up a PR to review (`gh pr checkout`, `gh pr diff`, `gh pr review`, `av adopt --remote`, `gt get`), it points the agent at that PR's [decisions](../decisions/working-with-decisions.md).
 
+Each reminder also tells an agent without the plugin to get the skill it names with [`aviator skill`](cli.md#aviator-skill).
+
 The hooks only inject text. None of them submits anything or blocks a tool call. `/verify-submit` is what reads the change, drafts the intent and acceptance criteria with you, and calls [`aviator verify`](cli.md#aviator-verify).
 
 ### Codex needs one extra step
 
-Codex won't fire a hook it hasn't been told to trust. After running `aviator init`, run `/hooks` inside Codex and trust the Aviator hook. Until you do, the configuration is in place but nothing fires.
+Codex won't fire a hook it hasn't been told to trust. After running `aviator init`, run `/hooks` inside Codex and trust the Aviator hook. Until you do, the configuration is in place but nothing fires. See [Codex](../agents/codex.md).
 
-### Cursor
+### Setup for each agent
 
-`aviator init --agents=cursor` writes Cursor's own `hooks.json`. The three hooks work the same way, on Cursor's `sessionStart`, `preToolUse` and `postToolUse` events, and watch Cursor's shell tool and the GitHub MCP server's `create_pull_request`.
-
-For the `/verify-submit` and decisions skills, install the `aviator` plugin from the `aviator-co/agent-plugins` marketplace in Cursor's plugin settings, or copy both skills into `.cursor/skills/`. If you also use Claude Code with the plugin installed, Cursor picks it up from there.
-
-Cursor also runs Claude Code's hooks. Where Cursor's own Aviator hooks are installed, the Claude Code ones stay quiet inside Cursor, so each reminder arrives once.
-
-Tested on Cursor 3.32 on macOS. Cursor versions without the generic `preToolUse` and `postToolUse` hook events only get the session-start instruction. Cursor on Windows runs hooks through PowerShell, which can't run them yet, so it gets no reminders.
-
-Each teammate needs an `aviator` CLI recent enough to know Cursor. With an older one, the session-start instruction says to run `brew upgrade aviator-co/tap/aviator`, and the other two hooks do nothing.
+[Claude Code](../agents/claude-code.md), [Codex](../agents/codex.md) and [Cursor](../agents/cursor.md) each have a page with the `init` command to run, what's different in that agent, and how to add the optional Aviator plugin.
 
 ### Non-interactive use
 

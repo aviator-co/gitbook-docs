@@ -75,6 +75,7 @@ For on-premise installations, point the CLI at your instance with `AVIATOR_API_H
 | `aviator evidence submit` | Submit scenarios and evidence from your own run of the change, on any review.                                           |
 | `aviator init`    | Set up your coding agents to capture intent before a PR. See [Agent hooks](agent-hooks.md).                                      |
 | `aviator hooks`   | Manage the hooks `init` installed — `aviator hooks install` adds them without prompts, `aviator hooks uninstall` removes them.                                                                                     |
+| `aviator skill`   | Point an agent without the Aviator plugin at one of its skills. See [`aviator skill`](#aviator-skill).                                                          |
 | `aviator decisions` | Read and record a review's [decisions](../decisions/README.md). See [`aviator decisions`](#aviator-decisions).                                            |
 | `aviator specbits` | Read and submit a review's [specbits](../specbits/README.md), and find the guidance that applies to a branch. See [`aviator specbits`](#aviator-specbits). |
 | `aviator invariants` | Manage your account's [invariants](../../verify/concepts/invariants.md).                                                                                               |
@@ -405,13 +406,23 @@ Manages your account's [invariants](../../verify/concepts/invariants.md). `list`
 
 See [Managing invariants with the CLI](../../verify/how-to-guides/managing-invariants-with-the-cli.md) for what makes a good invariant.
 
+### `aviator skill`
+
+Prints where one of the Aviator plugin's skills is, so an agent without the plugin can read it and follow it. The [agent hooks](agent-hooks.md) point agents at it, so you rarely run it yourself.
+
+```bash
+aviator skill verify-submit
+```
+
+It takes `verify-submit`, `decisions`, `specbits` or `verify-evidence`, also written the way the skills name each other, such as `/aviator:decisions`. It downloads the skills from [aviator-co/agent-plugins](https://github.com/aviator-co/agent-plugins) to your user cache folder, again only when they've changed, and uses the last download with a warning if GitHub can't be reached. The first run needs network access. It works before you sign in and outside a repository.
+
 ### Using the CLI from a coding agent
 
-You rarely type `aviator verify` by hand. The `/verify-submit` skill, from the [Aviator agent plugins](https://github.com/aviator-co/agent-plugins), reads the change, drafts the intent and acceptance criteria with you, and calls the CLI for you.
+You rarely type `aviator verify` by hand. The `/verify-submit` skill reads the change, drafts the intent and acceptance criteria with you, and calls the CLI for you. It comes with the Aviator plugin from [aviator-co/agent-plugins](https://github.com/aviator-co/agent-plugins), and an agent without the plugin gets it from [`aviator skill`](#aviator-skill).
 
 Run `aviator init` once per repo to have your agent remind you before a PR is opened. See [Agent hooks](agent-hooks.md).
 
-The `/aviator:decisions` skill, from the same plugin, records the decisions from your session with `aviator decisions apply`, and `/verify-submit` uses it to record them with the submission. See [Record decisions with /aviator:decisions](../decisions/recording-decisions.md).
+The `/aviator:decisions` skill records the decisions from your session with `aviator decisions apply`, and `/verify-submit` uses it to record them with the submission. See [Record decisions with /aviator:decisions](../decisions/recording-decisions.md).
 
 The `/aviator:specbits` skill writes a review's specbits and submits them with `aviator specbits submit` once you approve them. See [Add specbits to a review](../specbits/adding-specbits-to-a-review.md).
 

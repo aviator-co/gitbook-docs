@@ -4,8 +4,8 @@
 
 ### Before you start
 
-* Install the Aviator CLI (v0.0.41 or later) and the Aviator skill. See [Setting up your machine](../setting-up-your-machine.md).
-* The branch needs a review. Run `/verify-submit` first if it doesn't have one.
+* Install the Aviator CLI (v0.0.41 or later). See [Setting up your machine](../setting-up-your-machine.md).
+* The branch needs a review. Ask your agent to submit the branch for review first if it doesn't have one.
 * Push the branch. Links from a specbit into the PR's diff need the commit to be on GitHub.
 
 ### Run it
@@ -18,7 +18,7 @@ To run it yourself, in the agent session that did the work:
 /aviator:specbits
 ```
 
-You can also ask in plain words, such as "add a before and after to this review" or "does this PR need a diagram?".
+You can also ask in plain words, such as "add a before and after to this review" or "does this PR need a diagram?". Without the Aviator plugin, ask your agent to run `aviator skill specbits` and follow it.
 
 The skill then:
 
