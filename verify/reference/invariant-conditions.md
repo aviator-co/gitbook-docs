@@ -1,3 +1,7 @@
+---
+description: Limit an invariant to the files and changes it applies to.
+---
+
 # Invariant conditions
 
 Conditions decide which pull requests an [invariant](../concepts/invariants.md) is eligible for. Verify checks them against the pull request's changed file paths before the selector runs. An eligible invariant is only a candidate, and the selector still decides whether it applies to the change. An invariant with no conditions is eligible for every pull request.

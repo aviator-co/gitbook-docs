@@ -9,6 +9,191 @@ hidden: true
 
 {% updates format="full" %}
 
+{% update date="2026-12-07" %}
+## 2026.12.07-2-rc1
+
+frontend: `sha256:678cfe96f1e2e658d45d6579e1ac356eaaf520e10693537cd47021b00c1bf23e`
+
+mergeit: `sha256:7934296a0f49b762ff1f675f2b56f3fdbdd8a30226ddc36626bffb6fdec9f824`
+
+**General**
+
+* Fixed an "Issuer (iss) must be a string" error when adding an alternative GitHub app in workspace settings
+{% endupdate %}
+
+{% update date="2026-12-04" %}
+## 2026.12.04-3-rc1
+
+frontend: `sha256:f7179b7d919d7951445a123cce02c7d9918de7ba4e3410a186af680b9e5f3e76`
+
+mergeit: `sha256:3f0a113e762fff95281ab659da09e57ac1e450f2980df075cce66a828712e154`
+
+**MergeQueue**
+
+* REST API `queue` and `update` requests can now omit `affected_targets` to keep the PR's existing affected targets. [Read the docs](https://docs.aviator.co/mergequeue/concepts/affected-targets).
+* Faster responses from the queued pull requests API when the queue is deep
+* The stack status comment now lists only the PR's parents and the PRs stacked on it
+
+**General**
+
+* A web worker that hangs during startup is now replaced instead of timing out requests
+{% endupdate %}
+
+{% update date="2026-12-02" %}
+## 2026.12.02-3-rc1
+
+frontend: `sha256:b97b9718ecaf77675b973af94db64f5c944529e7e72bf630a9951fcc8ead178e`
+
+mergeit: `sha256:a679dad1681a76dbb0c1e189f4ca2cdeba28dc5098cf0b6c2e105c9de3e26712`
+
+{% hint style="warning" %}
+Aviator was not impacted by the nginx vulnerability CVE-2026-123007 ("nginx2shell"). As a precaution, this release includes the patched nginx package, and images now pick up OS security updates on every release.
+{% endhint %}
+
+{% hint style="info" %}
+Flaky test detection and quarantine is now in early access. Reach out to us if you'd like to try it.
+{% endhint %}
+
+**MergeQueue**
+
+* A failed emergency merge now resets only the draft PRs that depend on it instead of the whole queue
+* An emergency merge that fails on a merge conflict no longer retries indefinitely
+* A merge GitHub refuses with a rate limit is now retried instead of blocking the PR
+* When the fast-forward merge fallback fails, the PR is now blocked with GitHub's error instead of being retried on every pass
+* In parallel mode, the top draft PR's CI status is now validated against the target branch's required checks instead of the default branch's
+* Fewer GitHub API calls when syncing CI status for the draft PRs at the top of the queue
+* New `MQ_ROTATE_GITHUB_APPS` environment variable spreads GitHub API requests across all configured GitHub apps to avoid rate limits
+* Queues using affected targets can now create draft PRs concurrently instead of one at a time, capped per repository by the new `MQ_MAX_PARALLEL_DRAFTS` environment variable (default 4). This requires a feature flag, reach out to us for details
+* PRs that GitHub has already closed or merged are now reconciled as closed or merged in Aviator
+* Stack auto-detection now ignores closed and already-merged PRs when inferring a stack parent
+* Queues paused through a base branch pattern now show as paused in the pause dialog
+* The status comment's queue position now links to the PR page, and in parallel mode names the draft PR testing it
+* Slack queued notifications now show the PR's position in the queue
+
+**FlexReview**
+
+* FlexReview checks now complete as neutral when a PR merges before its approvals are complete
+* Reopening a PR re-runs its FlexReview checks
+
+**Inbox**
+
+* The Slack Home tab now shows your Inbox with review requests, returned and approved PRs, and counts of waiting and queued PRs
+* Snooze a PR from the Slack Home tab for a day or a week
+* The Slack Home tab prompts you to connect your Aviator and GitHub accounts when they aren't linked
+* Author filters now suggest recent PR authors, with search
+* Closed and merged PRs no longer show as needing your attention, and regain it when reopened
+* PR numbers now link to GitHub
+
+**General**
+
+* A misconfigured SAML identity provider now shows an error message instead of a server error
+* Tokens belonging to deleted users no longer authenticate
+* Removed the Aviator MCP server and OAuth dynamic client registration
+* Database migrations now retry when waiting on a lock instead of stalling the application during an upgrade
+{% endupdate %}
+
+{% update date="2026-11-17" %}
+## 2026.11.17-2-rc1
+
+frontend: `sha256:41dfdbebff7ece31ce9e421b2ffce619769f9bc132c01d2fcda8ddc99ba5a56a`
+
+mergeit: `sha256:00368c49f4df6fb82019538725dfb8ec4779c8ba26657c7e442738c8d9b916b9`
+
+**MergeQueue**
+
+* New `parallel_mode.batch_wait_when_idle` option applies `batch_max_wait_minutes` even when the queue is idle, so the first queued PR can wait for a fuller batch instead of being tested right away
+* MergeQueue Slack notifications now go to the person who queued the PR as well as the author
+
+**Runbooks**
+
+* The Anthropic Key settings page is now called AI Provider, and the old link redirects to it
+{% endupdate %}
+
+{% update date="2026-11-12" %}
+## 2026.11.12-3-rc1
+
+frontend: `sha256:57df128f55ad788d1dd43ff4f2adf4e3f3f9092221dcb8ff66814b82ab1ecc4e`
+
+mergeit: `sha256:767a0db43cccdd71e4ae7096cfa0d390ba8b07d4ab1851fbab6a02fe96d1531a`
+
+**MergeQueue**
+
+* New `merge_mode.parallel_mode.use_single_draft_for_stack` option validates a stack with one draft PR built from its top PR, while `use_separate_commits_for_stack` still lands one commit per PR
+* A push to any PR in a queued stack fails the entire stack
+* A batch that conflicts on the previous draft PR is now rebuilt from the latest target branch before the conflict is reported
+* A PR that merges while a draft PR is being built is now included in that draft PR instead of skipped
+* PRs whose branch update GitHub keeps rejecting over a stale head are now dequeued after 30 minutes instead of retried indefinitely
+* A diff too large for GitHub to generate is treated as "not up to date" instead of failing
+* The skip-line reset now fires right away instead of waiting for a queue event
+* New `GET /api/v1/pull_request/bisection` API reports whether a PR is being bisected, with the failing draft PR and its failed checks
+* Every PR in a merged stack now shows as merged in the activity feed and timeline
+* The analytics date range is now capped at 5 years
+
+**Runbooks**
+
+* Cloning a large repository into a Runbook sandbox now has more time before it times out
+
+**FlexReview**
+
+* When GitHub refuses an assigned reviewer, the retry now picks a different reviewer, and a failed retry is reported on the PR
+* PRs whose diff is too large to fetch from GitHub now skip reviewer assignment instead of failing
+* FlexReview Slack channel messages now get a :octagonal_sign: reaction when the PR is closed without merging, and draft PR approvals now consistently get the approval reaction
+
+**Releases**
+
+* Cherry-picks onto a release candidate that is waiting on its resolution PR are now rejected up front
+* Releases created through the API now sort correctly in the changelog
+{% endupdate %}
+
+{% update date="2026-10-29" %}
+## 2026.10.29-2-rc1
+
+frontend: `sha256:616d573e49c9c90554a6f1ce4b1ad796dd8f080b9d532ffa07574fdf6fca7f59`
+
+mergeit: `sha256:6a146627fdc8a9350a6239c2254d1fd9b3d4ced1716c1d39a092c20df4b692a4`
+
+**MergeQueue**
+
+* `merge_mode.parallel_mode.use_optimistic_validation` now applies to stacks, which are decided by their top draft PR
+* New `merge_mode.parallel_mode.batch_by_identical_targets` option, when set to `false`, batches affected-target PRs in queue order instead of only grouping PRs with identical targets
+* `merge_mode.parallel_mode.draft_checks_started_timeout_mins` now measures a workflow run's wait for a runner from its last finished job
+* Creating a draft PR now retries GitHub's transient `Reference update failed` error instead of blocking the PR
+* With `merge_rules.require_skip_line_reason` set, the skip-line label is now removed with a comment pointing to `/aviator merge --skip-line=<reason>`
+* Co-authored-by trailers now use each commit's Git name and email, matching GitHub's squash and merge
+
+**Runbooks**
+
+* Marking a Runbook PR ready for review no longer re-requests reviews from people who already reviewed it
+
+**General**
+
+* Dark mode now covers every page
+* The Repos and Users settings pages now hide or report actions your role can't perform
+{% endupdate %}
+
+{% update date="2026-10-22" %}
+## 2026.10.22-2-rc1
+
+frontend: `sha256:6274d2e4597e2e0d855143dde2f5c81485b6cbf92e563bc6061c01b1d65ab485`
+
+mergeit: `sha256:25b0a9edcbdf5d6988cdbb448a9f7ba9c86ab4f1956a5506f63fc64f31501e6d`
+
+**MergeQueue**
+
+* New and newly saved configs now default `merge_mode.parallel_mode.use_optimistic_validation` to `false`. [Read the docs](https://docs.aviator.co/mergequeue/concepts/managing-flaky-tests-in-mergequeue).
+* Optimistic validation now considers every queued draft PR below the top, not just the nearest few
+* `merge_mode.parallel_mode.draft_checks_started_timeout_mins` now waits for required checks gated behind other jobs, and dequeues draft PRs whose GitHub Actions runs are stuck waiting for a runner
+* With `merge_mode.parallel_mode.update_before_requeue`, auto-requeue now proceeds even when GitHub refuses to update the PR's branch
+* Removing the queue label now checks dequeue permission before dequeuing the PR
+* New opt-in Slack channel notifications for instant merges and manual queue resets
+* A merge whose GitHub response is cut off is now rechecked instead of reported as failed
+* Applying a MergeQueue config is faster on repositories with many reported checks
+
+**General**
+
+* The frontend image now uses Node.js 24.22.1
+{% endupdate %}
+
 {% update date="2026-10-17" %}
 ## 2026.10.17-1-rc1
 

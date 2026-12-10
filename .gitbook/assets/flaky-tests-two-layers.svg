@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 400" role="img" aria-labelledby="title desc">
+  <title id="title">Flaky Tests and the merge queue's flaky retry</title>
+  <desc id="desc">Every CI build uploads JUnit reports with aviator-ci. Flaky Tests keeps each test's history, marks tests flaky or broken, and answers CI with the quarantined tests so the build can pass. When a check fails on a merge queue draft, AI reads the failure and judges on the first attempt, with no history, whether a rerun would pass. When one test failed, its verdict marks that test flaky at once, and a pass on the rerun confirms it.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#a3a3a3"/>
+    </marker>
+    <marker id="arrow-y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffd000"/>
+    </marker>
+    <style>
+      .surface { fill: #0f0f15; }
+      .card    { fill: #16161c; stroke: #2c2c35; stroke-width: 1; }
+      .accent  { fill: #16161c; stroke: #ffd000; stroke-width: 1.5; }
+      .head    { font: 700 11px -apple-system, "Segoe UI", system-ui, sans-serif; letter-spacing: 0.15em; fill: #75757f; }
+      .ttl     { font: 600 15px -apple-system, "Segoe UI", system-ui, sans-serif; fill: #fafafa; }
+      .sub     { font: 400 12px -apple-system, "Segoe UI", system-ui, sans-serif; fill: #a3a3a3; }
+      .mono    { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #d0d0d8; }
+      .note    { font: 400 12px -apple-system, "Segoe UI", system-ui, sans-serif; fill: #ffd000; }
+      .rail    { stroke: #6a6a76; stroke-width: 1.5; fill: none; }
+      .link    { stroke: #ffd000; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <rect class="surface" x="0" y="0" width="1140" height="400" rx="14"/>
+
+  <!-- Lane 1: Flaky Tests, every build -->
+  <text class="head" x="32" y="40">FLAKY TESTS · EVERY BUILD: PULL REQUESTS, QUEUE DRAFTS, DEFAULT BRANCH</text>
+
+  <rect class="card" x="32" y="58" width="230" height="96" rx="10"/>
+  <text class="ttl" x="52" y="88">CI runs the tests</text>
+  <text class="mono" x="52" y="114">aviator-ci run --junit</text>
+  <text class="sub" x="52" y="136">uploads every report</text>
+
+  <rect class="card" x="306" y="58" width="250" height="96" rx="10"/>
+  <text class="ttl" x="326" y="88">Per-test history</text>
+  <text class="sub" x="326" y="114">passes, failures and retries,</text>
+  <text class="sub" x="326" y="134">grouped into collections</text>
+
+  <rect class="card" x="600" y="58" width="230" height="96" rx="10"/>
+  <text class="ttl" x="620" y="88">Flaky or broken</text>
+  <text class="sub" x="620" y="114">monitors weigh the</text>
+  <text class="sub" x="620" y="134">evidence for each test</text>
+
+  <rect class="accent" x="874" y="58" width="234" height="96" rx="10"/>
+  <text class="ttl" x="894" y="88">Quarantine</text>
+  <text class="sub" x="894" y="114">CI passes a build whose only</text>
+  <text class="sub" x="894" y="134">failures are quarantined</text>
+
+  <path class="rail" d="M 262 106 L 302 106" marker-end="url(#arrow)"/>
+  <path class="rail" d="M 556 106 L 596 106" marker-end="url(#arrow)"/>
+  <path class="rail" d="M 830 106 L 870 106" marker-end="url(#arrow)"/>
+
+  <!-- Lane 2: merge queue -->
+  <text class="head" x="32" y="232">MERGEQUEUE · QUEUE DRAFTS</text>
+
+  <rect class="card" x="32" y="250" width="230" height="96" rx="10"/>
+  <text class="ttl" x="52" y="280">A check fails</text>
+  <text class="sub" x="52" y="306">on the queue's draft PR</text>
+
+  <rect class="accent" x="306" y="250" width="250" height="96" rx="10"/>
+  <text class="ttl" x="326" y="280">Detect flakiness with AI</text>
+  <text class="sub" x="326" y="306">reads the failure on the first attempt,</text>
+  <text class="note" x="326" y="326">no flaky history needed</text>
+
+  <rect class="card" x="600" y="250" width="230" height="96" rx="10"/>
+  <text class="ttl" x="620" y="280">Rerun the check</text>
+  <text class="sub" x="620" y="306">and keep the PR queued</text>
+
+  <path class="rail" d="M 262 298 L 302 298" marker-end="url(#arrow)"/>
+  <path class="rail" d="M 556 298 L 596 298" marker-end="url(#arrow)"/>
+
+  <!-- The link between them -->
+    <path class="link" d="M 715 250 L 715 158" marker-end="url(#arrow-y)"/>
+  <text class="note" x="728" y="200">the verdict marks the failed test flaky now;</text>
+  <text class="note" x="728" y="218">a pass on the rerun confirms it</text>
+</svg>

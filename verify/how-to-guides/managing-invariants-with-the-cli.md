@@ -1,6 +1,10 @@
+---
+description: Create, edit and review invariants from the aviator CLI.
+---
+
 # Managing invariants with the CLI
 
-You can review and manage your account's [invariants](../concepts/invariants.md) from the terminal with the [`aviator` CLI](../reference/cli.md). This guide covers what makes an invariant worth keeping, then the commands.
+You can review and manage your account's [invariants](../concepts/invariants.md) from the terminal with the [`aviator` CLI](../../review/reference/cli.md). This guide covers what makes an invariant worth keeping, then the commands.
 
 ### What makes a good invariant
 
@@ -9,6 +13,7 @@ An invariant is a rule an LLM checks against what a pull request changed. Good o
 * **One rule per invariant.**
 * **Put scope in [conditions](../reference/invariant-conditions.md)**, not the body. An invariant is only considered for pull requests that change a file matching its conditions.
 * **Carve out recurring exceptions, [waive](../concepts/invariants.md#waivers) rare ones.** Only name an exception in the body if it keeps coming up.
+* **Word it so two readers agree.** See [Writing a good invariant](../concepts/invariants.md#writing-a-good-invariant).
 
 Verify picks which in-scope invariants apply by comparing each one's title, category, reason, and body to the change's spec and plan, so make the rule's subject clear in its title and body.
 
@@ -18,7 +23,7 @@ Listing invariants and owner teams works with any API token. Creating or changin
 
 | Command                                          | What it does                                                                                         |
 | ------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
-| `aviator invariants list`                        | List invariants, newest first. Filter with `--status`, `--repo`, `--source`, `--owner-team`, and `--ids`. |
+| `aviator invariants list`                        | List invariants, newest first. Filter with `--status`, `--repo`, `--source`, `--owner-team`, `--unowned`, and `--ids`. |
 | `aviator invariants categories`                  | List the category slugs that `create` and `edit` accept.                                            |
 | `aviator invariants owner-teams`                 | List the teams that can own invariants, with how many each owns.                                     |
 | `aviator invariants create`                      | Create an invariant. Needs `--title`, `--category`, and `--body` or `--body-file`.                  |
@@ -27,7 +32,7 @@ Listing invariants and owner teams works with any API token. Creating or changin
 | `aviator invariants reject <id>...`              | Stop applying invariants but keep them on record.                                                    |
 | `aviator invariants set-status <status> <id>...` | Set any status, for example to restore a rejected invariant to `pending`.                           |
 | `aviator invariants set-owner <team> <id>...`    | Change the [owner team](../concepts/invariants.md#owner-teams) of one or more invariants.            |
-| `aviator invariants delete <id>`                 | Delete an invariant permanently.                                                                     |
+| `aviator invariants delete <id>`                 | Remove an invariant by setting it to `rejected`. `set-status pending <id>` restores it.              |
 
 An invariant's status is `pending` (proposed, not applied), `active` (applied), or `rejected` (not applied, kept on record). An active invariant can also be turned off with `edit --disable`, which `list` shows as `active (disabled)`.
 
@@ -65,13 +70,48 @@ To move invariants to the team that should own them, list what a team owns, then
 ```bash
 aviator invariants owner-teams
 aviator invariants list --owner-team acme/platform
+aviator invariants list --unowned
 aviator invariants set-owner acme/payments 42 57 61
 ```
 
-`set-owner default 42` removes the invariant's owner team so the default owner team applies, or leaves it unowned if there's no default. You need to be able to edit every invariant you pass, or none of them change.
+Things to know:
+
+* `set-owner` replaces all of an invariant's owner teams with one. To set several, use `edit` and repeat `--owner-team`.
+* `set-owner default 42` removes the invariant's owner teams so the default owner team applies, or leaves it unowned if there's no default.
+* The default owner team's count and `--owner-team` results include the invariants that fall back to it.
+* You need to be able to edit every invariant you pass to `set-owner`, or none of them change.
+
+### Seeing how invariants perform
+
+These commands show which invariants apply, which fail, which get waived, and on which reviews. They work with any API token.
+
+| Command                           | What it shows                                                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `aviator invariants insights`     | Active invariants ranked by times applied, failure rate, and waivers, plus the ones never applied.            |
+| `aviator invariants list --usage` | Applied, failed, failure rate, and waived counts on each row. Sort with `--sort`, or pass `--never-applied`.  |
+| `aviator invariants show <id>`    | One invariant's usage, by version and with `--by-repo` by repository, and its latest waivers.                 |
+| `aviator invariants reviews <id>` | The reviews an invariant applied to and its outcome on each. Filter with `--outcome` and `--repo`.            |
+| `aviator invariants waivers`      | Waivers across the account, newest first. Filter with `--invariant`, `--user`, `--category`, and `--repo`.    |
+
+```bash
+aviator invariants insights --since 7d
+aviator invariants show 42 --by-repo
+aviator invariants reviews 42 --outcome fail
+aviator invariants waivers --invariant 42
+```
+
+Things to know:
+
+* Counts are per review (`r/N`), not per verification run or pull request.
+* A review counts as failed if any of its runs failed the invariant. `reviews` shows where each review ended up, so a `warn` or `waived` review may or may not have failed on an earlier run.
+* In `show`, the `Waived` count on the usage line includes only waivers on reviews that failed. `Waived as` and the waiver list include every waiver, so they can show more.
+* `insights` covers the last 30 days. Change that with `--since 7d`, `--since 2026-09-01`, or `--since all`. The other commands count all time.
+* `list --usage` and `insights` cover active invariants unless you pass `--status`.
+* A [waiver](../concepts/invariants.md#waivers) is made with [`aviator dismiss`](../../review/reference/cli.md#aviator-dismiss) or from the review in Aviator.
+* `--json` on any of these gives the full response.
 
 ### See also
 
 * [Invariant conditions](../reference/invariant-conditions.md): exact glob and language matching rules
 * [Concepts: Invariants](../concepts/invariants.md): sources, categories, and waivers
-* [Aviator CLI](../reference/cli.md): install and authentication
+* [Aviator CLI](../../review/reference/cli.md): install and authentication

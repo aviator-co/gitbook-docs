@@ -1,3 +1,7 @@
+---
+description: The running environment Verify tests your change in, and when you need one.
+---
+
 # Previews
 
 A **preview** is an ephemeral environment Verify builds on demand and runs scenarios against. It's how Verify makes behavioral claims real — every "the endpoint returns X" criterion needs the code to actually run somewhere, and the preview is that somewhere.
@@ -12,14 +16,16 @@ Previews are optional. Verify works on day one with code-scan alone — without 
 
 A preview unlocks **runtime verification**: behavioral criteria like "the endpoint returns 429" or "the modal closes on submit" need the code to actually run, and that requires a preview. Most teams get going with code-scan and add a preview when their criterion list starts asking about behavior the diff alone can't answer.
 
+There is a third option for a change you can run but Aviator can't: run it yourself and submit what you saw. Verify then judges your evidence instead of collecting its own. See [Submitting evidence from your own run](../how-to-guides/submitting-evidence-from-your-own-run.md).
+
 ### Lifecycle
 
 <figure><img src="../../.gitbook/assets/verify-preview-lifecycle.svg" alt="Preview lifecycle: define, build, boot, use, teardown"><figcaption><p>A preview moves through five phases</p></figcaption></figure>
 
 | Phase        | What happens                                                                                |
 | ------------ | ------------------------------------------------------------------------------------------- |
-| **Define**   | The preview is configured in the Verify settings in the Aviator dashboard (**Verify → Settings → Verify**, with the repo selected). |
-| **Build**    | Aviator boots a container from the cached image and prepares the environment.                |
+| **Define**   | The preview is configured in the Verify settings in the Aviator dashboard (**Settings → Verify**, with the repo selected), or in `.aviator/verify.yml`. |
+| **Build**    | Aviator boots a sandbox from the preview's image and prepares the environment.               |
 | **Boot**     | The setup script runs. The declared port becomes reachable.                                  |
 | **Use**      | Scenarios execute against the preview. Reviewers can also open it from the UI.               |
 | **Teardown** | When the branch moves to a new commit (or the preview is stopped), the optional teardown script runs and the container is destroyed. |
@@ -37,7 +43,7 @@ A preview is composed of inputs from three places: a preview image, your secret 
 
 <figure><img src="../../.gitbook/assets/verify-preview-anatomy.svg" alt="Preview anatomy: inputs, the preview container, and what consumes it"><figcaption><p>Where each piece of a preview comes from, and what uses it</p></figcaption></figure>
 
-* **Image** — a preview image registered with Aviator for your account. Aviator caches the image locally and boots containers from it. Register images through **Settings → Sandbox** in the Aviator UI.
+* **Image** — a custom template registered for your account under **Settings → Sandbox**, or a Dockerfile in the repo that Aviator builds.
 * **Secrets** — runtime secrets (DB passwords, API keys) referenced by name from the account secret store and injected as environment variables when the container boots.
 * **Setup script** — optional. Runs after the container starts and before the port is marked ready. Used for migrations, seeding, warm-up.
 * **Teardown script** — optional. Runs before destruction to release external resources.
@@ -53,12 +59,14 @@ The split of responsibility:
 
 | Your CI does                                                           | Aviator does                                                                    |
 | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Builds and deploys the environment for the pull request                | Correlates the registration to the verification session for that PR or branch    |
+| Builds and deploys the environment for the pull request                | Correlates the registration to the review for that PR or branch    |
 | Registers its URL (and the commit it's running) with Aviator           | Waits for a registration when a run needs one                                    |
 | Destroys the environment on its own schedule                           | Drives the app at the registered URL and records the evidence                    |
 | Optionally deregisters early when it tears the environment down        | Stops using the registration at its expiry                                       |
 
 Aviator never builds or tears down an externally hosted preview, and never holds infrastructure credentials for it — the environment is already running by the time Aviator sees it.
+
+**Registered on every push, or built on request.** The table above is the simplest arrangement: CI deploys and registers on every push, and Aviator finds a registration waiting. When a deploy is expensive, or environments come from a small pool, an endpoint preview can instead carry a `provision` block: Aviator sends your system a `preview_provision` event when a verification run needs a preview of a commit and nothing is registered for it, and a `preview_done` event when nothing will drive that preview any more. Your system builds on the first, registers as usual, and reclaims on the second. The event reaches you as a GitHub Actions `workflow_dispatch` or as a signed webhook. The environment is still yours; only the trigger moves. See [Provisioning a preview on request](../how-to-guides/provisioning-a-preview-on-request.md).
 
 **Waiting, then degrading.** Verification and the deploy pipeline run on their own clocks, so a run that needs the preview waits for one to be registered, up to a configured timeout. If the registration arrives in time, scenarios run against it. If it doesn't, verification still completes on code analysis alone — a degraded result rather than a failure — and a registration that lands afterwards starts a follow-up verification automatically. A registration also has to match the commit being verified: one built from a stale commit never drives the run.
 
@@ -70,7 +78,9 @@ Aviator never builds or tears down an externally hosted preview, and never holds
 | The service boots from an image plus a setup script                     | The environment needs infrastructure Aviator can't host — managed data stores, private networks, a multi-service topology |
 | You want previews with no CI work at all                                | You want verification to run against the same environment your team already reviews |
 
-See [Registering an external preview](../how-to-guides/registering-an-external-preview.md) for the registration call and its semantics.
+Within endpoint, register on every push when deploys are cheap and already happen per PR; add `provision` when they aren't — a shared staging slot, a VM pool, a managed database that can't be cloned per push — so an environment is built only for a verification that needs one.
+
+See [Registering an external preview](../how-to-guides/registering-an-external-preview.md) for the registration call and its semantics, and [Provisioning a preview on request](../how-to-guides/provisioning-a-preview-on-request.md) for the event round trip.
 
 ### Multiple previews per repo
 
@@ -79,11 +89,11 @@ A repo can have more than one preview configured. Common patterns:
 | Pattern                        | Why                                                                                   |
 | ------------------------------ | ------------------------------------------------------------------------------------- |
 | **`default`** only             | Single API or service. One image, one set of secrets.                                 |
-| **`default` + `mirror`**       | The mirror preview points at a more production-like configuration — bigger seed data, real third-party sandboxes. Used by scenarios that need higher fidelity. |
-| **`api` + `worker` + `db`**    | Multi-service apps. Each scenario picks the preview that matches the code it touches. |
-| **`light` + `heavy`**          | Light boots fast and is used by most scenarios. Heavy boots slow but covers integration tests that need full setup. |
+| **`default` + `mirror`**       | The mirror preview points at a more production-like configuration — bigger seed data, real third-party sandboxes. Used by reviews that need higher fidelity. |
+| **`api` + `worker` + `db`**    | Multi-service apps. Each review uses the preview that matches the code it touches. |
+| **`light` + `heavy`**          | Light boots fast and is used by most reviews. Heavy boots slow but covers changes that need full setup. |
 
-Scenarios target a preview by name. If no name is set, scenarios run against `default`.
+All of a review's runs use one preview. Pick it with `aviator verify --preview <name>` or `aviator edit r/<n> --preview <name>`. Without a pick, the first run uses the first preview in the list that can run, and the review keeps it.
 
 ### When previews are used
 
@@ -93,9 +103,9 @@ This matters for cost: previews are the expensive part of verification. The clas
 
 ### Reviewer access
 
-The review document exposes a per-run "Open preview" link. Clicking it gives the reviewer access to the same ephemeral container the scenarios ran against — same data, same configuration, same code under test.
+While a preview is up, the **Preview** section beside the review shows an **Open live preview** link. Clicking it gives the reviewer access to the same ephemeral container the scenarios ran against — same data, same configuration, same code under test.
 
-The link expires when the sandbox times out and the preview is torn down. The window is controlled by **Sandbox Timeout (minutes)** under **Verify → Settings → Sandbox** (default 60, up to 240). If reviewers routinely need longer sessions, raise that setting; a preview that has already been torn down can be launched again from the review document.
+The link expires when the sandbox times out and the preview is torn down. The window is controlled by **Sandbox Timeout (minutes)** under **Verify → Settings → Sandbox** (default 60, up to 240). If reviewers routinely need longer sessions, raise that setting; a preview that has already been torn down can be launched again with **Launch Preview** on the review page.
 
 ### Previews vs. CI environments
 
@@ -116,3 +126,4 @@ Previews look like CI environments but they're not the same thing:
 * [Managing previews](../how-to-guides/managing-previews.md) — bake vs. setup, refresh, cleanup
 * [Seed data for previews](../how-to-guides/seed-data-for-previews.md) — fixtures and deterministic state
 * [Registering an external preview](../how-to-guides/registering-an-external-preview.md) — using an environment your CI deploys
+* [Provisioning a preview on request](../how-to-guides/provisioning-a-preview-on-request.md) — having Aviator ask for one when a run needs it

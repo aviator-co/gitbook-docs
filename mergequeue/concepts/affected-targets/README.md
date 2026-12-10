@@ -81,6 +81,8 @@ There are two separate `action` for this API: `update` and `queue`. If you use `
 
 Alternatively, you can submit this as a `queue` action when the PR is ready to be queued. In that case, the information is submitted to the Aviator MergeQueue while queueing the PR in the same step.
 
+`affected_targets` is optional. A `queue` or `update` request that omits it leaves the PR's affected targets as last sent, so a PR can be queued without resending them. Sending `affected_targets` replaces them, and an empty list `[]` clears them. A PR queued before any affected targets are sent waits in the queue as missing affected targets until they arrive.
+
 {% hint style="info" %}
 If using the `update` API, you should call this GitHub action every time a new commit is added to the PR.
 {% endhint %}

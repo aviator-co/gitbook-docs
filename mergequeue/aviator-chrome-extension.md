@@ -66,11 +66,11 @@ If you need, there is an option to show the original GitHub merge button.
 
 ### Verify
 
-If the pull request has a [Verify](../verify/README.md) verification run, the extension adds a **Verify** tab to the PR's tab row, next to Files changed. The tab is a live view of the review document: the run's outcome, the verified commit, and every acceptance criterion and invariant with its verdict and failure reason. A counter on the tab shows how many rows still block the merge.
+If the pull request has a [Verify](../verify/README.md) verification run, the extension adds a **Verify** tab to the PR's tab row, next to Files changed. The tab is a live view of the review: the run's outcome, the verified commit, the review's decisions, and every acceptance criterion and invariant with its verdict and failure reason. A counter on the tab shows how many rows still block the merge.
 
 <figure><img src="../.gitbook/assets/verify-tab-pull-request.png" alt="The Verify tab selected on a GitHub pull request, showing the run outcome, passing acceptance criteria, a failing invariant and a waived one"><figcaption><p>The Verify tab on a pull request</p></figcaption></figure>
 
-From the tab you can rerun verification, waive a failing invariant with a category and reason, and remove an acceptance criterion you don't want verified. A pull request with no verification run gets no tab.
+From the tab you can rerun verification, waive a failing criterion or invariant with a category and reason, and remove a failing acceptance criterion you don't want verified. A pull request with no verification run gets no tab, so neither does a review with verification off.
 
 See [Review verification on the pull request](../verify/how-to-guides/verify-on-github.md) for the walkthrough.
 

@@ -22,7 +22,7 @@ When a CI run fails in one of those parallel build draft PRs, that failing a PR 
 If your test is flaky, this queue reset happens frequently. This slows down the entire queue and affects the efficacy of the team.
 
 {% hint style="info" %}
-This page covers optimistic validation, which waits on later batches without reading the failure. [Flaky test management](flaky-test-management.md) (beta) goes further: it reads the failure, reruns the ones that would pass on a retry, and stops those failures counting against the depth configured here.
+This page covers optimistic validation, which waits on later batches without reading the failure. [Retrying flaky failures in the queue](flaky-test-management.md) (beta) goes further: it reads the failure, reruns the ones that would pass on a retry, and stops those failures counting against the depth configured here.
 {% endhint %}
 
 ## Optimistic validation
@@ -35,9 +35,9 @@ Continue from the example above. When a CI run for `Draft PR #3` fails, without 
 
 There are two settings to configure optimistic validation. Both are specified within the parallel mode section of the configuration.
 
-`use_optimistic_validation` - boolean. When the top draft PR hasn't passed (still running, or failed), Aviator checks the draft PRs below it, and if any of them has passed, it treats the top as passing and merges it. Defaults to `true`.
+`use_optimistic_validation` - boolean. When the top draft PR hasn't passed (still running, or failed), Aviator checks the draft PRs below it, and if any of them has passed, it treats the top as passing and merges it. Defaults to `false`.
 
-`optimistic_validation_failure_depth` - integer, default `1`. How many failed draft PRs, counting the top one, Aviator waits for before dequeuing a failed top PR, as long as some draft PRs below it are still running. At `1`, a failed top PR is dequeued unless a draft PR below it has already passed. Requires `use_optimistic_validation` to be enabled.
+`optimistic_validation_failure_depth` - integer, default `1`. How many failed draft PRs, counting the top one, Aviator waits for before dequeuing a failed top PR, as long as one of the next `max(3, optimistic_validation_failure_depth)` draft PRs is still running. At `1`, a failed top PR is dequeued unless a draft PR below it has already passed. Requires `use_optimistic_validation` to be enabled.
 
 ```
 merge_rules:
