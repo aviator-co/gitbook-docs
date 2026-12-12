@@ -368,7 +368,7 @@ aviator runbook \
 
 ### `aviator invariants`
 
-Manages your account's [invariants](../../verify/concepts/invariants.md). `list`, `categories`, `owner-teams`, `insights`, `show`, `reviews`, and `waivers` work with any API token. The other subcommands need a user signed in with `aviator login` or a personal access token: anyone can `create`, and the rest need a maintainer, an admin, or a member of the invariant's [owner team](../../verify/concepts/invariants.md#owner-teams). Every subcommand takes `--json` to print the result as JSON.
+Manages your account's [invariants](../../verify/concepts/invariants.md). `list`, `categories`, `owner-teams`, `insights`, `show`, `reviews`, and `waivers` work with any API token. The other subcommands need a user signed in with `aviator login` or a personal access token: anyone can `create`, and the rest need a maintainer, an admin, or a direct member of the invariant's [owner team](../../verify/concepts/invariants.md#owner-teams). Every subcommand takes `--json` to print the result as JSON.
 
 | Subcommand                    | What it does                                                                                    |
 | ----------------------------- | ----------------------------------------------------------------------------------------------- |
@@ -379,13 +379,13 @@ Manages your account's [invariants](../../verify/concepts/invariants.md). `list`
 | `approve <id>...`             | Set invariants to `active`.                                                                     |
 | `reject <id>...`              | Set invariants to `rejected`. They stop applying but stay on record.                            |
 | `set-status <status> <id>...` | Set invariants to `pending`, `active`, or `rejected`.                                           |
-| `delete <id>`                 | Delete an invariant permanently.                                                                |
+| `delete <id>`                 | Set an invariant to `rejected`. `set-status pending <id>` restores it.                          |
 | `list --usage`                | Add applied, failed, failure rate, and waived counts to each row.                                |
 | `insights`                    | Rank active invariants by times applied, failure rate, and waivers, and list the never-applied ones. |
 | `show <id>`                   | One invariant with its usage, by version and optionally by repository, and its latest waivers.  |
 | `reviews <id>`                | The reviews an invariant applied to, with the outcome on each.                                   |
 | `waivers`                     | Waivers across the account, newest first.                                                        |
-| `owner-teams`                 | List the teams invariants can be owned by, with how many each owns.                              |
+| `owner-teams`                 | List the teams invariants can be owned by, with how many each owns. Takes `--limit` and `--page` like `list`. |
 | `set-owner <team\|default> <id>...` | Hand invariants to an owner team (`org/team-slug`), or `default` to fall back to the account's default owner team. |
 
 `list` flags:
@@ -396,6 +396,8 @@ Manages your account's [invariants](../../verify/concepts/invariants.md). `list`
 | `--repo`   | Only invariants that apply to this `owner/repo`, including account-wide ones.                                                |
 | `--source` | Comma-separated sources: `manual`, `ai_generated`, `ai_generated_docs`, `ai_generated_pr_comments`, `template`, `slack`, `github_comment`. |
 | `--ids`    | Comma-separated invariant IDs.                                                                                               |
+| `--owner-team` | Comma-separated `org/team-slug` teams. The default owner team includes the invariants that fall back to it.              |
+| `--unowned` | Only invariants with no owner team and no default to fall back to.                                                          |
 | `--limit`  | Invariants per page. Defaults to 20, up to 100.                                                                              |
 | `--page`   | Page number, starting at 1. The JSON response's `has_more` says whether another page exists.                                 |
 | `--usage`  | Add usage counts to each row, and show only active invariants unless `--status` is passed.                                   |
@@ -415,6 +417,8 @@ Manages your account's [invariants](../../verify/concepts/invariants.md). `list`
 | `--enable`                  | Turn an active invariant back on. Use `approve` for a pending one. `edit` only.                                             |
 | `--account-scoped`          | Apply the invariant to every repository. `edit` only.                                                                        |
 | `--no-conditions`           | Remove all conditions. `edit` only.                                                                                          |
+| `--owner-team`              | Set the owner team to this `org/team-slug`. Repeatable, and replaces the existing set. `edit` only.                          |
+| `--default-owner`           | Remove the owner teams so the default owner team applies. `edit` only.                                                       |
 
 `insights`, `show`, `reviews`, and `waivers` flags:
 
