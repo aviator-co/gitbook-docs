@@ -22,9 +22,9 @@ You can also ask in plain words, such as "add a before and after to this review"
 
 The skill then:
 
-1. **Reads the review.** The intent, the diff against the branch's parent, the decisions, and any specbits already there.
+1. **Reads the review.** The intent, the decisions, and any specbits already there.
 2. **Reads your team's guidance.** The [guidance files](specbit-guidance-files.md) that apply to the files the PR changes.
-3. **Decides whether anything helps.** It asks what about this change is hard to see from the intent, the diff, and the decisions. When the answer is nothing, it tells you so in a line and stops.
+3. **Decides what helps.** It asks what a reviewer would otherwise have to read the diff to find out. When the intent already says all of it, it tells you so in a line, with what it considered, and stops.
 4. **Shows you the drafts.** Each specbit's category and title, a line on what it clarifies, and the body or diagram source in full.
 5. **Submits on your yes.** Nothing is sent until you confirm.
 

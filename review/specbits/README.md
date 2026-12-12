@@ -1,6 +1,6 @@
 # Specbits
 
-A specbit is a small piece of a spec for one change: a short table, a few sentences, or a diagram that shows something about the change that's hard to see from the intent and the diff. A review's specbits appear in the **Overview** section of the review page, after the intent and before the diff.
+A specbit is a small piece of a spec for one change: a short table, a few sentences, or a diagram that shows what the change looks like, so a reviewer can understand it without reading the diff. A review's specbits appear in the **Overview** section of the review page, after the intent and before the diff.
 
 They're written by the author's coding agent and submitted once the author approves them. To add them to a review, see [Add specbits to a review](adding-specbits-to-a-review.md). To tell agents what your team wants to see, see [Write specbit guidance for your team](specbit-guidance-files.md).
 
@@ -19,7 +19,7 @@ A specbit is a good fit for:
 * New flags, limits, and other values a reader should know.
 * What the change exposes, trusts, or checks.
 
-It's a poor fit for anything the intent already says, anything one diff hunk shows in full, or a description of how the surrounding system already works. A review with no specbits is normal.
+It's a poor fit for anything the intent already says, or a description of how the surrounding system already works. A specbit can repeat what an acceptance criterion or a decision covers: the Overview is the first place a reviewer looks.
 
 Specbits sit next to a few similar things:
 
