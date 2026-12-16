@@ -72,7 +72,7 @@ _**Please review the following carefully, any mismatch here could result in unex
 
 Repository permissions
 
-<table><thead><tr><th width="364">Name</th><th>Access</th></tr></thead><tbody><tr><td>Administration</td><td>Read-only</td></tr><tr><td>Checks</td><td>Read and write</td></tr><tr><td>Commit statuses</td><td>Read-only</td></tr><tr><td>Contents</td><td>Read and write</td></tr><tr><td>Issues</td><td>Read and write</td></tr><tr><td>Metadata</td><td>Read-only</td></tr><tr><td>Pull requests</td><td>Read and write</td></tr><tr><td>Workflows</td><td>Read and write</td></tr></tbody></table>
+<table><thead><tr><th width="364">Name</th><th>Access</th></tr></thead><tbody><tr><td>Actions</td><td>Read and write</td></tr><tr><td>Administration</td><td>Read-only</td></tr><tr><td>Checks</td><td>Read and write</td></tr><tr><td>Commit statuses</td><td>Read-only</td></tr><tr><td>Contents</td><td>Read and write</td></tr><tr><td>Issues</td><td>Read and write</td></tr><tr><td>Metadata</td><td>Read-only</td></tr><tr><td>Pull requests</td><td>Read and write</td></tr><tr><td>Workflows</td><td>Read and write</td></tr></tbody></table>
 
 Organization permissions
 
@@ -98,13 +98,16 @@ Check the following
 * Pull request review thread
 * Push
 * Repository
+* Repository ruleset
 * Status
 * Team
 * Workflow run
 
 **Where can GitHub App be installed**: Any account
 
-After creating the GitHub app, you can add a logo. Find a copy of Aviator Logo in the attached assets.
+After creating the GitHub app, upload the Aviator logo so your team can recognize its pull requests and comments:
+
+<figure><img src="../../.gitbook/assets/aviator-logo.png" alt="Aviator logo" width="200"><figcaption></figcaption></figure>
 
 ### Step 2
 
