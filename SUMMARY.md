@@ -292,6 +292,7 @@
 
 * [Access Management](manage/access-management.md)
 * [GitHub App Permissions](manage/github-app-permissions.md)
+* [Using Multiple GitHub Apps](manage/multiple-github-apps.md)
 * [Security](manage/security/README.md)
   * [Aviator Agents Data Usage & Retention Policy](manage/security/aviator-agents-data-usage-and-retention-policy.md)
 * [On-Premise Installation](manage/on-premise-installation/README.md)
