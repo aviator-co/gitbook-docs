@@ -71,6 +71,7 @@ For on-premise installations, point the CLI at your instance with `AVIATOR_API_H
 | `aviator verify add`, `aviator verify remove`, `aviator verify ready`, `aviator verify draft` | Group stacked PRs into one review. See [Stacked reviews](#stacked-reviews).                                                       |
 | `aviator edit`    | Update a review's intent, replace its acceptance criteria, or switch its preview config. See [`aviator edit`](#aviator-edit).                                                               |
 | `aviator dismiss` | Delete or waive acceptance criteria, or waive failing invariants, on a review. See [`aviator dismiss`](#aviator-dismiss).                                        |
+| `aviator cancel`  | Cancel the verification run in progress on a review, e.g. `aviator cancel r/123`. |
 | `aviator scenarios` | Show what a verification run exercised and the evidence it captured. Defaults to the latest run.                                                              |
 | `aviator evidence` | Download one piece of evidence, such as a screenshot or a scenario's trace.                                                                                    |
 | `aviator evidence submit` | Submit scenarios and evidence from your own run of the change, on any review.                                           |
