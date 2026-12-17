@@ -34,6 +34,19 @@ aviator decisions list r/123 --status open
 aviator decisions show r/123 7
 ```
 
+### Find decisions across reviews
+
+To look across every review in your account, use the REST API. It lists decisions with the Decisions dashboard's filters, or searches them by meaning:
+
+```bash
+curl -G -H "Authorization: Bearer <aviator_token>" \
+  --data-urlencode "query=how we authenticate API tokens" \
+  --data-urlencode "path_prefix=src/auth/" \
+  https://api.aviator.co/api/v1/verify/decisions
+```
+
+Read a result's thread with `aviator decisions show r/<runbook_number> <id>`. See [REST API: Verify decisions](../../api/reference/json-api.md#verify-decisions) for every filter.
+
 ### If you're the reviewer
 
 Each row on the page shows who raised it, the title, the status, and when. Expand a row for the type, summary, resolution, and comments. A settled decision also shows who settled it.
