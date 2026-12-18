@@ -49,5 +49,6 @@ A review has limits, like criteria nobody wrote and calls nobody recorded. See [
 
 ## Next
 
+* [Reviewing with your agent](reviewing-with-your-agent.md)
 * [Commenting, approving and merging](commenting-approving-and-merging.md)
 * [Work with decisions](../decisions/working-with-decisions.md)

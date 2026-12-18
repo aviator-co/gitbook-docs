@@ -13,6 +13,7 @@
     * [Troubleshooting](review/troubleshooting.md)
   * [Reviewing](review/reviewing/README.md)
     * [Reading a review](review/reviewing/reading-a-review.md)
+    * [Reviewing with your agent](review/reviewing/reviewing-with-your-agent.md)
     * [Commenting, approving and merging](review/reviewing/commenting-approving-and-merging.md)
     * [Comments sync with GitHub](review/reviewing/comments-sync-with-github.md)
     * [Sharing a review](review/reviewing/sharing-a-review.md)

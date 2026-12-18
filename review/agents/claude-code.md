@@ -24,7 +24,7 @@ You don't need the plugin. Without it, the hooks have Claude run `aviator skill 
 
 The plugin adds:
 
-* Slash commands: `/verify-submit`, `/aviator:decisions`, `/aviator:specbits` and `/aviator:verify-evidence`.
+* Slash commands: `/verify-submit`, `/aviator:verify-review`, `/aviator:decisions`, `/aviator:specbits` and `/aviator:verify-evidence`.
 * Skills that load when you ask in plain words, such as "record the decisions on this PR".
 * Updates through Claude Code's plugin manager.
 

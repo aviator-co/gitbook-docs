@@ -18,7 +18,7 @@ aviator login
 
 Check that it works with `aviator decisions --help`.
 
-The decisions skill records the decisions from your agent session and reads them back in a review. The Aviator plugin adds it, as `/aviator:decisions` in Claude Code. Without the plugin, ask your agent to run `aviator skill decisions` and follow it. See [Record decisions with /aviator:decisions](recording-decisions.md), and [Claude Code](../agents/claude-code.md), [Codex](../agents/codex.md) or [Cursor](../agents/cursor.md) to add the plugin.
+The decisions skill records the decisions from your agent session and reads them back. The Aviator plugin adds it, as `/aviator:decisions` in Claude Code. Without the plugin, ask your agent to run `aviator skill decisions` and follow it. See [Record decisions with /aviator:decisions](recording-decisions.md), and [Claude Code](../agents/claude-code.md), [Codex](../agents/codex.md) or [Cursor](../agents/cursor.md) to add the plugin.
 
 To only read and comment on the review page, you just need to sign in to Aviator. See [Setting up your machine](../setting-up-your-machine.md) for the full setup.
 
@@ -59,7 +59,7 @@ To respond:
 
 Your comments on the page are credited to you as a person. No one is notified, so tell the author when you've reopened something.
 
-Your agent can read them too. Ask "what's been decided on this PR?", and `/aviator:decisions` checks the settled decisions against the code, then tells you which are open and which it would dispute. It shows you anything it would record first, and its entries are credited as `review_agent`.
+Your agent can read them too. Ask "what's been decided on this PR?" to see them, or have it review the PR: it checks the settled decisions against the code, then tells you which are open and which it would dispute. It shows you anything it would record first, and its entries are credited as `review_agent`. See [Reviewing with your agent](../reviewing/reviewing-with-your-agent.md).
 
 ### If you're the author
 

@@ -26,7 +26,7 @@ Tested on Cursor 3.32 on macOS. Cursor versions without the generic `preToolUse`
 
 You don't need the plugin. Without it, the hooks have Cursor run `aviator skill verify-submit` and follow the skill it prints, and Cursor may suggest installing the plugin at the start of a chat. On Windows, where the hooks can't run, install the plugin.
 
-The plugin adds slash commands: `/verify-submit`, `/decisions`, `/specbits` and `/verify-evidence`.
+The plugin adds slash commands: `/verify-submit`, `/verify-review`, `/decisions`, `/specbits` and `/verify-evidence`.
 
 To install it, open **Customize**, go to **Plugins**, click **Add**, choose **From GitHub Repository** and enter `https://github.com/aviator-co/agent-plugins`. Then install **aviator**.
 
