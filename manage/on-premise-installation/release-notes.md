@@ -41,7 +41,6 @@ mergeit: `sha256:ae30723f2de55e401a969fccfc9abbca78bef0551c347da364eac256d2f7f32
 * Azure Blob Storage is now supported for object storage with `BLOB_STORAGE_PROVIDER=azure`
 * Logging in with Google or GitHub now returns you to the page you started from
 * Slack channel settings now ask for the channel ID and show the channel's name
-* Fixed the connect link for alternative GitHub apps whose name ends in "b", "o" or "t"
 * Unexpected errors now show a readable message instead of internal error details
 * Background workers that would hang at startup are now replaced before they take a task
 {% endupdate %}
