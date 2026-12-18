@@ -20,9 +20,11 @@ curl -X POST \
 https://api.aviator.co/api/v1/repo/
 ```
 
+When pausing, you can also pass `"paused_batch_creation": true` to stop creating new draft PRs in [<mark style="color:blue;">parallel mode</mark>](../concepts/parallel-mode/), so no new CI runs start while the repository is paused.
+
 ### Pausing queues via the base branch
 
-Pausing the queue associated with a base branch can be helpful if you want to stop all merges while a release is being prepared. In this case, PRs that target all other base branches will continue merging regularly but the PRs associated with the specific base branch will be paused. Base branch pausing capability is only supported via the API:
+Pausing the queue associated with a base branch can be helpful if you want to stop all merges while a release is being prepared. In this case, PRs that target all other base branches will continue merging regularly but the PRs associated with the specific base branch will be paused. A base branch can be paused from the Web UI or using the API:
 
 ```bash
 curl -X POST \
