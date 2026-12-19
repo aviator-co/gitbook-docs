@@ -14,6 +14,8 @@ brew install aviator-co/tap/aviator
 aviator init --scope self --agents=cursor
 ```
 
+Without Homebrew, install it as in [Without Homebrew](../setting-up-your-machine.md#without-homebrew), then run just the `aviator init` line.
+
 `--scope self` covers you in every repo on this machine, in `~/.cursor/hooks.json`. Cursor has no per-user file inside a repo, so `--scope local` skips it. If your team has already committed `.cursor/hooks.json`, skip `init` and run `aviator login`. See [Who the setup covers](../reference/agent-hooks.md#who-the-setup-covers).
 
 Start a new chat so it picks up the hooks.

@@ -22,7 +22,44 @@ brew install aviator-co/tap/aviator
 aviator login
 ```
 
-`brew trust` is needed on Homebrew 6 and later. On Linux, install the `.deb` or `.rpm` from the [releases page](https://github.com/aviator-co/aviator-cli/releases). `aviator login` opens your browser and stores the session in your OS keychain. To use an API token instead, see [Authentication](reference/cli.md#authentication).
+`brew trust` is needed on Homebrew 6 and later. `aviator login` opens your browser and stores the session in your OS keychain. To use an API token instead, see [Authentication](reference/cli.md#authentication).
+
+### Without Homebrew
+
+On macOS or Linux:
+
+```bash
+curl -fsSL https://github.com/aviator-co/aviator-cli/releases/latest/download/install.sh | sh
+```
+
+On Windows, in PowerShell:
+
+```powershell
+irm https://github.com/aviator-co/aviator-cli/releases/latest/download/install.ps1 | iex
+```
+
+Both install the latest release into `.local/bin` in your home folder, add that folder to your `PATH`, and check that new terminals, including the ones your agent starts, run it. Restart any running agent sessions afterwards so they pick up the new `PATH`. Run `aviator login` once it's installed.
+
+You can also install it with a package manager:
+
+* **winget:** `winget install --id Aviator.AviatorCLI`
+* **apt (Debian, Ubuntu):**
+
+  ```bash
+  echo "deb [trusted=yes] https://apt.fury.io/aviator/ /" | sudo tee /etc/apt/sources.list.d/fury.list
+  sudo apt update && sudo apt install aviator-cli
+  ```
+* **yum or dnf (Fedora, RHEL):**
+
+  ```bash
+  printf '[fury]\nname=Aviator\nbaseurl=https://yum.fury.io/aviator/\nenabled=1\ngpgcheck=0\n' | sudo tee /etc/yum.repos.d/fury.repo
+  sudo yum install aviator-cli
+  ```
+* **Go:** `go install github.com/aviator-co/aviator-cli/cmd/aviator@latest`
+
+### Keeping it up to date
+
+When a new release is out, `aviator` says so after a command and names the command that upgrades it the way you installed it, such as `aviator upgrade` for the install scripts or `brew upgrade aviator-co/tap/aviator` for Homebrew. The hooks also tell your agent at the start of a session, so it can let you know. Set `AVIATOR_NO_UPDATE_NOTIFIER=1` to turn the notice off.
 
 ## 3. Set up your agent
 
@@ -51,7 +88,7 @@ Start a **fresh** agent session in the repo, make a small change, and let it ope
 | The agent never mentions Aviator | The session predates the hooks, so start a new one. Or the repo has no hooks yet, so set them up for yourself as above. |
 | Nothing fires in Codex | The hook isn't trusted yet. Run `/hooks` in Codex. |
 | `/verify-submit` isn't a command | The Aviator plugin isn't installed. Ask your agent to submit the branch for review instead, or install the plugin for [Claude Code](agents/claude-code.md), [Codex](agents/codex.md) or [Cursor](agents/cursor.md). |
-| The agent says the CLI isn't installed | It isn't on `PATH` here. Install it, step 2 above. |
+| The agent says the CLI isn't installed | It isn't on `PATH` here. Install it, step 2 above. If you just installed it, restart the agent session. |
 | The agent says no credentials were found | Run `aviator login`. |
 | Submitting fails with "Repository not found." | The GitHub App or token can't reach the repository, or you're signed in to the wrong workspace. See [Troubleshooting](troubleshooting.md#repository-not-found). |
 | The review exists but the pull request never links to it | Your GitHub account isn't linked. Check Settings → Personal → Integrations. |

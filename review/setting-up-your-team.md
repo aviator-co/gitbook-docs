@@ -20,7 +20,7 @@ brew trust aviator-co/tap
 brew install aviator-co/tap/aviator
 ```
 
-`brew trust` is needed on Homebrew 6 and later, which only loads third-party taps you've trusted. On Linux, install the `.deb` or `.rpm` from the [releases page](https://github.com/aviator-co/aviator-cli/releases).
+`brew trust` is needed on Homebrew 6 and later, which only loads third-party taps you've trusted. Without Homebrew, on Linux or Windows for example, see [Without Homebrew](setting-up-your-machine.md#without-homebrew).
 
 ## 2. Run `aviator init`
 

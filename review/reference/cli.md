@@ -15,7 +15,7 @@ brew trust aviator-co/tap
 brew install aviator-co/tap/aviator
 ```
 
-`brew trust` is needed on Homebrew 6 and later. Linux users can install the `.deb` or `.rpm` package from the [releases page](https://github.com/aviator-co/aviator-cli/releases), or download the archive for their platform.
+`brew trust` is needed on Homebrew 6 and later. Without Homebrew, on Linux or Windows for example, see [Without Homebrew](../setting-up-your-machine.md#without-homebrew), which also covers keeping it up to date. `aviator upgrade` upgrades an install from the install scripts.
 
 Confirm the install:
 
