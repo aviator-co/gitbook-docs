@@ -79,15 +79,16 @@ For on-premise installations, point the CLI at your instance with `AVIATOR_API_H
 | `aviator hooks`   | Manage the hooks `init` installed — `aviator hooks install` adds them without prompts, `aviator hooks uninstall` removes them.                                                                                     |
 | `aviator skill`   | Point an agent without the Aviator plugin at one of its skills. See [`aviator skill`](#aviator-skill).                                                          |
 | `aviator decisions` | Read and record a review's [decisions](../decisions/README.md). See [`aviator decisions`](#aviator-decisions).                                            |
+| `aviator comments` | Read, open, answer and resolve a review's comment threads. See [`aviator comments`](#aviator-comments).                                  |
 | `aviator specbits` | Read and submit a review's [specbits](../specbits/README.md), and find the guidance that applies to a branch. See [`aviator specbits`](#aviator-specbits). |
 | `aviator invariants` | Manage your account's [invariants](../../verify/concepts/invariants.md).                                                                                               |
 | `aviator version` | Print the CLI version.                                                                                                                                          |
 
-`verify`, `runbook`, `sessions`, `show`, `results`, `edit`, `dismiss`, `scenarios`, `evidence submit`, `decisions`, `specbits`, and `invariants` take `--json` to print a single JSON object instead of the human summary. Reviews are identified by `id` (for example `r/123`) and `url`.
+`verify`, `runbook`, `sessions`, `show`, `results`, `edit`, `dismiss`, `scenarios`, `evidence submit`, `decisions`, `comments`, `specbits`, and `invariants` take `--json` to print a single JSON object instead of the human summary. Reviews are identified by `id` (for example `r/123`) and `url`.
 
 ### `aviator sessions`
 
-Lists your reviews in a repo, newest first, or everyone's with `--all`. Check here before running `aviator verify`, to find the review a branch already has.
+Lists your reviews in a repo, newest first, or everyone's with `--all`. Check here before running `aviator verify`, to find the review a branch already has. A branch is refused when you already have a review on it, or its open PR is in one.
 
 ```bash
 aviator sessions --repo myorg/myrepo --branch add-rate-limiting
@@ -286,6 +287,37 @@ The response has each item's decision in request order, with its comments. In `l
 
 See [Work with decisions](../decisions/working-with-decisions.md#batch-recipes) for examples and errors.
 
+### `aviator comments`
+
+Reads and answers the comment threads on a review: the ones written in Aviator on the intent, a criterion, a scenario, a piece of evidence or a decision, and the ones on its pull requests from GitHub. `aviator comments apply --help` prints the current batch format.
+
+| Subcommand | What it does |
+| --- | --- |
+| `list <review>` | List a review's threads with their comments. |
+| `show <review> <comment-id>` | Show the thread that holds a comment. |
+| `apply <review> --file <path>` | Open, reply to, edit and resolve threads from a JSON batch. `--file -` reads stdin. |
+
+```bash
+aviator comments list r/123 --status open --json
+aviator comments show r/123 av_45 --json
+aviator comments apply r/123 --file batch.json --json
+```
+
+A comment's id starts with `av_` if it was written in Aviator, or `gh_` if it came from GitHub. Replying to or resolving a GitHub thread does it on the pull request as you.
+
+`list` flags:
+
+| Flag | Description |
+| --- | --- |
+| `--status` | `open` or `resolved`. Defaults to both. |
+| `--source` | `aviator` or `github`. Defaults to both. |
+| `--limit` | Threads per page. Defaults to 20, up to 100. |
+| `--page` | Page number, starting at 1. |
+
+Each item in a batch is applied on its own, so one can fail while the rest go through. Resend only the ones that failed. One that failed as `unconfirmed` may already be on GitHub, so check there first.
+
+On a self-hosted instance that doesn't support comments yet, the CLI says so.
+
 ### `aviator specbits`
 
 Reads and submits a review's [specbits](../specbits/README.md): the short tables, notes, and diagrams in its Overview. Requires v0.0.41 or later. `aviator specbits submit --help` prints the current file format.
@@ -442,7 +474,7 @@ Prints where one of the Aviator plugin's skills is, so an agent without the plug
 aviator skill verify-submit
 ```
 
-It takes `verify-submit`, `decisions`, `specbits` or `verify-evidence`, also written the way the skills name each other, such as `/aviator:decisions`. It downloads the skills from [aviator-co/agent-plugins](https://github.com/aviator-co/agent-plugins) to your user cache folder, again only when they've changed, and uses the last download with a warning if GitHub can't be reached. The first run needs network access. It works before you sign in and outside a repository.
+It takes `verify-submit`, `verify-review`, `decisions`, `specbits` or `verify-evidence`, also written the way the skills name each other, such as `/aviator:decisions`. It downloads the skills from [aviator-co/agent-plugins](https://github.com/aviator-co/agent-plugins) to your user cache folder, again only when they've changed, and uses the last download with a warning if GitHub can't be reached. The first run needs network access. It works before you sign in and outside a repository.
 
 ### Using the CLI from a coding agent
 
@@ -451,6 +483,8 @@ You rarely type `aviator verify` by hand. The `/verify-submit` skill reads the c
 Run `aviator init` once per repo to have your agent remind you before a PR is opened. See [Agent hooks](agent-hooks.md).
 
 The `/aviator:decisions` skill records the decisions from your session with `aviator decisions apply`, and `/verify-submit` uses it to record them with the submission. See [Record decisions with /aviator:decisions](../decisions/recording-decisions.md).
+
+The `/aviator:verify-review` skill reads someone else's review with you and posts the feedback you approve. See [Reviewing with your agent](../reviewing/reviewing-with-your-agent.md).
 
 The `/aviator:specbits` skill writes a review's specbits and submits them with `aviator specbits submit` once you approve them. See [Add specbits to a review](../specbits/adding-specbits-to-a-review.md).
 
