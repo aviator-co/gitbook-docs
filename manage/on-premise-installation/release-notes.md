@@ -9,6 +9,42 @@ hidden: true
 
 {% updates format="full" %}
 
+{% update date="2026-12-17" %}
+## 2026.12.17-2-rc1
+
+frontend: `sha256:51d84998aad443099f89e7250df01f3a3d91b689c53b6cdb5225760a77db920f`
+
+mergeit: `sha256:ae30723f2de55e401a969fccfc9abbca78bef0551c347da364eac256d2f7f325`
+
+**MergeQueue**
+
+* New **Refresh required checks** action in the queue config menu re-reads the repo's GitHub-required checks, including ones set by org rulesets
+* New `denied_message` option on `command_restrictions` adds a custom message to the error when a restricted command is refused
+* The REST API `dequeue` action now returns `202` and removes the PR from the queue asynchronously
+* A draft PR that tests a whole stack now includes the affected targets of every PR in the stack
+* MergeQueue now finds GitHub stacks through GitHub's stacks API, after GitHub stopped including them in pull request responses
+* A stack merge now waits for GitHub to retarget PRs in a GitHub stack instead of blocking them
+* A PR that GitHub marks merged as part of another queued PR's merge now counts as merged by the queue instead of failing the batch
+* Better handling of long repo lock waits in emergency merges and draft PR builds
+
+**FlexReview**
+
+* Better handling of comment bursts on a PR during reviewer assignment
+* Inactivity reminders are now sent once per reviewer assignment
+
+**Releases**
+
+* Recomputing non-released PRs no longer scans the repo's full merged history
+
+**General**
+
+* Azure Blob Storage is now supported for object storage with `BLOB_STORAGE_PROVIDER=azure`
+* Logging in with Google or GitHub now returns you to the page you started from
+* Slack channel settings now ask for the channel ID and show the channel's name
+* Unexpected errors now show a readable message instead of internal error details
+* Background workers that would hang at startup are now replaced before they take a task
+{% endupdate %}
+
 {% update date="2026-12-07" %}
 ## 2026.12.07-2-rc1
 
