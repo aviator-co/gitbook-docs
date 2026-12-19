@@ -16,7 +16,7 @@ brew install aviator-co/tap/aviator
 aviator login
 ```
 
-Check that it works with `aviator decisions --help`.
+Without Homebrew, see [Without Homebrew](../setting-up-your-machine.md#without-homebrew). Check that it works with `aviator decisions --help`.
 
 The decisions skill records the decisions from your agent session and reads them back. The Aviator plugin adds it, as `/aviator:decisions` in Claude Code. Without the plugin, ask your agent to run `aviator skill decisions` and follow it. See [Record decisions with /aviator:decisions](recording-decisions.md), and [Claude Code](../agents/claude-code.md), [Codex](../agents/codex.md) or [Cursor](../agents/cursor.md) to add the plugin.
 
