@@ -13,7 +13,7 @@ Read the how-to-guide on [<mark style="color:blue;">using Slash commands</mark>]
 
 ## Help
 
-The `/aviator help` command posts a single comment on the pull request listing the available `/aviator` commands and their options, grouped as MergeQueue, FlexReview, Runbooks, and Git Operations.
+The `/aviator help` command posts a single comment on the pull request listing the available `/aviator` commands and their options, grouped as MergeQueue, FlexReview, and Git Operations.
 
 ```
 /aviator help

@@ -1072,7 +1072,7 @@ mergeit: `sha256:d2e722caf994c2ce6564bf3f18570f33aff046fc3b28bc5b566f6a37c33bad2
 
 * Better error handling
 * Trigger Runbooks from Linear
-* Trigger Runbooks via API. [Read docs](https://docs.aviator.co/runbooks/api-reference).
+* Trigger Runbooks via API.
 {% endupdate %}
 
 {% update date="2026-03-03" %}
