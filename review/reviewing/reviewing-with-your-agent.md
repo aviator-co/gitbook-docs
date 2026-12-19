@@ -38,7 +38,7 @@ Your agent shows you every draft and where it will go, and posts only what you a
 | --- | --- |
 | The code | A comment on the line, in Aviator and on the GitHub pull request |
 | The intent, a criterion, a scenario or a piece of evidence | A thread on that part of the review, in Aviator only |
-| A decision | A comment on it, or a reopen if the code contradicts it |
+| A decision | A comment on it, which reopens it if it was settled |
 | Something the author needs to settle | A new open decision |
 
 Comments your agent drafts are credited to it in Aviator. On GitHub they appear under your account.
