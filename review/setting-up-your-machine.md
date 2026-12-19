@@ -1,10 +1,10 @@
 ---
-description: Install the CLI and set up your agent on your machine, and fix an agent that doesn't open reviews.
+description: Install the CLI and set up your agent on your machine.
 ---
 
 # Setting up your machine
 
-Use this page when your team already uses Aviator and you're setting up your own machine, when you can't use Homebrew, or when your agent doesn't open reviews. If you're new to Aviator, start with [Your first review](your-first-review.md).
+Use this page when your team already uses Aviator and you're setting up your own machine, or when you can't use Homebrew. If you're new to Aviator, start with [Your first review](your-first-review.md).
 
 ## 1. Sign in and link GitHub
 
@@ -43,22 +43,11 @@ Start a **fresh** agent session in the repo, make a small change, and let it ope
 
 <figure><img src="../.gitbook/assets/verify-check-on-pull-request.png" alt="The aviator/verify check on a pull request, reading Successful in 2m, Verification passed"><figcaption><p>The <code>aviator/verify</code> check on the pull request</p></figcaption></figure>
 
-## When something doesn't fire
-
-| Symptom | Cause |
-| --- | --- |
-| `aviator init` can't sign you in | You haven't signed up yet. Sign up at [app.aviator.co](https://app.aviator.co) first. |
-| The agent never mentions Aviator | The session predates the hooks, so start a new one. Or the repo has no hooks yet, so set them up for yourself as above. |
-| Nothing fires in Codex | The hook isn't trusted yet. Run `/hooks` in Codex. |
-| `/verify-submit` isn't a command | The Aviator plugin isn't installed. Ask your agent to submit the branch for review instead, or install the plugin for [Claude Code](agents/claude-code.md), [Codex](agents/codex.md) or [Cursor](agents/cursor.md). |
-| The agent says the CLI isn't installed | It isn't on `PATH` here. Install it, step 2 above. |
-| The agent says no credentials were found | Run `aviator login`. |
-| Submitting fails with "Repository not found." | The GitHub App or token can't reach the repository, or you're signed in to the wrong workspace. See [Troubleshooting](troubleshooting.md#repository-not-found). |
-| The review exists but the pull request never links to it | Your GitHub account isn't linked. Check Settings → Personal → Integrations. |
-| The pull request has no Verify check | The PR body has no link to the review, or the repo isn't connected. See [How a PR gets its review](reference/github-integration.md#how-a-pr-gets-its-review). |
+If the agent doesn't do this, see [When something doesn't fire](troubleshooting.md#when-something-doesnt-fire).
 
 ## See also
 
 * [Agent hooks](reference/agent-hooks.md)
 * [Aviator CLI](reference/cli.md)
-* [Setting up your team](setting-up-your-team.md)
+* [Connect a repository](connect-a-repository.md)
+* [Troubleshooting](troubleshooting.md)

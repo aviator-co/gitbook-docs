@@ -24,7 +24,7 @@ For example:
 
 Your coding agent writes it when it runs `/verify-submit`, from what you asked for and what the two of you built. It shows you the intent before it submits, so you can fix anything that's off. You submit after the work is done, not before, so there's no separate step to agree on a plan first.
 
-Your team can steer how the agent writes it with [team guidance](../setting-up-your-team.md#add-team-guidance-optional).
+Your team can steer how the agent writes it with [team guidance](../connect-a-repository.md#add-team-guidance-optional).
 
 ## Intent, criteria and decisions
 

@@ -9,14 +9,14 @@ description: >-
 
 Flaky Tests keeps a history of every test from the JUnit reports your CI uploads, and marks a test **flaky** or **broken**.
 
-**Detect flakiness with AI.** You don't have to wait for a test to flake again and again. When a check fails in the merge queue, AI reads the failure and judges, on the first attempt and with no flaky history, whether it would pass on a rerun. If so, the check is rerun and, when a single test failed in it, that test is marked flaky right away. A pass on the rerun confirms it.
+**Detect flakiness with AI.** You don't have to wait for a test to flake again and again. When a check fails in the merge queue, AI investigates the failure right away. If the agent thinks it should pass, the check is rerun. When a single test fails in it, that test is marked flaky right away.
 
-History-based detection covers the rest: a test that fails and then passes on the same code, fails more often than it should, or fails every time. A flaky test can be **quarantined**: when it fails again the same way, CI passes the build instead of failing it.
+History-based detection keeps track of tests and automatically quarantines unhealthy ones. A test that fails and then passes on the same code, or fails inconsistently is quarantined. When a quarantined test fails again, CI passes the build instead of failing it.
 
-It works on every build, not just the merge queue: a developer's pull request whose only failure is a quarantined test passes too.
+It works on every build, not just the merge queue.
 
 {% hint style="info" %}
-Flaky Tests is in beta and is a paid add-on. Ask Aviator to enable it on your account, then turn it on per repository. It starts in [shadow mode](quarantine.md#shadow-mode), so nothing changes until you choose.
+Flaky Tests is in beta and is a paid add-on. Ask Aviator to enable it on your account, then turn it on per repository. It starts in [shadow mode](quarantine.md#shadow-mode), so it doesn't affect anything by default.
 {% endhint %}
 
 ## How it fits with the merge queue
