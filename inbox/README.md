@@ -1,6 +1,6 @@
 ---
 description: >-
-  Read documentation for Aviator Inbox, a dashboard for developers to manage
+  Documentation for Aviator Inbox, a dashboard for developers to manage
   pull request reviews and track code review workflows from GitHub.
 icon: inbox
 ---
@@ -16,8 +16,6 @@ Inbox replaces the previous AttentionSet feature with a more powerful, organized
 <figure><img src="../.gitbook/assets/inbox-dashboard.png" alt=""><figcaption><p>Inbox dashboard</p></figcaption></figure>
 
 ## Sections
-
-Inbox organizes your pull requests into predefined sections based on your relationship to the PR and its current state:
 
 ### Requested review
 
@@ -61,7 +59,7 @@ Each predefined section has a filter icon that lets you apply exclusion filters 
 
 The core concept behind Inbox is **attention** — identifying who should be acting on a PR at any given moment. When the author sends a PR for review, reviewers have the attention. When reviewers respond, the author gets the attention back.
 
-Every PR can have one or more people who have the attention. A merged PR will not have anyone's attention.
+Every PR can have one or more people who have the attention.
 
 Attention is typically managed automatically based on GitHub events, but it can also be toggled [manually](manually-change-attention.md) as needed. See [Attention reasons](attention-reasons.md) for a full list of events that trigger attention changes.
 

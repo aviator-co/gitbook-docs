@@ -6,21 +6,23 @@ description: Set up Aviator Review in Cursor, and add the optional Aviator plugi
 
 ## Set up the hooks
 
-Install the Aviator CLI, then run `aviator init`:
+If your team has already committed the hooks, skip `init` and run `aviator login`. See [Who the setup covers](../reference/agent-hooks.md#who-the-setup-covers). 
 
+Otherwise, install the Aviator CLI, then run `aviator init` in your repository:
 ```bash
 brew trust aviator-co/tap
 brew install aviator-co/tap/aviator
 aviator init --scope self --agents=cursor
 ```
 
-`--scope self` covers you in every repo on this machine, in `~/.cursor/hooks.json`. Cursor has no per-user file inside a repo, so `--scope local` skips it. If your team has already committed `.cursor/hooks.json`, skip `init` and run `aviator login`. See [Who the setup covers](../reference/agent-hooks.md#who-the-setup-covers).
+`--scope self` configures your agent in every repo on this machine. `--scope self` configures your agent in every repo on this machine. 
+ `--scope local` is not supported for Codex.
 
 Start a new chat so it picks up the hooks.
 
-The three hooks run on Cursor's `sessionStart`, `preToolUse` and `postToolUse` events, and watch Cursor's shell tool and the GitHub MCP server's `create_pull_request`. Cursor also runs Claude Code's hooks. Where Cursor's own Aviator hooks are installed, the Claude Code ones stay quiet inside Cursor, so each reminder arrives once.
+Cursor also runs Claude Code's hooks. When Cursor's hooks and Claude's hooks are installed, only the Cursor hooks run.
 
-Tested on Cursor 3.32 on macOS. Cursor versions without the generic `preToolUse` and `postToolUse` hook events only get the session-start instruction. Cursor on Windows runs hooks through PowerShell, which can't run them yet, so it gets no reminders.
+Cursor on Windows runs hooks through PowerShell, which doesn't support Aviator CLI yet, so it gets no reminders.
 
 ## Add the Aviator plugin (optional)
 
