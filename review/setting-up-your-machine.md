@@ -24,7 +24,45 @@ brew install aviator-co/tap/aviator
 aviator login
 ```
 
-`brew trust` is needed on Homebrew 6 and later. On Linux, install the `.deb` or `.rpm` from the [releases page](https://github.com/aviator-co/aviator-cli/releases). `aviator login` opens your browser and stores the session in your OS keychain. To use an API token instead, see [Authentication](reference/cli.md#authentication).
+`brew trust` is needed on Homebrew 6 and later. `aviator login` opens your browser and stores the session in your OS keychain. To use an API token instead, see [Authentication](reference/cli.md#authentication).
+
+### Without Homebrew
+
+On macOS or Linux:
+
+```bash
+curl -fsSL https://github.com/aviator-co/aviator-cli/releases/latest/download/install.sh | sh
+```
+
+On Windows, from any terminal:
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/aviator-co/aviator-cli/releases/latest/download/install.ps1 | iex"
+```
+
+Both install the latest release into `.local/bin` in your home folder, add that folder to your `PATH`, and check that new terminals, including the ones your agent starts, run it. Then run `aviator login` in a new terminal, since the one you installed from doesn't have the new `PATH` yet. Restart any running agent sessions too, so they pick up the new `PATH`.
+
+You can also install it with a package manager:
+
+* **apt (Debian, Ubuntu):**
+
+  ```bash
+  echo "deb [trusted=yes] https://apt.fury.io/aviator/ /" | sudo tee /etc/apt/sources.list.d/fury.list
+  sudo apt update && sudo apt install aviator-cli
+  ```
+* **yum or dnf (Fedora, RHEL):**
+
+  ```bash
+  printf '[fury]\nname=Aviator\nbaseurl=https://yum.fury.io/aviator/\nenabled=1\ngpgcheck=0\n' | sudo tee /etc/yum.repos.d/fury.repo
+  sudo yum install aviator-cli
+  ```
+* **Go:** `go install github.com/aviator-co/aviator-cli/cmd/aviator@latest`
+
+Or download an archive from the [releases page](https://github.com/aviator-co/aviator-cli/releases/latest) and put `aviator` somewhere on your `PATH`.
+
+### Keeping it up to date
+
+When a new release is out, `aviator` says so after a command and names the command that upgrades it the way you installed it, such as `aviator upgrade` for the install scripts or `brew update && brew upgrade aviator-co/tap/aviator` for Homebrew. The hooks also tell your agent at the start of a session, so it can let you know. Set `AVIATOR_NO_UPDATE_NOTIFIER=1` to turn the notice off.
 
 ## 3. Set up your agent
 
@@ -36,6 +74,8 @@ If your team hasn't committed the hooks to the repo yet, set them up for yoursel
 In Codex, also run `/hooks` and trust the Aviator hooks. Nothing fires until you do.
 
 <figure><img src="../.gitbook/assets/verify-codex-hooks-trust.png" alt="The Codex hooks screen warning that 3 hooks need review before they can run, listing PreToolUse, PostToolUse and SessionStart with counts, and offering to press t to trust all"><figcaption><p>Codex lists the three Aviator hooks as needing review until you trust them</p></figcaption></figure>
+
+On Windows, Cursor runs hooks through PowerShell, which the hooks committed to a repo don't support, so Cursor users there need `aviator init --scope self` even when the team has committed them.
 
 [Claude Code](agents/claude-code.md), [Codex](agents/codex.md) and [Cursor](agents/cursor.md) each have a page with what's different in that agent. Your agent may also suggest installing the Aviator plugin, which is optional.
 
