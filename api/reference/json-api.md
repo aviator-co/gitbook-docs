@@ -996,6 +996,10 @@ Returns [decisions](../../review/decisions/README.md) from every review in your 
 
 Works with an account token or a user access token. See [Authentication](authentication.md).
 
+{% hint style="info" %}
+On the Free plan, only decisions changed in the last 7 days are returned.
+{% endhint %}
+
 Example:
 
 ```bash
@@ -1025,7 +1029,7 @@ Filters are ANDed together. Parameters that take a list are comma-separated, and
 
 A repository, user or team your account doesn't have returns `404` with `"error": "not-found"`, naming it. A blank `query` or an invalid parameter returns `400`.
 
-#### Response
+#### Response parameters
 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
@@ -1042,24 +1046,28 @@ Each decision has:
 | `id` | Number | The decision's ID. |
 | `runbook_number` | Number | The review it belongs to, as in `r/<number>`. |
 | `type` | String | `question`, `possible_bug`, `risk` or `choice`. |
-| `title`, `summary` | String | What the decision is about. |
+| `title` | String | The decision's title. |
+| `summary` | String | What the decision is about, or `null`. |
 | `status` | String | `open` or `settled`. |
-| `outcome`, `resolution`, `settled_at` | String | How and when it was settled, or `null` while it's open. |
+| `outcome` | String | `fixed`, `intended`, `accepted_risk`, `follow_up`, `withdrawn` or `decided`, or `null` while it's open. |
+| `resolution` | String | Why it was settled that way, or `null`. |
+| `settled_at` | String | ISO 8601 time it was settled, or `null` while it's open. |
 | `anchor` | Object | The commit, file and lines it's about, or `null`. |
 | `repo` | Object | The repository's `org` and `name`. |
 | `raised_by` | Object | The `id`, `name` and `email` of the user who raised it. |
 | `author` | Object | Who wrote its current version: `role` (`person`, `coding_agent` or `review_agent`), and for agents the `model`, `harness` and `skills`. |
 | `comment_count` | Number | How many comments it has. |
-| `created_at`, `modified_at` | String | ISO 8601 times. |
+| `created_at` | String | ISO 8601 time it was raised. |
+| `modified_at` | String | ISO 8601 time it last changed. |
 
 {% tabs %}
-{% tab title="200: OK" %}
+{% tab title="200: OK Success" %}
 ```json
 {
   "decisions": [
     {
-      "id": 3387,
-      "runbook_number": 2620,
+      "id": 128,
+      "runbook_number": 1042,
       "type": "choice",
       "title": "Fail open when the rate limiter is down",
       "summary": "Failing open keeps the API up but drops the limit during an outage.",
@@ -1085,6 +1093,24 @@ Each decision has:
   "per_page": 20,
   "has_more": false,
   "history_days": null
+}
+```
+{% endtab %}
+
+{% tab title="400" %}
+```json
+{
+  "error": "invalid-input",
+  "message": "Search query cannot be empty."
+}
+```
+{% endtab %}
+
+{% tab title="404" %}
+```json
+{
+  "error": "not-found",
+  "message": "User not found: alex@example.com."
 }
 ```
 {% endtab %}
