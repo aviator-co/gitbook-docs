@@ -26,8 +26,8 @@ The diff is still there when you need it. It just isn't where review starts.
 1. You build the change with Claude Code, Codex or Cursor.
 2. Your agent summarizes the intent, criteria, and decisions.
 3. You share the review.
-
-5. Your reviewer reads the parts that matter and Aviator makes sure the code is correct.
+4. Your reviewer reads it, comments on any part or on the code, and approves on GitHub from the review page. Comments on the code sync with GitHub.
+5. With Verify, Aviator checks the running code against the criteria.
 
 Review is free.
 

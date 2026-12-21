@@ -30,11 +30,11 @@ aviator-ci run --check ci/tests --junit reports/unit.xml --quarantine -- \
   pytest --junitxml=reports/unit.xml
 ```
 
-`--check` is the name your CI reports to GitHub. `aviator-ci` uploads the report on every build. Pass `--repo` and `--commit` if it does not automatically find your repo.
+`--check` is the name your CI reports to GitHub. `aviator-ci` uploads the report on every build, passing or failing. It reads the repository and commit from Jenkins, GitHub Actions or Buildkite, and elsewhere from the git checkout. Pass `--repo` and `--commit` when the detected ones are wrong, for example when CI builds a merge commit.
 
 `--quarantine` is safe to add while shadow mode is on. It never changes the exit code, and prints which failures would have been quarantined.
 
-Most of the [evidence](how-tests-are-marked-flaky.md) comes from default branch and the queue.
+Run it on every build: pull requests, the merge queue's drafts and the default branch. Only the default branch and the queue count as [evidence](how-tests-are-marked-flaky.md). Pull request runs are tracked but never count, so if you only wrap your pull request workflow, no test gets marked flaky.
 
 To detect flakiness with AI on a test's first failure, also turn on the merge queue's [flaky retry](../mergequeue/how-to-guides/configure-flaky-test-management.md) for the same checks. It's enabled separately and only runs on a parallel-mode queue.
 

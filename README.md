@@ -4,7 +4,7 @@ description: Code review without the diff.
 
 # Code review without the diff
 
-Coding agents write code faster than anyone can check it, and reading diffs doesn't scale. Aviator gives every change a review page that says what it's meant to do, the calls made along the way, and whether the running code actually does it. 
+Coding agents write code faster than anyone can check it, and reading diffs doesn't scale. Aviator gives every change a review page that says what it's meant to do, the calls made along the way, and whether the running code actually does it. Your reviewer reads that instead of the diff.
 
 **[Start with your first review →](review/your-first-review.md)** Sign up for free, connect GitHub, set up your coding agent, and share the review it opens.
 

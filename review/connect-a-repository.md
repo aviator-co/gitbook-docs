@@ -4,13 +4,13 @@ description: Connect a GitHub repository to Aviator, pick its settings and enabl
 
 # Connect a repository
 
-This page covers connecting a GitHub repository to Aviator and turning on the agent hooks, so reviews can be opened on it and its pull requests link back to them. If you went through onboarding, your first repository is already connected.
+This page covers connecting a GitHub repository to Aviator and turning on the agent hooks, so reviews can be opened on it and its pull requests link back to them. If you went through onboarding, your first repository is already connected. Skip to step 3 to turn the hooks on for your team.
 
 ### Who does what
 
 | Step | Who |
 | --- | --- |
-| Install the GitHub App | A GitHub org owner |
+| Install the GitHub App | Anyone else can request it, and an owner approves it on GitHub. |
 | Configure the repository | An Aviator admin or maintainer. |
 | Set up the coding agents | Anyone who can merge to the repository. |
 
@@ -47,7 +47,7 @@ At the top of the same page, **When verification runs** applies to every reposit
 | **Manual only** | Only runs when someone starts one on a review. |
 | **Off** | Nothing is verified. Reviews, comments, decisions and approvals keep working. |
 
-A review not tested with Verify's `aviator/verify` check reads **Review ready, not verified**. See [When no run starts](reference/github-integration.md#when-no-run-starts).
+A review that wasn't verified says why on the page, and its aviator/verify check reads **Review ready, not verified**. See [When no run starts](reference/github-integration.md#when-no-run-starts).
 
 See [Configuration reference](../verify/reference/configuration-reference.md) for more settings.
 

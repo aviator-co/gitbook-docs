@@ -9,14 +9,14 @@ description: Set up Aviator Review in Cursor, and add the optional Aviator plugi
 If your team has already committed the hooks, skip `init` and run `aviator login`. See [Who the setup covers](../reference/agent-hooks.md#who-the-setup-covers). 
 
 Otherwise, install the Aviator CLI, then run `aviator init` in your repository:
+
 ```bash
 brew trust aviator-co/tap
 brew install aviator-co/tap/aviator
 aviator init --scope self --agents=cursor
 ```
 
-`--scope self` configures your agent in every repo on this machine. `--scope self` configures your agent in every repo on this machine. 
- `--scope local` is not supported for Codex.
+`--scope self` configures your agent in every repo on this machine. `--scope local` is not supported for Cursor.
 
 Start a new chat so it picks up the hooks.
 

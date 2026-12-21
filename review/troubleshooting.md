@@ -4,7 +4,7 @@ description: What to do when your agent doesn't open reviews, and the messages y
 
 # Troubleshooting
 
-If your agent doesn't open reviews at all start here, which lists symptoms instead of messages. If you are getting error messages from Aviator, search them in the tables below. Common error messages are listed with exact text.
+If your agent doesn't open reviews at all, [start here](#when-something-doesnt-fire), which lists symptoms instead of messages. If you are getting error messages from Aviator, search them in the tables below. Common error messages are listed with exact text.
 
 ## When something doesn't fire
 

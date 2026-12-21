@@ -4,7 +4,7 @@ description: Sign up, connect GitHub, set up your coding agent and share your fi
 
 # Your first review
 
-This page walks you from sign-up to a finished review. It takes about 10 minutes. You'll need a repository on GitHub and a coding agent.
+This page walks you from sign-up to a finished review. It takes about 10 minutes. You'll need a repository on GitHub and Claude Code, Codex or Cursor.
 
 {% hint style="info" %}
 Start on the web. `aviator init` signs you in to an existing Aviator account, so it doesn't work until you've signed up at [app.aviator.co](https://app.aviator.co).
@@ -64,7 +64,7 @@ Use the verify-submit skill to submit this branch for review. Show me the intent
 
 Your agent writes the [intent](concepts/intent.md), [acceptance criteria](../verify/how-to-guides/writing-effective-acceptance-criteria.md) and [decisions](decisions/README.md) based on your session history. Fix anything that's off, then tell it to submit. It prints a link like `https://app.aviator.co/r/218`.
 
-For new work you don't need the prompt. The hooks automatically remind your agent. It never submits a review without asking you first.
+For new work you don't need the prompt. The hooks automatically remind your agent. It shows you the intent and criteria before submitting.
 
 ## 5. Share it with your reviewer
 

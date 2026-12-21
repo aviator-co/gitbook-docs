@@ -6,6 +6,8 @@ description: Install the CLI and set up your agent on your machine.
 
 Use this page when your team already uses Aviator and you're setting up your own machine, or when you can't use Homebrew. If you're new to Aviator, start with [Your first review](your-first-review.md).
 
+If something isn't working, see [When something doesn't fire](troubleshooting.md#when-something-doesnt-fire) in Troubleshooting.
+
 ## 1. Sign in and link GitHub
 
 Sign in at [app.aviator.co](https://app.aviator.co). You need an invite to your company's workspace, so ask whoever set up Aviator if you don't have one.

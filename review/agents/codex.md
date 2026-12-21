@@ -9,14 +9,15 @@ description: Set up Aviator Review in Codex, trust its hooks, and add the option
 If your team has already committed the hooks, skip `init` and run `aviator login`. See [Who the setup covers](../reference/agent-hooks.md#who-the-setup-covers). 
 
 Otherwise, install the Aviator CLI, then run `aviator init` in your repository:
+
 ```bash
 brew trust aviator-co/tap
 brew install aviator-co/tap/aviator
 aviator init --scope self --agents=codex
 ```
 
-`--scope self` configures your agent in every repo on this machine. 
- `--scope local` is not supported for Codex.
+`--scope self` configures your agent in every repo on this machine. `--scope local` is not supported for Codex.
+
 ## Trust the hooks
 
 Codex won't use untrusted hooks. Run `/hooks` in Codex and trust the Aviator hooks. Until you do, the configuration is saved but will not run.

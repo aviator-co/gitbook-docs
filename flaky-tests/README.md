@@ -11,7 +11,7 @@ Flaky Tests keeps a history of every test from the JUnit reports your CI uploads
 
 **Detect flakiness with AI.** You don't have to wait for a test to flake again and again. When a check fails in the merge queue, AI investigates the failure right away. If the agent thinks it should pass, the check is rerun. When a single test fails in it, that test is marked flaky right away.
 
-History-based detection keeps track of tests and automatically quarantines unhealthy ones. A test that fails and then passes on the same code, or fails inconsistently is quarantined. When a quarantined test fails again, CI passes the build instead of failing it.
+History-based detection keeps track of tests and marks them flaky or broken from their history. A test that fails and then passes on the same code, or fails inconsistently, is marked flaky. A flaky test can then be quarantined, so that when it fails again, CI passes the build instead of failing it. Whether a failure is quarantined depends on the evidence and your settings. See [Quarantine](quarantine.md#when-a-failure-is-quarantined) for when.
 
 It works on every build, not just the merge queue.
 
