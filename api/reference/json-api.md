@@ -986,3 +986,106 @@ The query returns a list of user actions with the following properties.
 {% endtab %}
 {% endtabs %}
 
+## Verify decisions
+
+### List or search your account's decisions
+
+<mark style="color:blue;">`GET`</mark> `https://api.aviator.co/api/v1/verify/decisions`
+
+Returns [decisions](../../review/decisions/README.md) from every review in your account, a page at a time. With no `query`, the most recently changed come first. With a `query`, results are ranked by how closely their text and comment threads match the query in meaning, best match first. Decisions that aren't close to the query are left out.
+
+Works with an account token or a user access token. See [Authentication](authentication.md).
+
+Example:
+
+```bash
+curl -H "Authorization: Bearer <aviator_token>" \
+  "https://api.aviator.co/api/v1/verify/decisions?repo=myorg/api&status=open&per_page=50"
+```
+
+#### Query Parameters
+
+Filters are ANDed together. Parameters that take a list are comma-separated, and match any value in the list.
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| query | String | Search by meaning instead of listing. Can't be blank. |
+| repo | String list | Repositories, as `org/name`. Case-sensitive. |
+| raised_by | String list | Emails of the users who raised the decision. |
+| raised_by_team | String list | GitHub teams, as `org/team-slug`. Keeps decisions raised by a member of the team or one of its subteams. |
+| owner_team | String list | GitHub teams, as `org/team-slug`. Keeps decisions on code the team owns. |
+| type | String list | `question`, `possible_bug`, `risk` or `choice`. |
+| outcome | String list | `fixed`, `intended`, `accepted_risk`, `follow_up`, `withdrawn` or `decided`. |
+| status | String | `open` or `settled`. `status=open` with `outcome` keeps open decisions plus the outcomes listed. |
+| active_after | String | Keep decisions last changed at or after this ISO 8601 time. A time without a timezone is UTC. |
+| active_before | String | Keep decisions last changed before this time. Must be later than `active_after`. |
+| path_prefix | String | Keep decisions on a file path that starts with this. A decision not on a file is kept when its review changes such a file. |
+| page | Number | Page number, starting at 1. |
+| per_page | Number | Decisions per page. Defaults to 20, at most 100. |
+
+A repository, user or team your account doesn't have returns `404` with `"error": "not-found"`, naming it. A blank `query` or an invalid parameter returns `400`.
+
+#### Response
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `decisions` | List | The page of decisions. Each has the fields below. |
+| `page` | Number | The page returned. |
+| `per_page` | Number | The page size used. |
+| `has_more` | Boolean | Whether there is another page. |
+| `history_days` | Number | How many days back your plan's decision history reaches, or `null` if it has no limit. Decisions last changed before then aren't returned, whatever `active_after` asks for. |
+
+Each decision has:
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `id` | Number | The decision's ID. |
+| `runbook_number` | Number | The review it belongs to, as in `r/<number>`. |
+| `type` | String | `question`, `possible_bug`, `risk` or `choice`. |
+| `title`, `summary` | String | What the decision is about. |
+| `status` | String | `open` or `settled`. |
+| `outcome`, `resolution`, `settled_at` | String | How and when it was settled, or `null` while it's open. |
+| `anchor` | Object | The commit, file and lines it's about, or `null`. |
+| `repo` | Object | The repository's `org` and `name`. |
+| `raised_by` | Object | The `id`, `name` and `email` of the user who raised it. |
+| `author` | Object | Who wrote its current version: `role` (`person`, `coding_agent` or `review_agent`), and for agents the `model`, `harness` and `skills`. |
+| `comment_count` | Number | How many comments it has. |
+| `created_at`, `modified_at` | String | ISO 8601 times. |
+
+{% tabs %}
+{% tab title="200: OK" %}
+```json
+{
+  "decisions": [
+    {
+      "id": 3387,
+      "runbook_number": 2620,
+      "type": "choice",
+      "title": "Fail open when the rate limiter is down",
+      "summary": "Failing open keeps the API up but drops the limit during an outage.",
+      "status": "settled",
+      "outcome": "decided",
+      "resolution": "An hour without the limit is better than an API outage.",
+      "settled_at": "2026-12-17T19:30:47.424863Z",
+      "anchor": {
+        "commit_sha": "abc1234",
+        "file_path": "api/limits.py",
+        "start_line": 10,
+        "end_line": 20
+      },
+      "repo": {"org": "myorg", "name": "api"},
+      "raised_by": {"id": 42, "name": "Alex Kim", "email": "alex@example.com"},
+      "author": {"role": "person", "model": null, "harness": null, "skills": null},
+      "comment_count": 3,
+      "created_at": "2026-12-17T19:20:11.102938Z",
+      "modified_at": "2026-12-17T19:30:47.424863Z"
+    }
+  ],
+  "page": 1,
+  "per_page": 20,
+  "has_more": false,
+  "history_days": null
+}
+```
+{% endtab %}
+{% endtabs %}
