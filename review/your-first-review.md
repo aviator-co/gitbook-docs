@@ -58,15 +58,15 @@ Not on Homebrew, or something didn't work? See [Setting up your machine](setting
 
 ## 4. Open your first review
 
-Go to a branch with work in progress or an open pull request. Restart your agent so it picks up the hooks. In Claude Code, `claude --continue` or `claude --from-pr <number>` brings back the session. Then paste the prompt onboarding gives you:
+Go to a branch with work in progress or an open pull request, in the agent session that built it: the review's intent and decisions come from that conversation. Restart your agent so it picks up the hooks. In Claude Code, `claude --continue` or `claude --from-pr <number>` brings back the session. Then paste the prompt onboarding gives you:
 
 ```
-Use the verify-submit skill to submit this branch for review. Show me the intent and acceptance criteria before you submit.
+Run `aviator onboard author` and walk me through my first Verify review.
 ```
 
-Your agent writes the [intent](concepts/intent.md), the [acceptance criteria](../verify/how-to-guides/writing-effective-acceptance-criteria.md) and the [decisions](decisions/README.md) behind the change, and shows them to you. Fix anything that's off, then let it submit. It prints a link like `https://app.aviator.co/r/218`, and onboarding shows **Your agent has sent a review.** with a link to it.
+`aviator onboard author` prints a walkthrough for this session, and your agent takes you through it, explaining each part as it comes up. It writes the [intent](concepts/intent.md), the [acceptance criteria](../verify/how-to-guides/writing-effective-acceptance-criteria.md) and the [decisions](decisions/README.md) behind the change, and shows them to you. Fix anything that's off, then let it submit. It prints a link like `https://app.aviator.co/r/218`, and onboarding shows **Your agent has sent a review.** with a link to it. Without a [preview](../verify/concepts/previews.md), your agent runs the change locally and submits what it did as evidence. It then reads the results with you and helps you add a reviewer.
 
-For new work you don't need the prompt. The hooks remind your agent, and it asks you before it opens the pull request.
+For new work, start a session in the repository and paste the same prompt. Your agent helps you pick a small change that shows well, ideally one with something on screen. After your first review you don't need the prompt: the hooks remind your agent, and it asks you before it opens the pull request.
 
 ## 5. Share it with your reviewer
 
