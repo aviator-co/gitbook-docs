@@ -45,7 +45,7 @@ A repo may declare any number of `sandbox` previews and at most one `endpoint` p
 | ---------- | --------------- | -------- | -------------------------------------------------------------------------------------------------------- |
 | `name`     | string          | no       | Unique name within the repo. Defaults to `default`. Scenarios target a preview by this name.            |
 | `method`   | string          | no       | `sandbox` or `endpoint`. Defaults to `sandbox`.                                                          |
-| `image`    | string          | one of `image`, `dockerfile` | A custom template's display name from **Settings → Sandbox**, or a prebuilt template id. Aviator boots a sandbox from it per run. |
+| `image`    | string          | one of `image`, `dockerfile` | A custom template's display name from **Settings → Sandbox**. Aviator boots a sandbox from it per run. |
 | `dockerfile` | string        | one of `image`, `dockerfile` | Path to a Dockerfile in the repo to build the image from. See [Dockerfile](#dockerfile). |
 | `port`     | int             | yes      | Port the app serves on. Aviator handles exposing this as a public URL.                                   |
 | `setup`    | string          | no       | Path (in the repo) to a setup script. Defaults to `.aviator/scripts/preview-setup.sh`. Runs after the container starts. |
@@ -57,9 +57,9 @@ A repo may declare any number of `sandbox` previews and at most one `endpoint` p
 
 Set exactly one of `image` and `dockerfile`.
 
-`image` is the display name of a custom template registered for your account, or a prebuilt template id. Aviator boots a sandbox from it for each verification run.
+`image` is the display name of a custom template registered for your account. Aviator boots a sandbox from it for each verification run.
 
-You can register an image under **Settings → Sandbox → Manage Custom Templates** in the Aviator UI. The same image system backs both the preview environment and the coding sandbox — set both to the same image when you want them to share dependencies and tooling.
+You can register an image under **Settings → Sandbox → Manage Custom Templates** in the Aviator UI.
 
 ### Dockerfile
 

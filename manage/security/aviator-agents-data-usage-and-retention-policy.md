@@ -6,9 +6,9 @@ description: >-
 
 # Aviator Agents Data Usage & Retention Policy
 
-This policy covers the AI agents behind [Runbooks](../../runbooks/README.md) (agentic code changes) and [Verify](../../verify/README.md) (intent-based verification), and any other Aviator feature that sends your data to a large language model.
+This policy covers the AI agents behind [Verify](../../verify/README.md) (intent-based verification) and any other Aviator feature that sends your data to a large language model.
 
-_Last updated: August 2026._
+_Last updated: December 2026._
 
 ## Models used
 
@@ -18,7 +18,7 @@ Current defaults:
 
 | Where | Model |
 | ----- | ----- |
-| Runbook execution and Verify agents (Claude Code sessions in the sandbox) | Claude Sonnet (`sonnet` alias, currently Claude Sonnet 5) |
+| Verify agents (Claude Code sessions in the sandbox) | Claude Sonnet (`sonnet` alias, currently Claude Sonnet 5) |
 | Verify pipeline stages — invariant selection, evidence collection, evaluation, onboarding drafts | Claude Sonnet 5 |
 | Synthesis and ranking passes — docs extraction polish, PR-comment distillation | Claude Opus 5 |
 
@@ -28,8 +28,8 @@ Model versions move as Anthropic ships new ones. Treat this table as the current
 
 Agents never run inside Aviator's application servers. Every run gets a sandbox:
 
-* **Cloud sandboxes** — single-tenant, spawned per task, available in US and EU regions. Your repository is cloned in over a short-lived, scoped token. Nothing is shared between tasks or customers. See [Cloud sandboxes](../../runbooks/concepts/cloud-sandboxes.md).
-* **SSH sandboxes** — you host the runner in your own infrastructure. Your code never leaves your network; only the model prompts go to the Anthropic API. See [SSH sandboxes](../../runbooks/concepts/ssh-sandboxes.md).
+* **Cloud sandboxes** — single-tenant, spawned per task, available in US and EU regions. Your repository is cloned in over a short-lived, scoped token. Nothing is shared between tasks or customers.
+* **SSH sandboxes** — you host the runner in your own infrastructure. Your code never leaves your network; only the model prompts go to the Anthropic API. See [Using your own sandboxes over SSH](../../verify/how-to-guides/ssh-sandboxes.md).
 
 Aviator does not maintain a persistent copy of your repository. The working checkout exists only for the life of the sandbox.
 
@@ -37,7 +37,7 @@ Aviator does not maintain a persistent copy of your repository. The working chec
 
 | Data | Where | Retention |
 | ---- | ----- | --------- |
-| Runbook and Verify artifacts — intent, spec, plan, steps, acceptance criteria | Aviator database | Life of the account |
+| Verify artifacts (intent, spec, acceptance criteria), and plans and steps from the retired Runbooks product | Aviator database | Life of the account |
 | Agent session transcript — prompts, agent responses, and tool calls, which can include excerpts of your code | Aviator database | 1 year |
 | Sandbox workspace — full checkout, build output, agent scratch files | Sandbox only | Destroyed with the sandbox; paused sandboxes are deleted after 7 days of inactivity |
 | Verification records — criteria, verdicts, reviewer decisions, waivers | Aviator database | Life of the account (immutable audit records) |

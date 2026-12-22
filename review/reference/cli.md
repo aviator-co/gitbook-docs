@@ -64,7 +64,6 @@ For on-premise installations, point the CLI at your instance with `AVIATOR_API_H
 | Command           | What it does                                                                                                                                                    |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `aviator verify`  | Submit intent and acceptance criteria for a change you're writing yourself.                                                                                     |
-| `aviator runbook` | Create a runbook and have Aviator's agent implement the change.                                                                                                 |
 | `aviator sessions` | List reviews in a repo, or find the one on a branch or PR. See [`aviator sessions`](#aviator-sessions).                                                       |
 | `aviator show`    | Show a review, its criteria, its latest verification, and its recent runs, e.g. `aviator show r/123`.                                                           |
 | `aviator results` | Show every verdict from a review's latest verification, or from an earlier run with `--run`.                                                                    |
@@ -84,7 +83,7 @@ For on-premise installations, point the CLI at your instance with `AVIATOR_API_H
 | `aviator invariants` | Manage your account's [invariants](../../verify/concepts/invariants.md).                                                                                               |
 | `aviator version` | Print the CLI version.                                                                                                                                          |
 
-`verify`, `runbook`, `sessions`, `show`, `results`, `edit`, `dismiss`, `scenarios`, `evidence submit`, `decisions`, `comments`, `specbits`, and `invariants` take `--json` to print a single JSON object instead of the human summary. Reviews are identified by `id` (for example `r/123`) and `url`.
+`verify`, `sessions`, `show`, `results`, `edit`, `dismiss`, `scenarios`, `evidence submit`, `decisions`, `comments`, `specbits`, and `invariants` take `--json` to print a single JSON object instead of the human summary. Reviews are identified by `id` (for example `r/123`) and `url`.
 
 ### `aviator sessions`
 
@@ -386,18 +385,6 @@ A submit replaces the whole set, so send every specbit every time. To change one
 | -------- | ------------------------------------------------------------------- |
 | `--base` | The branch or commit to compare against. Defaults to the repo's default branch. |
 | `--all` | List every guidance file in the repo, whatever the branch changed. |
-
-### `aviator runbook`
-
-Creates a runbook from an intent and hands the implementation to Aviator's agent. Acceptance criteria are optional here.
-
-```bash
-aviator runbook \
-  --repo myorg/myrepo \
-  --intent "Migrate the reporting jobs off the deprecated scheduler"
-```
-
-`--repo` and `--intent` are required. `--title`, `--target-branch`, `--spec`, `--criteria`/`--criteria-file`, and `--author-email` are optional, and `--oneshot` (on by default) controls one-shot mode.
 
 ### `aviator invariants`
 
