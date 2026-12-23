@@ -44,7 +44,7 @@ Then it asks which agents to set up. Select every agent used by your team in thi
 
 Support for other agents is coming. If your team uses a different one, email [howto@aviator.co](mailto:howto@aviator.co) and we'll send you the manual setup steps.
 
-Every agent session in the repo then carries a standing instruction to capture intent and acceptance criteria before a PR, plus reminders at commit and PR time. None of it blocks. A teammate missing the CLI or a sign-in still commits and opens pull requests exactly as before, gets told what's missing at their next session start, and their changes simply don't get a review. See [Agent hooks](reference/agent-hooks.md) for the detail.
+Every agent session in the repo then carries a standing instruction to capture intent and acceptance criteria before a PR and to read the Verify review when reviewing someone else's, plus reminders at commit and PR time. None of it blocks. A teammate missing the CLI or a sign-in still commits and opens pull requests exactly as before, gets told what's missing at their next session start, and their changes simply don't get a review. See [Agent hooks](reference/agent-hooks.md) for the detail.
 
 ## 4. Send your team the setup steps
 
