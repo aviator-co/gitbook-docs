@@ -6,15 +6,15 @@ description: Set up Aviator Review in Claude Code, and add the optional Aviator 
 
 ## Set up the hooks
 
-Install the Aviator CLI, then run `aviator init` in your repository:
+Install the Aviator CLI, then run `aviator init`:
 
 ```bash
 brew trust aviator-co/tap
 brew install aviator-co/tap/aviator
-aviator init --scope local --agents=claude
+aviator init --agents=claude
 ```
 
-`--scope local` covers you in this repo only, in `.claude/settings.local.json`, which you don't commit. `--scope self` covers you in every repo on this machine. If your team has already committed the hooks, skip `init` and run `aviator login`. See [Who the setup covers](../reference/agent-hooks.md#who-the-setup-covers).
+It signs you in and covers you in every repo on this machine, in `~/.claude/settings.json`. Run it even if your team has already committed the hooks. Each reminder still arrives once. To cover only the repo you're in, add `--scope local`. See [Who the setup covers](../reference/agent-hooks.md#who-the-setup-covers).
 
 Start a new session, or bring one back with `claude --continue`, so it picks up the hooks.
 

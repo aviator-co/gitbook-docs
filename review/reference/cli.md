@@ -468,7 +468,7 @@ It takes `verify-submit`, `verify-review`, `decisions`, `specbits` or `verify-ev
 
 You rarely type `aviator verify` by hand. The `/verify-submit` skill reads the change, drafts the intent and acceptance criteria with you, and calls the CLI for you. It comes with the Aviator plugin from [aviator-co/agent-plugins](https://github.com/aviator-co/agent-plugins), and an agent without the plugin gets it from [`aviator skill`](#aviator-skill).
 
-Run `aviator init` once per repo to have your agent remind you before a PR is opened. See [Agent hooks](agent-hooks.md).
+Run `aviator init` once to have your agent remind you before a PR is opened. See [Agent hooks](agent-hooks.md).
 
 The `/aviator:decisions` skill records the decisions from your session with `aviator decisions apply`, and `/verify-submit` uses it to record them with the submission. See [Record decisions with /aviator:decisions](../decisions/recording-decisions.md).
 

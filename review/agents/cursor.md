@@ -11,10 +11,10 @@ Install the Aviator CLI, then run `aviator init`:
 ```bash
 brew trust aviator-co/tap
 brew install aviator-co/tap/aviator
-aviator init --scope self --agents=cursor
+aviator init --agents=cursor
 ```
 
-`--scope self` covers you in every repo on this machine, in `~/.cursor/hooks.json`. Cursor has no per-user file inside a repo, so `--scope local` skips it. If your team has already committed `.cursor/hooks.json`, skip `init` and run `aviator login`. See [Who the setup covers](../reference/agent-hooks.md#who-the-setup-covers).
+It signs you in and covers you in every repo on this machine, in `~/.cursor/hooks.json`. Run it even if your team has already committed `.cursor/hooks.json`. Cursor has no per-user file inside a repo, so `--scope local` skips it. See [Who the setup covers](../reference/agent-hooks.md#who-the-setup-covers).
 
 Start a new chat so it picks up the hooks.
 
