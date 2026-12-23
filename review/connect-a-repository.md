@@ -82,7 +82,7 @@ Then it asks which agents to set up. Select every agent used by your team in thi
 
 #### Commit the hooks
 
-`init` writes `.claude/settings.json` for Claude Code, `.codex/hooks.json` for Codex and `.cursor/hooks.json` for Cursor, then prints the git commands to put them on a branch. Run those and open the PR.
+`init` writes `.claude/settings.json` for Claude Code, `.codex/hooks.json` for Codex and `.cursor/hooks.json` for Cursor, then prints the git commands to put them on a branch. Run those and open the PR. Merging it turns the hooks on for everyone.
 
 Support for other agents is coming. If your team uses a different one, email [howto@aviator.co](mailto:howto@aviator.co) and we'll send you the manual setup steps.
 
