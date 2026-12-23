@@ -23,6 +23,16 @@ Without the Aviator plugin, ask your agent to run `aviator skill verify-review` 
 
 If the pull request has no review, your agent says so and reviews the code without one.
 
+### Your first review as a reviewer
+
+To have your agent walk you through a review and explain each part as you go, ask it to run:
+
+```
+aviator onboard reviewer
+```
+
+It picks a pull request waiting on your review, or takes one you name, and reads the review with you: what each part is, how much to trust it, and where your feedback goes. A review you're a reviewer on shows the same command in its side panel until you dismiss it.
+
 ### What your agent checks
 
 * **Intent and criteria.** Whether this is the right change, and whether meeting every criterion would achieve the intent.
