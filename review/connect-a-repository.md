@@ -56,7 +56,7 @@ You don't need a preview to get started. See [Configuration reference](../verify
 Connecting the repository is half the setup. The other half is the coding agents that write each review. Someone who can merge to the repository runs this once from a clone of it:
 
 ```bash
-aviator init
+aviator init --scope team
 ```
 
 Pick the agents your team uses. It writes the hook configuration into the repository: `.claude/settings.json` for Claude Code, `.codex/hooks.json` for Codex, `.cursor/hooks.json` for Cursor. Commit those files and the setup travels with the repo. See [Setting up your team](setting-up-your-team.md).
