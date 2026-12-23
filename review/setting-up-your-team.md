@@ -27,7 +27,7 @@ brew install aviator-co/tap/aviator
 `cd` to the repository you're setting up, then:
 
 ```bash
-aviator init
+aviator init --scope team
 ```
 
 If you aren't signed in yet, it offers to sign you in first, which opens your browser and stores the session in your OS keychain.

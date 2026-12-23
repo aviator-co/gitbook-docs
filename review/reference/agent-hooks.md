@@ -19,10 +19,10 @@ Intent is easiest to capture while the reasoning behind a change is still in the
 From inside the repository:
 
 ```bash
-aviator init
+aviator init --scope team
 ```
 
-By default it sets up the whole repo. If you aren't signed in, it offers to run `aviator login` first. It asks which agents to cover, then writes the hook configuration. Re-run it any time to add an agent or reconcile existing config — it's idempotent, and reports whether each hook was added, updated, or already in place.
+This sets up the whole repo. To set up only yourself, see [Who the setup covers](#who-the-setup-covers). If you aren't signed in, it offers to run `aviator login` first. It asks which agents to cover, then writes the hook configuration. Re-run it any time to add an agent or reconcile existing config — it's idempotent, and reports whether each hook was added, updated, or already in place.
 
 #### Who the setup covers
 
