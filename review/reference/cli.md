@@ -264,7 +264,8 @@ A batch is `{"decisions": [...]}` with at least one item, and it's all or nothin
 | `anchor` | Create or change | `{"commit_sha", "file_path", "start_line", "end_line"}`, replaced as a whole. Null clears it. |
 | `outcome` | Create or change | `decided`, `fixed`, `intended`, `accepted_risk`, `follow_up`, or `withdrawn`. Settles the decision and needs a `resolution`. Null reopens it and needs a new comment. |
 | `resolution` | Create or change | Why it was settled this way. |
-| `comments` | Any item | New comments, or edits to existing ones. Applied after the decision's change. |
+| `comments` | Any item | New comments, or edits to existing ones. Applied after the decision's change. A new comment reopens a settled decision, unless the item settles it. |
+| `reopen` | Existing decision | `false` keeps a settled decision settled when you comment on it. Defaults to `true`. |
 
 An item with an `id` changes only the keys it has.
 
