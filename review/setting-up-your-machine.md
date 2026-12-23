@@ -19,17 +19,17 @@ Then open [Settings → Personal → Integrations](https://app.aviator.co/settin
 ```bash
 brew trust aviator-co/tap
 brew install aviator-co/tap/aviator
-aviator login
 ```
 
-`brew trust` is needed on Homebrew 6 and later. On Linux, install the `.deb` or `.rpm` from the [releases page](https://github.com/aviator-co/aviator-cli/releases). `aviator login` opens your browser and stores the session in your OS keychain. To use an API token instead, see [Authentication](reference/cli.md#authentication).
+`brew trust` is needed on Homebrew 6 and later. On Linux, install the `.deb` or `.rpm` from the [releases page](https://github.com/aviator-co/aviator-cli/releases).
 
 ## 3. Set up your agent
 
-If your team hasn't committed the hooks to the repo yet, set them up for yourself:
+```bash
+aviator init
+```
 
-* **Claude Code:** `aviator init --scope local` covers just this repo and adds nothing you'd commit. `aviator init --scope self` covers every repo on this machine.
-* **Codex and Cursor:** use `aviator init --scope self`. They have no per-user file in the repo, so `--scope local` skips them.
+Pick the agents you use. `init` then opens your browser to sign you in, stores the session in your OS keychain, and sets up the hooks for you in every repo on this machine. Run it even if your team has already committed the hooks to the repo. To use an API token instead of signing in, see [Authentication](reference/cli.md#authentication).
 
 In Codex, also run `/hooks` and trust the Aviator hooks. Nothing fires until you do.
 
@@ -48,7 +48,7 @@ Start a **fresh** agent session in the repo, make a small change, and let it ope
 | Symptom | Cause |
 | --- | --- |
 | `aviator init` can't sign you in | You haven't signed up yet. Sign up at [app.aviator.co](https://app.aviator.co) first. |
-| The agent never mentions Aviator | The session predates the hooks, so start a new one. Or the repo has no hooks yet, so set them up for yourself as above. |
+| The agent never mentions Aviator | The session predates the hooks, so start a new one. Or you haven't set up the hooks yet, so run `aviator init`. |
 | Nothing fires in Codex | The hook isn't trusted yet. Run `/hooks` in Codex. |
 | `/verify-submit` isn't a command | The Aviator plugin isn't installed. Ask your agent to submit the branch for review instead, or install the plugin for [Claude Code](agents/claude-code.md), [Codex](agents/codex.md) or [Cursor](agents/cursor.md). |
 | The agent says the CLI isn't installed | It isn't on `PATH` here. Install it, step 2 above. |

@@ -30,13 +30,9 @@ brew install aviator-co/tap/aviator
 aviator init --scope team
 ```
 
-If you aren't signed in yet, it offers to sign you in first, which opens your browser and stores the session in your OS keychain.
+It asks which agents to set up. Select every agent used by your team in this repository, not just the one you use. The configuration is committed, so it covers your whole team.
 
-<figure><img src="../.gitbook/assets/verify-init-sign-in.png" alt="aviator init in a terminal, explaining that it sets up coding agents to capture intent, and prompting Sign in to Aviator? with Yes selected"><figcaption><p><code>init</code> offers a sign-in when it can't find credentials</p></figcaption></figure>
-
-Then it asks which agents to set up. Select every agent used by your team in this repository, not just the one you use. The configuration is committed, so it covers your whole team.
-
-<figure><img src="../.gitbook/assets/verify-init-agents.png" alt="Terminal output confirming the sign-in and that the session is stored in the system keychain, followed by a Set up which agents? prompt with Claude Code and Codex both checked"><figcaption><p>Select every agent used in the repository</p></figcaption></figure>
+If you aren't signed in yet, it then opens your browser to sign you in and stores the session in your OS keychain.
 
 ## 3. Commit the hooks
 

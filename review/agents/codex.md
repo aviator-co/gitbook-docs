@@ -11,10 +11,10 @@ Install the Aviator CLI, then run `aviator init`:
 ```bash
 brew trust aviator-co/tap
 brew install aviator-co/tap/aviator
-aviator init --scope self --agents=codex
+aviator init --agents=codex
 ```
 
-`--scope self` covers you in every repo on this machine, in `~/.codex/hooks.json`. Codex has no per-user file inside a repo, so `--scope local` skips it. If your team has already committed `.codex/hooks.json`, skip `init` and run `aviator login`. See [Who the setup covers](../reference/agent-hooks.md#who-the-setup-covers).
+It signs you in and covers you in every repo on this machine, in `~/.codex/hooks.json`. Run it even if your team has already committed `.codex/hooks.json`. Each reminder still arrives once. Codex has no per-user file inside a repo, so `--scope local` skips it. See [Who the setup covers](../reference/agent-hooks.md#who-the-setup-covers).
 
 ## Trust the hooks
 

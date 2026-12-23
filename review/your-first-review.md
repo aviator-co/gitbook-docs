@@ -4,7 +4,7 @@ description: Sign up, connect GitHub, set up your coding agent and share your fi
 
 # Your first review
 
-This page walks you from sign-up to a review your teammate can read. It takes about 10 minutes, and you need a repository on GitHub and one of Claude Code, Codex or Cursor.
+This page walks you from sign-up to a review your teammate can read. It takes about 10 minutes, and you need a repository on GitHub, one of Claude Code, Codex or Cursor, and the [GitHub CLI](https://cli.github.com), signed in.
 
 {% hint style="info" %}
 Start on the web. `aviator init` signs you in to an existing Aviator account, so it doesn't work until you've signed up at [app.aviator.co](https://app.aviator.co).
@@ -47,7 +47,7 @@ For Claude Code the command looks like this:
 ```bash
 brew trust aviator-co/tap && \
   brew install aviator-co/tap/aviator && \
-  aviator init --scope local --agents=claude
+  aviator init --scope self --agents=claude
 ```
 
 In Codex, also run `/hooks` and trust the Aviator hooks. Nothing fires until you do.
@@ -58,13 +58,13 @@ Not on Homebrew, or something didn't work? See [Setting up your machine](setting
 
 ## 4. Open your first review
 
-Go to a branch with work in progress or an open pull request. Restart your agent so it picks up the hooks. In Claude Code, `claude --continue` or `claude --from-pr <number>` brings back the session. Then paste the prompt onboarding gives you:
+Restart your agent so it picks up the hooks. If you have work in progress or an open pull request, go back to the session that built it: `claude --continue` in Claude Code, `codex resume` in Codex, or the original chat in Cursor. Then paste the prompt onboarding gives you:
 
 ```
-Use the verify-submit skill to submit this branch for review. Show me the intent and acceptance criteria before you submit.
+Run `aviator onboard author` and walk me through my first review
 ```
 
-Your agent writes the [intent](concepts/intent.md), the [acceptance criteria](../verify/how-to-guides/writing-effective-acceptance-criteria.md) and the [decisions](decisions/README.md) behind the change, and shows them to you. Fix anything that's off, then let it submit. It prints a link like `https://app.aviator.co/r/218`, and onboarding shows **Your agent has sent a review.** with a link to it.
+Your agent helps you pick a change if you don't have one yet. It writes the [intent](concepts/intent.md), the [acceptance criteria](../verify/how-to-guides/writing-effective-acceptance-criteria.md) and the [decisions](decisions/README.md) behind the change, and shows them to you. Fix anything that's off, then let it submit. It prints a link like `https://app.aviator.co/r/218`, and onboarding shows **Your agent has sent a review.** with a link to it.
 
 For new work you don't need the prompt. The hooks remind your agent, and it asks you before it opens the pull request.
 
