@@ -213,4 +213,5 @@ Nothing was recorded. Fix what the error names and resend the whole batch.
 * [Concepts: Decisions](README.md)
 * [Record decisions with /aviator:decisions](recording-decisions.md)
 * [Aviator CLI: `aviator decisions`](../reference/cli.md#aviator-decisions)
+* [REST API: List or search your account's decisions](../../api/reference/json-api.md#list-or-search-your-accounts-decisions)
 * [Understanding verification results](../../verify/how-to-guides/understanding-verification-results.md)
