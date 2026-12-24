@@ -5,7 +5,7 @@ icon: file-magnifying-glass
 
 # Review
 
-Traditional review pages are built around the code. Aviator Reviews are built around the intentions, decisions, and proof behind every change. Each review is supported by verifiable results.
+Traditional review pages are built around the code. Aviator reviews are built around the intentions, decisions, and proof behind every change. Each review is supported by verifiable results.
 
 ## Why not the diff
 
@@ -16,7 +16,7 @@ A diff shows what changed. It doesn't say what the change was for, why it was bu
 * **[Intent](concepts/intent.md).** What the change is for.
 * **[Decisions](decisions/README.md).** The calls made along the way, why, and whether a person or the agent made each one.
 * **[Acceptance criteria](../verify/how-to-guides/writing-effective-acceptance-criteria.md).** Testable claims about the changes.
-* **[Verify results](../verify/README.md)** Whether the running code does what the criteria say, with evidence.
+* **[Verify results](../verify/README.md).** Whether the running code does what the criteria say, with evidence.
 * **The pull requests.** Their status, checks, reviewers, and code comments.
 
 The diff is still there when you need it. It just isn't where review starts.

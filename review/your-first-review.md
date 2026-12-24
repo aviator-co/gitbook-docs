@@ -16,7 +16,7 @@ Sign up at [app.aviator.co](https://app.aviator.co). Complete the onboarding ste
 
 ## 2. Connect GitHub
 
-Click **Connect to GitHub** and install the Aviator GitHub App on the repositories you want reviews for. Only a GitHub org owner can install it. If you can't install the app on your organization, use a fine-grained personal access token instead.
+Click **Connect to GitHub** and install the Aviator GitHub App on the repositories you want reviews for. A GitHub org owner can install it. If you can't install the app on your organization, use a fine-grained personal access token instead.
 
 <figure><img src="../.gitbook/assets/review-onboarding-connect.png" alt="The Connect your GitHub page, with an Install the GitHub App card marked Recommended and a Connect to GitHub button, and below it a collapsed Use a personal access token option" width="400"><figcaption><p>Install the GitHub App, or use a personal access token.</p></figcaption></figure>
 
@@ -28,13 +28,11 @@ Then pick a repository. Aviator starts scanning it for team rules ([invariants](
 
 ## 3. Set up your local tools
 
-
 ### Link your GitHub account
 
 This is separate from the GitHub App you installed in step 2: the app gives Aviator access to the repository, and the link tells Aviator which GitHub user you are. Aviator matches your pull requests based on your GitHub login. Until it's linked, a pull request your agent opens doesn't connect to a review.
 
 If you signed up with GitHub, it's already linked. Otherwise, click **Link GitHub account**, sign in to GitHub and authorize Aviator.
-
 
 ### Run the setup command
 
@@ -68,7 +66,7 @@ For new work you don't need the prompt. The hooks automatically remind your agen
 
 ## 5. Share it with your reviewer
 
-Open the review. Under **Participants** in the side panel, click **Manage** and add the people who review your pull requests. Or send them the link. The  **Who reviews your PRs?** panel has a button to copy the link. The review's URL works too. 
+Open the review. Under **Participants** in the side panel, click **Manage** and add the people who review your pull requests. Or send them the link. The **Who reviews your PRs?** panel has a button to copy the link. The review's URL works too. 
 
 See [Sharing a review](reviewing/sharing-a-review.md) if they're having trouble reaching the page.
 

@@ -30,7 +30,7 @@ aviator-ci run --check ci/tests --junit reports/unit.xml --quarantine -- \
   pytest --junitxml=reports/unit.xml
 ```
 
-`--check` is the name your CI reports to GitHub. `aviator-ci` uploads the report on every build, passing or failing. It reads the repository and commit from Jenkins, GitHub Actions or Buildkite, and elsewhere from the git checkout. Pass `--repo` and `--commit` when the detected ones are wrong, for example when CI builds a merge commit.
+`--check` is the name your CI reports to GitHub. `aviator-ci` uploads the report on every build, passing or failing. It reads the repository and commit from Jenkins, GitHub Actions or Buildkite, and elsewhere from the git checkout. Pass `--repo` and `--commit` when the detected ones are wrong, for example on another CI that builds a merge commit.
 
 `--quarantine` is safe to add while shadow mode is on. It never changes the exit code, and prints which failures would have been quarantined.
 

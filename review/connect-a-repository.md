@@ -10,15 +10,15 @@ This page covers connecting a GitHub repository to Aviator and turning on the ag
 
 | Step | Who |
 | --- | --- |
-| Install the GitHub App | Anyone else can request it, and an owner approves it on GitHub. |
+| Install the GitHub App | Anyone else can request it, and an org owner approves it on GitHub. |
 | Configure the repository | An Aviator admin or maintainer. |
 | Set up the coding agents | Anyone who can merge to the repository. |
 
 ### 1. Install the GitHub App
 
-A GitHub org owner installs the app.
+Anyone else can request it, and an org owner approves it on GitHub.
 
-If you didn't install the Aviator Github App during Onboarding, you can do it at [app.aviator.co/github/connect](https://app.aviator.co/github/connect). You can also change which repositories the app can reach after it's installed. On GitHub go to your organization's **Settings → GitHub Apps → Aviator → Configure**.
+If you didn't install the Aviator GitHub App during onboarding, you can do it at [app.aviator.co/github/connect](https://app.aviator.co/github/connect). You can also change which repositories the app can reach after it's installed. On GitHub go to your organization's **Settings → GitHub Apps → Aviator → Configure**.
 
 Pick which repositories the app can access:
 
@@ -47,7 +47,7 @@ At the top of the same page, **When verification runs** applies to every reposit
 | **Manual only** | Only runs when someone starts one on a review. |
 | **Off** | Nothing is verified. Reviews, comments, decisions and approvals keep working. |
 
-A review that wasn't verified says why on the page, and its aviator/verify check reads **Review ready, not verified**. See [When no run starts](reference/github-integration.md#when-no-run-starts).
+A review that wasn't verified says why on the page, and its `aviator/verify` check reads **Review ready, not verified**. See [When no run starts](reference/github-integration.md#when-no-run-starts).
 
 See [Configuration reference](../verify/reference/configuration-reference.md) for more settings.
 
@@ -86,7 +86,7 @@ Then it asks which agents to set up. Select every agent used by your team in thi
 
 Support for other agents is coming. If your team uses a different one, email [howto@aviator.co](mailto:howto@aviator.co) and we'll send you the manual setup steps.
 
-The hooks remind every agent to capture intent and acceptance criteria for new Reviews. A teammate without an Aviator account or the CLI installed is reminded to complete their set up, but not blocked. Everyone can still create PRs as normal with or without Aviator commands. See [Agent hooks](reference/agent-hooks.md) for the detail.
+The hooks remind every agent to capture intent and acceptance criteria for new reviews. A teammate without an Aviator account or the CLI installed is reminded to complete their setup, but not blocked. Everyone can still create PRs as normal with or without Aviator commands. See [Agent hooks](reference/agent-hooks.md) for the detail.
 
 ### 4. Check that it works
 
