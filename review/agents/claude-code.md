@@ -6,7 +6,9 @@ description: Set up Aviator Review in Claude Code, and add the optional Aviator 
 
 ## Set up the hooks
 
-Install the Aviator CLI, then run `aviator init` in your repository:
+If your team has already committed the hooks, skip `init` and run `aviator login`. See [Who the setup covers](../reference/agent-hooks.md#who-the-setup-covers). 
+
+Otherwise, install the Aviator CLI, then run `aviator init` in your repository:
 
 ```bash
 brew trust aviator-co/tap
@@ -14,9 +16,9 @@ brew install aviator-co/tap/aviator
 aviator init --scope local --agents=claude
 ```
 
-`--scope local` covers you in this repo only, in `.claude/settings.local.json`, which you don't commit. `--scope self` covers you in every repo on this machine. If your team has already committed the hooks, skip `init` and run `aviator login`. See [Who the setup covers](../reference/agent-hooks.md#who-the-setup-covers).
+`--scope local` configures your agent in this repo only. `--scope self` configures your agent in every repo on this machine. 
 
-Start a new session, or bring one back with `claude --continue`, so it picks up the hooks.
+Start a new session, or bring one back with `claude --continue`, so it loads the hooks.
 
 ## Add the Aviator plugin (optional)
 
@@ -25,7 +27,7 @@ You don't need the plugin. Without it, the hooks have Claude run `aviator skill 
 The plugin adds:
 
 * Slash commands: `/verify-submit`, `/aviator:verify-review`, `/aviator:decisions`, `/aviator:specbits` and `/aviator:verify-evidence`.
-* Skills that load when you ask in plain words, such as "record the decisions on this PR".
+* Skills that your agent can automatically use for related prompts, such as "record the decisions on this PR".
 * Updates through Claude Code's plugin manager.
 
 In Claude Code:

@@ -9,9 +9,7 @@ description: >-
 
 ## Introduction
 
-Aviator Releases enables product engineers to manage their own releases. It is a unified dashboard that helps teams confidently manage releases, deployments, cherrypicks and rollbacks across multiple services and environments. It integrates with existing CI/CD systems (Jenkins, Buildkite, CircleCI, GitHub Actions, ArgoCD, Spinnaker, FluxCD) and GitHub.
-
-
+Aviator Releases enables product engineers to manage their own releases. It is a unified dashboard that helps teams confidently manage releases, deployments, cherrypicks and rollbacks across multiple services and environments. It integrates with existing CI/CD systems and GitHub.
 
 {% embed url="https://www.youtube.com/watch?v=gumS1LMu53s" %}
 Aviator Release Demo
@@ -29,4 +27,4 @@ Releases helps democratize the process of deployments and release management for
 
 ## Who is Releases for
 
-Aviator Releases can be relevant at any stage of the company. It’s most useful when you have a frequent but manual deploy process, where you are looking to incorporate better standardization. it can help provide more visibility and control to the product engineering tams, and to improve the engineering practices internally.
+Aviator Releases can be relevant at any stage of the company. It’s most useful when you have a frequent but manual deploy process, where you are looking to incorporate better standardization. It can help provide more visibility and control to the product engineering teams, and to improve the engineering practices internally.

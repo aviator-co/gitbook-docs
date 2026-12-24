@@ -35,7 +35,8 @@ redirects:
   verify/reference/cli: review/reference/cli.md
   verify/how-to-guides/set-up-agent-hooks: review/reference/agent-hooks.md
   verify/reference/github-integration: review/reference/github-integration.md
-  verify/setting-up-your-team: review/setting-up-your-team.md
+  verify/setting-up-your-team: review/connect-a-repository.md
+  review/get-started/setting-up-your-team: review/connect-a-repository.md
   verify/setting-up-your-machine: review/setting-up-your-machine.md
   verify/how-to-guides/connect-a-repository: review/connect-a-repository.md
   verify/your-first-spec: review/your-first-review.md

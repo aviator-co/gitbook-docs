@@ -5,7 +5,6 @@
   * [Get started](review/get-started/README.md)
     * [Your first review](review/your-first-review.md)
     * [Connect a repository](review/connect-a-repository.md)
-    * [Setting up your team](review/setting-up-your-team.md)
     * [Setting up your machine](review/setting-up-your-machine.md)
       * [Claude Code](review/agents/claude-code.md)
       * [Codex](review/agents/codex.md)
