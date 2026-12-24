@@ -10,13 +10,13 @@ This page covers connecting a GitHub repository to Aviator and turning on the ag
 
 | Step | Who |
 | --- | --- |
-| Install the GitHub App | Anyone else can request it, and an org owner approves it on GitHub. |
+| Install the GitHub App | A GitHub org owner. Anyone else can request it, and the owner approves it on GitHub. |
 | Configure the repository | An Aviator admin or maintainer. |
 | Set up the coding agents | Anyone who can merge to the repository. |
 
 ### 1. Install the GitHub App
 
-Anyone else can request it, and an org owner approves it on GitHub.
+A GitHub org owner installs the app. Anyone else can request it, and the owner approves it on GitHub.
 
 If you didn't install the Aviator GitHub App during onboarding, you can do it at [app.aviator.co/github/connect](https://app.aviator.co/github/connect). You can also change which repositories the app can reach after it's installed. On GitHub go to your organization's **Settings → GitHub Apps → Aviator → Configure**.
 
