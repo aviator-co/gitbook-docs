@@ -986,3 +986,89 @@ The query returns a list of user actions with the following properties.
 {% endtab %}
 {% endtabs %}
 
+
+## Verify decisions
+
+### List and search an account's decisions
+
+<mark style="color:blue;">`GET`</mark> `https://api.aviator.co/api/v1/verify/decisions`
+
+Lists the [decisions](../../review/decisions/README.md) on every review in the account, most recently changed first, or searches them by meaning with `query`. List parameters take comma-separated values.
+
+Example:
+
+`curl -G -H "Authorization: Bearer <aviator_token>"`\
+`--data-urlencode "query=how we authenticate API tokens"`\
+`--data-urlencode "repo=myorg/myrepo"`\
+`https://api.aviator.co/api/v1/verify/decisions`
+
+#### Query Parameters
+
+| Name           | Type    | Description |
+| -------------- | ------- | ----------- |
+| query          | String  | Search by meaning. Returns at most the 20 closest decisions, best first, and none if nothing is close. |
+| repo           | String  | Repositories, as `org/name`. Case-sensitive. |
+| raised_by      | String  | Exact emails of the users who raised the decision. Deleted users can't be named. |
+| raised_by_team | String  | Teams, as `org/slug`, of the user who raised the decision, including subteams. |
+| owner_team     | String  | Teams, as `org/slug`, that own the changed code. Needs FlexReview. |
+| type           | String  | `question`, `possible_bug`, `risk`, `choice`. |
+| status         | String  | `open` or `settled`. |
+| outcome        | String  | `decided`, `fixed`, `intended`, `accepted_risk`, `follow_up`, `withdrawn`. |
+| active_after   | String  | ISO 8601 time. Last changed at or after it. |
+| active_before  | String  | ISO 8601 time. Last changed before it. |
+| path_prefix    | String  | File path prefix of the decision, or of the files its review changed. |
+| page           | Integer | Page number. Defaults to 1. Pages can shift as decisions change. |
+| per_page       | Integer | Defaults to 20, at most 100. |
+
+{% hint style="info" %}
+On a plan with a limited decision history, such as Free's 7 days, results only reach that far back.
+{% endhint %}
+
+{% tabs %}
+{% tab title="200: OK Success" %}
+```json
+{
+  "decisions": [
+    {
+      "id": 128,
+      "runbook_number": 42,
+      "type": "choice",
+      "title": "Rate limit per account, not per repo",
+      "summary": "Buckets are keyed by account id.",
+      "status": "settled",
+      "outcome": "decided",
+      "settled_at": "2026-12-17T19:31:02.118201+00:00",
+      "resolution": "Per repo let one big monorepo starve the rest of an account.",
+      "anchor": null,
+      "repo": {"org": "myorg", "name": "myrepo"},
+      "raised_by": {"id": 42, "name": "Sam Lee", "email": "sam@example.com"},
+      "author": {"role": "person", "model": null, "harness": null, "skills": null},
+      "comment_count": 3,
+      "created_at": "2026-12-17T19:31:02.118201+00:00",
+      "modified_at": "2026-12-17T19:31:02.118201+00:00"
+    }
+  ],
+  "page": 1,
+  "per_page": 20,
+  "has_more": false
+}
+```
+{% endtab %}
+
+{% tab title="404: Not Found" %}
+```json
+{
+  "error": "not-found",
+  "message": "Repository not found: myorg/web."
+}
+```
+{% endtab %}
+{% endtabs %}
+
+#### Response parameters
+
+| Name                | Type    | Description |
+| ------------------- | ------- | ----------- |
+| **runbook\_number** | Integer | The review the decision is on, `r/<runbook_number>`. |
+| **raised\_by**      | Object  | The user who raised the decision. |
+| **author**          | Object  | Who wrote the decision's current version. |
