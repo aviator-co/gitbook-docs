@@ -17,7 +17,11 @@ redirects:
   verify/how-to-guides/registering-an-external-preview: verify/how-to-guides/registering-an-external-preview.md
   verify/how-to-guides/provisioning-a-preview-on-request: verify/how-to-guides/provisioning-a-preview-on-request.md
   verify/how-to-guides/submitting-evidence-from-your-own-run: verify/how-to-guides/submitting-evidence-from-your-own-run.md
-  verify/how-to-guides/running-with-remote-agents: verify/how-to-guides/running-with-remote-agents.md
+  verify/how-to-guides/running-with-remote-agents: verify/README.md
+  runbooks: verify/README.md
+  runbooks/concepts/ssh-sandboxes: verify/how-to-guides/ssh-sandboxes.md
+  runbooks/how-to-guides/ssh-sandboxes-configuration-guide: verify/how-to-guides/ssh-sandboxes.md
+  runbooks/how-to-guides/ssh-sandboxes-setup-for-onprem: verify/how-to-guides/ssh-sandboxes.md
   verify/how-to-guides/configuring-branch-protection: verify/how-to-guides/configuring-branch-protection.md
   verify/how-to-guides/understanding-verification-results: verify/how-to-guides/understanding-verification-results.md
   verify/how-to-guides/verify-on-github: verify/how-to-guides/verify-on-github.md

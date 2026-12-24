@@ -63,8 +63,8 @@ A minimal file:
   "specbits": [
     {
       "category": "Behavior",
-      "title": "When a runbook link gets a Slack preview",
-      "body": "| Link | Before | After |\n| --- | --- | --- |\n| Public runbook | No preview | Title and status |\n| Private runbook | No preview | No preview |"
+      "title": "When a review link gets a Slack preview",
+      "body": "| Link | Before | After |\n| --- | --- | --- |\n| Public review | No preview | Title and status |\n| Private review | No preview | No preview |"
     }
   ]
 }
