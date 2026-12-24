@@ -16,17 +16,19 @@ brew install aviator-co/tap/aviator
 aviator init --scope self --agents=cursor
 ```
 
+Without Homebrew, install it as in [Without Homebrew](../setting-up-your-machine.md#without-homebrew), then run just the `aviator init` line.
+
 `--scope self` configures your agent in every repo on this machine. `--scope local` is not supported for Cursor.
 
 Start a new chat so it picks up the hooks.
 
 Cursor also runs Claude Code's hooks. When Cursor's hooks and Claude's hooks are installed, only the Cursor hooks run.
 
-Cursor on Windows runs hooks through PowerShell, which doesn't support Aviator CLI yet, so it gets no reminders.
+Cursor on Windows runs hooks through PowerShell. `aviator init --scope self` writes hooks PowerShell can run, but the hooks committed to a repo don't run there.
 
 ## Add the Aviator plugin (optional)
 
-You don't need the plugin. Without it, the hooks have Cursor run `aviator skill verify-submit` and follow the skill it prints, and Cursor may suggest installing the plugin at the start of a chat. On Windows, where the hooks can't run, install the plugin.
+You don't need the plugin. Without it, the hooks have Cursor run `aviator skill verify-submit` and follow the skill it prints, and Cursor may suggest installing the plugin at the start of a chat.
 
 The plugin adds slash commands: `/verify-submit`, `/verify-review`, `/decisions`, `/specbits` and `/verify-evidence`.
 

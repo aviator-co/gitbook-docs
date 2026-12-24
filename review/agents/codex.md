@@ -16,6 +16,8 @@ brew install aviator-co/tap/aviator
 aviator init --scope self --agents=codex
 ```
 
+Without Homebrew, install it as in [Without Homebrew](../setting-up-your-machine.md#without-homebrew), then run just the `aviator init` line.
+
 `--scope self` configures your agent in every repo on this machine. `--scope local` is not supported for Codex.
 
 ## Trust the hooks
