@@ -462,7 +462,7 @@ Prints where one of the Aviator plugin's skills is, so an agent without the plug
 aviator skill verify-submit
 ```
 
-It takes `verify-submit`, `verify-review`, `decisions`, `specbits` or `verify-evidence`, also written the way the skills name each other, such as `/aviator:decisions`. It downloads the skills from [aviator-co/agent-plugins](https://github.com/aviator-co/agent-plugins) to your user cache folder, again only when they've changed, and uses the last download with a warning if GitHub can't be reached. The first run needs network access. It works before you sign in and outside a repository.
+It takes `verify-submit`, `verify-review` or `decisions`, also written the way the skills name each other, such as `/aviator:decisions`. It downloads the skills from [aviator-co/agent-plugins](https://github.com/aviator-co/agent-plugins) to your user cache folder, again only when they've changed, and uses the last download with a warning if GitHub can't be reached. The first run needs network access. It works before you sign in and outside a repository.
 
 ### Using the CLI from a coding agent
 
@@ -474,7 +474,7 @@ The `/aviator:decisions` skill records the decisions from your session with `avi
 
 The `/aviator:verify-review` skill reads someone else's review with you and posts the feedback you approve. See [Reviewing with your agent](../reviewing/reviewing-with-your-agent.md).
 
-The `/aviator:specbits` skill writes a review's specbits and submits them with `aviator specbits submit` once you approve them. See [Add specbits to a review](../specbits/adding-specbits-to-a-review.md).
+`/verify-submit` also writes a review's specbits and submits them with `aviator specbits submit` once you approve them. See [Add specbits to a review](../specbits/adding-specbits-to-a-review.md).
 
 ### See also
 

@@ -1,30 +1,22 @@
 # Add specbits to a review
 
-[Specbits](README.md) are the short tables, notes, and diagrams in a review's Overview. Your coding agent writes them with the `/aviator:specbits` skill, and you approve them before they're submitted.
+[Specbits](README.md) are the short tables, notes, and diagrams in a review's Overview. Your coding agent writes them with the `/verify-submit` skill, and you approve them before they're submitted.
 
 ### Before you start
 
-* Install the Aviator CLI (v0.0.41 or later). See [Setting up your machine](../setting-up-your-machine.md).
-* The branch needs a review. Ask your agent to submit the branch for review first if it doesn't have one.
-* Push the branch. Links from a specbit into the PR's diff need the commit to be on GitHub.
+Install the Aviator CLI (v0.0.41 or later). See [Setting up your machine](../setting-up-your-machine.md).
 
 ### Run it
 
-`/verify-submit` does this for you. Once it has created or refreshed a review and the branch is pushed, it loads the specbits skill for that review.
+`/verify-submit` drafts specbits along with the intent and acceptance criteria, and shows you all of it together. Once you confirm and the branch is pushed, it submits them.
 
-To run it yourself, in the agent session that did the work:
+To add or change specbits on a review that already exists, ask in plain words, such as "add a before and after to this review" or "does this PR need a diagram?".
 
-```
-/aviator:specbits
-```
-
-You can also ask in plain words, such as "add a before and after to this review" or "does this PR need a diagram?". Without the Aviator plugin, ask your agent to run `aviator skill specbits` and follow it.
-
-The skill then:
+The skill:
 
 1. **Reads the review.** The intent, the decisions, and any specbits already there.
 2. **Reads your team's guidance.** The [guidance files](specbit-guidance-files.md) that apply to the files the PR changes.
-3. **Decides what helps.** It asks what a reviewer would otherwise have to read the diff to find out. When the intent already says all of it, it tells you so in a line, with what it considered, and stops.
+3. **Decides what helps.** It asks what a reviewer would otherwise have to read the diff to find out. When the intent already says all of it, it tells you so in a line, with what it considered, and writes none.
 4. **Shows you the drafts.** Each specbit's category and title, a line on what it clarifies, and the body or diagram source in full.
 5. **Submits on your yes.** Nothing is sent until you confirm.
 
@@ -42,9 +34,7 @@ Leave out secrets, customer names, and production data. Anyone who can see the r
 
 ### After a push
 
-A specbit doesn't change when the code does. After a push that changes what one shows, ask the agent to update it. It submits the whole set again, with your yes.
-
-A new commit also moves the PR's head, so links into the diff fall back to links at the older commit until the set is submitted again.
+A specbit doesn't change when the code does, so the agent checks them after a push. It resubmits moved line numbers on its own, and shows you anything new or changed first.
 
 ### By hand, with the CLI
 

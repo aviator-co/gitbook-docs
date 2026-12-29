@@ -1,6 +1,6 @@
 # Write specbit guidance for your team
 
-What a reviewer wants to see depends on the code that changed. Guidance files let a team say what [specbits](README.md) they want in reviews that touch their code. They're markdown files checked into the repo, and the `/aviator:specbits` skill reads the ones that apply to the files a PR changes.
+What a reviewer wants to see depends on the code that changed. Guidance files let a team say what [specbits](README.md) they want in reviews that touch their code. They're markdown files checked into the repo, and the `/verify-submit` skill reads the ones that apply to the files a PR changes.
 
 ### The file
 

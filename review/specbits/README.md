@@ -46,10 +46,10 @@ Each specbit needs a body, a diagram, or both.
 
 A link in a body can point at a file, as `[polls every 2s](frontend/src/QueueButton.tsx:165-180)`. The target is a path from the repo root, with an optional line or line range.
 
-* When the specbits were written against the PR's current head and the PR changed that file, the link opens the file in the PR's diff.
+* When a PR of the review changed that file, the link opens it in the review's Code page, at those lines of the current diff.
 * Otherwise it opens the file at the commit the specbits were written against.
 
-After a new commit, links stop pointing into the diff until the specbits are submitted again for the new head.
+A push can move those lines, so your agent checks the links after each one.
 
 ### The set
 
