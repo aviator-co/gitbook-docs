@@ -16,6 +16,8 @@ brew install aviator-co/tap/aviator
 aviator init --scope local --agents=claude
 ```
 
+Without Homebrew, install it as in [Without Homebrew](../setting-up-your-machine.md#without-homebrew), then run just the `aviator init` line.
+
 `--scope local` configures your agent in this repo only. `--scope self` configures your agent in every repo on this machine. 
 
 Start a new session, or bring one back with `claude --continue`, so it loads the hooks.

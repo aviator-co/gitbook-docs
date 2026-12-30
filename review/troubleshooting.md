@@ -14,7 +14,7 @@ If your agent doesn't open reviews at all, [start here](#when-something-doesnt-f
 | The agent never mentions Aviator | The session predates the hooks, so start a new one. Or the repo has no hooks yet, so set them up for yourself: step 3 of [Setting up your machine](setting-up-your-machine.md). |
 | Nothing fires in Codex | The hook isn't trusted yet. Run `/hooks` in Codex. |
 | `/verify-submit` isn't a command | The Aviator plugin isn't installed. Ask your agent to submit the branch for review instead, or install the plugin for [Claude Code](agents/claude-code.md), [Codex](agents/codex.md) or [Cursor](agents/cursor.md). |
-| The agent says the CLI isn't installed | It isn't on `PATH` here. Install it: step 2 of [Setting up your machine](setting-up-your-machine.md). |
+| The agent says the CLI isn't installed | It isn't on `PATH` here. Install it: step 2 of [Setting up your machine](setting-up-your-machine.md). If you just installed it, restart the agent session. |
 | The agent says no credentials were found | Run `aviator login`. |
 | Submitting fails with "Repository not found." | The GitHub App or token can't reach the repository, or you're signed in to the wrong workspace. See "Repository not found." under [Opening a review](#opening-a-review). |
 | The review exists but the pull request never links to it | Your GitHub account isn't linked. Check Settings → Personal → Integrations. |
