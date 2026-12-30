@@ -12,8 +12,16 @@ You can pause queues per repository or per base branch (e.g. `main`). This allow
 
 <figure><img src="../../.gitbook/assets/SCR-20241125-pvax.png" alt=""><figcaption></figcaption></figure>
 
-When a queue is paused, MergeQueue works processes the PRs up to the merge timing. This includes creating a draft PR for [<mark style="color:blue;">the parallel mode</mark>](parallel-mode/). The [<mark style="color:blue;">instant merge action</mark>](priority-merges/instant-merges.md) also stops working when a queue is paused.
+When a queue is paused, MergeQueue processes the PRs up to the merge timing. This includes creating a draft PR for [<mark style="color:blue;">the parallel mode</mark>](parallel-mode/). The [<mark style="color:blue;">instant merge action</mark>](priority-merges/instant-merges.md) also stops working when a queue is paused.
+
+PRs can still be queued while a queue is paused. They stay queued and start merging once the queue is unpaused.
+
+### Pausing CI
+
+In parallel mode, a paused queue keeps creating draft PRs and running CI on them. To stop new draft PRs, for example during a CI provider outage, choose **Pause new batch creation** for the base branch in the Web UI, or **Pause both** to also stop merges. To never create draft PRs on a paused queue, set [`max_parallel_paused_builds`](../configuration-file.md) to `0`.
 
 ***
 
 Deactivating a repository will halt most of the Aviator features on the repository. By deactivating a repository, any queuing actions won't be processed nor any comments are posted from Aviator. The only exception to this is changesets and you can create them in a deactivated repository.
+
+Queuing actions taken while a repository is deactivated are dropped, not held, so those PRs need to be queued again after the repository is reactivated. To hold PRs temporarily, pause the queue instead.
